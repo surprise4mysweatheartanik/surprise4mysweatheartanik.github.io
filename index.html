@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       background: #101116; font-family: 'Plus Jakarta Sans', sans-serif;
@@ -226,8 +226,8 @@
   <div id="customizer-modal">
     <div class="modal-box">
       <h3>Set Music &amp; Wall Photos</h3>
-      <p class="hint">Automatically loads <b>Audio.mp3</b> and <b>A.PNG, B.PNG, C.PNG, D.PNG, P.png, Q.png</b> from your repository, or select files below:</p>
-      <div class="upload-row"><span>🎵 Song (Audio.mp3)</span><input type="file" id="audio-input" accept="audio/*" /></div>
+      <p class="hint">Automatically loads <b>Music.mp3</b> and <b>A.PNG, B.PNG, C.PNG, D.PNG, P.png, Q.png</b> from your repository, or select files below:</p>
+      <div class="upload-row"><span>🎵 Song (Music.mp3)</span><input type="file" id="audio-input" accept="audio/*" /></div>
       <div class="upload-row"><span>🖼️ Frame 1 (A.PNG)</span><input type="file" class="photo-input" data-slot="0" accept="image/*" /></div>
       <div class="upload-row"><span>🖼️ Frame 2 (B.PNG)</span><input type="file" class="photo-input" data-slot="1" accept="image/*" /></div>
       <div class="upload-row"><span>🖼️ Frame 3 (C.PNG)</span><input type="file" class="photo-input" data-slot="2" accept="image/*" /></div>
@@ -240,7 +240,7 @@
     </div>
   </div>
 
-  <audio id="bg-music" src="Audio.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="Music.mp3" loop preload="auto"></audio>
 
   <script>
     // Immediate, dependency-free entrance handler so the button ALWAYS responds on tap/click
