@@ -3,1590 +3,1897 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>For Anik — From Ankit | Cinematic Anime Proposal</title>
+  <title>Happy Letter Day — Sealed With Love</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-- { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 100%; height: 100%; overflow: hidden;
-      background: #101116; font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #f8fafc; user-select: none; -webkit-tap-highlight-color: transparent;
-    }
-    #canvas-container { position: fixed; inset: 0; z-index: 1; }
-    canvas { display: block; width: 100%; height: 100%; }
-
-    .nameplate {
-      position: fixed; z-index: 5; pointer-events: none;
-      transform: translate(-50%, -100%);
-      padding: 4px 13px; border-radius: 999px;
-      background: rgba(16, 18, 26, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      font-family: 'Cinzel', serif; font-size: 11.5px; font-weight: 700;
-      letter-spacing: 0.16em; color: #fff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
-      transition: opacity 0.2s ease;
-    }
-    .nameplate span {
-      display: inline-block; width: 6px; height: 6px; border-radius: 50%;
-      margin-right: 6px; vertical-align: middle;
-    }
-    #label-ankit span { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
-    #label-anik span { background: #fb7185; box-shadow: 0 0 8px #fb7185; }
-
-    .top-bar {
-      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none; gap: 8px; flex-wrap: wrap;
-    }
-    .pill-group { display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
-    .glass-btn {
-      background: rgba(18, 20, 28, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #f8fafc; padding: 8px 14px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.2s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    }
-    .glass-btn:hover { background: rgba(34, 38, 52, 0.94); transform: translateY(-1px); }
-    .glass-btn.accent {
-      background: linear-gradient(135deg, #fb7185, #e11d48);
-      border-color: rgba(255, 228, 230, 0.45);
+    :root {
+      --bg-cream: #FBF5EE;
+      --card-cream: #FFFDF9;
+      --paper-warm: #F8EFE4;
+      --rose-primary: #D94E67;
+      --rose-deep: #B83850;
+      --rose-pastel: #F6C5CE;
+      --rose-soft: #FCE8EC;
+      --ink-brown: #4A3735;
+      --ink-muted: #8C7370;
+      --airmail-red: #D9535F;
+      --airmail-blue: #4E78A8;
     }
 
-    #guide-pill {
-      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
-      z-index: 15; padding: 6px 16px; border-radius: 999px;
-      background: rgba(18, 20, 28, 0.78); backdrop-filter: blur(10px);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      font-size: 12px; color: #ffe4e6; pointer-events: none;
-      text-align: center; max-width: 92vw;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    .dpad-wrap {
-      position: fixed; bottom: 22px; left: 22px; z-index: 22;
-      width: 118px; height: 118px;
-      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-      gap: 4px; opacity: 0.9;
-    }
-    .dpad-btn {
-      background: rgba(18, 20, 28, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px; color: #fff; font-size: 16px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; touch-action: none;
-    }
-    .dpad-btn:active { background: #e11d48; transform: scale(0.94); }
-
-    .bottom-dock {
-      position: fixed; bottom: 22px; right: 18px;
-      z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    input, textarea {
+      user-select: text;
     }
 
-    #entrance-overlay {
-      position: fixed; inset: 0; z-index: 999;
-      background: radial-gradient(circle at center, rgba(20, 22, 32, 0.72), rgba(10, 11, 16, 0.94));
-      backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
-      transition: opacity 0.45s ease;
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-brown);
+      overflow-x: hidden;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background-image:
+        radial-gradient(rgba(217, 78, 103, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(78, 120, 168, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
     }
-    #entrance-overlay.hidden {
-      opacity: 0;
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Classic Airmail Top & Bottom Borders */
+    .airmail-strip {
+      height: 12px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--airmail-red) 0px,
+        var(--airmail-red) 14px,
+        #FFFDF9 14px,
+        #FFFDF9 22px,
+        var(--airmail-blue) 22px,
+        var(--airmail-blue) 36px,
+        #FFFDF9 36px,
+        #FFFDF9 44px
+      );
+      box-shadow: 0 1px 4px rgba(74, 55, 53, 0.08);
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    /* Stitched Crimson-Pink Pill Button */
+    .btn-stitched {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #E25A73 0%, #D1435D 100%);
+      color: #FFFDF9;
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 9999px;
+      box-shadow:
+        0 6px 16px rgba(217, 78, 103, 0.32),
+        0 2px 4px rgba(184, 56, 80, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .btn-stitched::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(255, 253, 249, 0.68);
       pointer-events: none;
     }
-    .entrance-card {
-      max-width: 430px; width: 100%; padding: 32px 26px; border-radius: 28px;
-      background: rgba(22, 24, 34, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      position: relative; z-index: 1000;
-    }
-    .entrance-tag {
-      font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
-      color: #fda4af; font-weight: 700; margin-bottom: 8px;
-    }
-    .entrance-title {
-      font-family: 'Cinzel', serif; font-size: 29px; font-weight: 700;
-      letter-spacing: 0.06em; margin-bottom: 10px;
-    }
-    .entrance-sub {
-      font-size: 13.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 22px;
-    }
-    .start-btn {
-      width: 100%; padding: 15px 22px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, #fb7185, #e11d48);
-      color: #fff; font-size: 15px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 12px 30px rgba(225, 29, 72, 0.5);
-      touch-action: manipulation;
-    }
-    .start-btn:active { transform: scale(0.97); }
 
-    #dialogue-banner {
-      position: fixed; top: 106px; left: 50%; transform: translateX(-50%) translateY(-16px);
-      z-index: 25; opacity: 0; pointer-events: none;
-      background: rgba(18, 20, 28, 0.92); backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(251, 113, 133, 0.48);
-      padding: 16px 24px; border-radius: 22px; text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
-      transition: all 0.4s ease; width: max-content; max-width: 92vw;
+    .btn-stitched:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 9px 20px rgba(217, 78, 103, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
-    #dialogue-banner.visible {
-      opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0);
-    }
-    .speaker-tag {
-      font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
-      color: #38bdf8; font-weight: 700; margin-bottom: 4px;
-    }
-    #dialogue-text {
-      font-family: 'Cormorant Garamond', serif; font-size: 23px; font-style: italic;
-      color: #fff1f2; margin-bottom: 12px;
-    }
-    .choice-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-    #customizer-modal {
-      position: fixed; inset: 0; z-index: 1005;
-      background: rgba(8, 10, 15, 0.86); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+    .btn-stitched:active {
+      transform: translateY(1px) scale(0.97);
     }
-    #customizer-modal.open { display: flex; }
-    .modal-box {
-      background: #141720; border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 24px; max-width: 480px; width: 100%; padding: 24px;
-      max-height: 88vh; overflow-y: auto;
+
+    /* Stationery Card with Dashed Stitch Frame */
+    .stationery-card {
+      background: var(--card-cream);
+      border-radius: 26px;
+      box-shadow:
+        0 14px 34px rgba(120, 82, 76, 0.10),
+        0 2px 8px rgba(120, 82, 76, 0.05);
+      border: 1.5px solid #F2E3D8;
+      position: relative;
     }
-    .modal-box h3 { font-family: 'Cinzel', serif; font-size: 19px; margin-bottom: 6px; }
-    .modal-box p.hint { font-size: 12px; color: #94a3b8; margin-bottom: 16px; line-height: 1.5; }
-    .upload-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04);
-      margin-bottom: 8px; font-size: 12.5px;
+
+    .stationery-card-dashed::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border-radius: 19px;
+      border: 1.5px dashed #E9CFCB;
+      pointer-events: none;
     }
-    .upload-row input[type="file"] { max-width: 195px; font-size: 11px; color: #cbd5e1; }
+
+    /* Lined Paper Background */
+    .lined-paper {
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #F0E2DA 31px,
+        #F0E2DA 32px
+      );
+      background-position: 0 14px;
+    }
+
+    /* Scalloped Postage Stamp Border */
+    .postage-stamp {
+      background: #FFFDF9;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(96, 65, 60, 0.12);
+      border: 2px dashed #E4C5C2;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .postage-stamp::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 18px;
+      border: 3px dotted #FFFDF9;
+      pointer-events: none;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-2.5deg); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.08); }
+      40% { transform: scale(0.98); }
+      60% { transform: scale(1.06); }
+    }
+
+    @keyframes swayString {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes screenEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popBurst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25); opacity: 0; }
+    }
+
+    .animate-float { animation: floatSlow 3.8s ease-in-out infinite; }
+    .animate-float-rev { animation: floatReverse 4.2s ease-in-out infinite; }
+    .animate-heartbeat { animation: heartbeat 1.8s ease-in-out infinite; }
+    .animate-sway { transform-origin: top center; animation: swayString 3.5s ease-in-out infinite; }
+    .animate-reel { animation: spinReel 3.2s linear infinite; }
+    .screen-active { animation: screenEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 3D Memory Card Flip */
+    .flip-card {
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner,
+    .flip-card.matched .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-card-front {
+      background: #FFFDF9;
+      border: 3px solid transparent;
+      background-image:
+        linear-gradient(#FFFDF9, #FFFDF9),
+        repeating-linear-gradient(-45deg, #D9535F 0 8px, #FFF 8px 13px, #4E78A8 13px 21px, #FFF 21px 26px);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 6px 14px rgba(105, 72, 68, 0.1);
+    }
+
+    .flip-card-back {
+      background: #FFF9F5;
+      border: 2px solid #F2CED4;
+      transform: rotateY(180deg);
+      box-shadow: 0 6px 14px rgba(217, 78, 103, 0.14);
+    }
+
+    /* Airmail Progress Bar Fill */
+    .airmail-progress-fill {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D94E67 0px,
+        #D94E67 10px,
+        #F7A8B8 10px,
+        #F7A8B8 18px,
+        #4E78A8 18px,
+        #4E78A8 28px,
+        #F7A8B8 28px,
+        #F7A8B8 36px
+      );
+      transition: width 0.06s linear;
+    }
+
+    /* Floating Background Sparkles */
+    .bg-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar for modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E8C5CA;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
 
-  <div id="canvas-container"></div>
+  <!-- Top Airmail Border -->
+  <div class="airmail-strip" aria-hidden="true"></div>
 
-  <div id="label-ankit" class="nameplate"><span></span>ANKIT</div>
-  <div id="label-anik" class="nameplate"><span></span>ANIK</div>
-  <div id="guide-pill">Tap anywhere on the floor or use arrows to move Anik — Ankit holds your hand everywhere ❤️</div>
+  <!-- Subtle Floating Background Hearts & Sparkles -->
+  <div id="bg-decorations" aria-hidden="true"></div>
 
-  <div class="top-bar">
-    <div class="pill-group">
-      <button id="music-toggle" class="glass-btn">🎵 Play Music</button>
-      <button id="ask-now-btn" class="glass-btn accent">💬 Ankit: "I wanna ask you..."</button>
-      <button id="outfit-toggle" class="glass-btn">👗 Outfit: Red &amp; Denim</button>
+  <!-- Top Floating Header Badges (Flowers badge + Sound Toggle) -->
+  <header class="w-full max-w-lg mx-auto px-4 pt-3 pb-1 flex items-center justify-between z-30 relative">
+    <button
+      id="flowers-badge"
+      onclick="triggerFlowerShower()"
+      class="opacity-0 pointer-events-none transition-all duration-500 transform -translate-y-2 inline-flex items-center gap-2 bg-[#FFFDF9]/95 border border-[#F2D5DA] shadow-sm px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7A5452] hover:scale-105 active:scale-95"
+      title="Tap for flower petals!"
+    >
+      <!-- Mini Bouquet SVG -->
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="none">
+        <path d="M10 18L16 29L22 18H10Z" fill="#F3D1B0" stroke="#B68763" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="12" cy="13" r="4.2" fill="#F26B83"/>
+        <circle cx="20" cy="13" r="4.2" fill="#F794A6"/>
+        <circle cx="16" cy="9.5" r="4.5" fill="#D94E67"/>
+        <circle cx="16" cy="9.5" r="1.5" fill="#FFE082"/>
+        <circle cx="12" cy="13" r="1.3" fill="#FFE082"/>
+        <circle cx="20" cy="13" r="1.3" fill="#FFE082"/>
+        <path d="M13 21.5C15 22.5 17 22.5 19 21.5" stroke="#D94E67" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>You got flowers</span>
+    </button>
+
+    <div class="flex items-center gap-2 ml-auto">
+      <button
+        id="music-toggle-btn"
+        onclick="toggleAmbientMusic()"
+        class="inline-flex items-center gap-1.5 bg-[#FFFDF9]/95 border border-[#F2D5DA] shadow-sm px-3 py-1.5 rounded-full text-xs font-bold text-[#8C6664] hover:text-[#D94E67] transition active:scale-95"
+        aria-label="Toggle gentle music box"
+      >
+        <span id="music-icon">🎵</span>
+        <span id="music-label" class="hidden sm:inline">Music Off</span>
+      </button>
     </div>
-    <div class="pill-group">
-      <button id="open-customizer" class="glass-btn">🖼️ Music &amp; Gallery Photos</button>
-    </div>
+  </header>
+
+  <!-- Main Interactive Viewport Container -->
+  <main id="app-container" class="flex-1 w-full max-w-md mx-auto px-4 py-2 flex flex-col items-center justify-center relative z-20">
+
+    <!-- =========================================================
+         SCREEN 1: INTRO CARD ("Hii Cutie, you've got a letter")
+         ========================================================= -->
+    <section id="screen-1" class="w-full flex flex-col items-center text-center screen-active">
+      <div class="relative w-full max-w-[355px] mt-12">
+
+        <!-- Peeking Cute White Cat Holding Love Letter (Top Edge) -->
+        <div class="absolute -top-[62px] left-1/2 -translate-x-1/2 z-20 w-36 h-24 pointer-events-none">
+          <svg viewBox="0 0 160 110" class="w-full h-full drop-shadow-sm">
+            <!-- Left & Right Ears -->
+            <path d="M44 46 L38 14 L64 32 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M46 41 L43 22 L59 33 Z" fill="#F8BBD0"/>
+            <path d="M116 46 L122 14 L96 32 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M114 41 L117 22 L101 33 Z" fill="#F8BBD0"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="54" rx="40" ry="30" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5"/>
+            <!-- Cute Eyes -->
+            <circle cx="65" cy="50" r="3.6" fill="#4A3735"/>
+            <circle cx="63.8" cy="48.8" r="1.2" fill="#FFF"/>
+            <circle cx="95" cy="50" r="3.6" fill="#4A3735"/>
+            <circle cx="93.8" cy="48.8" r="1.2" fill="#FFF"/>
+            <!-- Rosy Cheeks -->
+            <ellipse cx="56" cy="57" rx="5.5" ry="3.2" fill="#F7A8B8" opacity="0.75"/>
+            <ellipse cx="104" cy="57" rx="5.5" ry="3.2" fill="#F7A8B8" opacity="0.75"/>
+            <!-- Nose & Mouth -->
+            <path d="M77.5 55.5 L82.5 55.5 L80 58.5 Z" fill="#F27990"/>
+            <path d="M74 60 Q77 63.5 80 60 Q83 63.5 86 60" fill="none" stroke="#5A4240" stroke-width="2" stroke-linecap="round"/>
+            <!-- Whiskers -->
+            <line x1="34" y1="52" x2="46" y2="54" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="33" y1="59" x2="45" y2="59" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="126" y1="52" x2="114" y2="54" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="127" y1="59" x2="115" y2="59" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Mini Envelope Held by Paws -->
+            <rect x="55" y="67" width="50" height="33" rx="6" fill="#FCE9EC" stroke="#5A4240" stroke-width="2.2"/>
+            <path d="M56 69 L80 86 L104 69" fill="none" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M80 79 C78 76.5 74 77.5 74 80.5 C74 83.5 80 87 80 87 C80 87 86 83.5 86 80.5 C86 77.5 82 76.5 80 79 Z" fill="#D94E67"/>
+            <!-- Paws -->
+            <ellipse cx="55" cy="79" rx="8.5" ry="6.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+            <ellipse cx="105" cy="79" rx="8.5" ry="6.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+          </svg>
+        </div>
+
+        <!-- Floating Pink Paper Airplane (Top Left) -->
+        <div class="absolute -left-5 top-4 z-20 w-16 h-16 animate-float pointer-events-none">
+          <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
+            <path d="M10 38 L68 16 L50 64 L36 47 L68 16 L28 43 Z" fill="#F9B8C6" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M28 43 L36 47 L33 59 Z" fill="#E38297" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8 54 Q15 58 22 53" fill="none" stroke="#D94E67" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Floating Gift Box with Pink Ribbon (Top Right) -->
+        <div class="absolute -right-4 top-6 z-20 w-16 h-16 animate-float-rev pointer-events-none">
+          <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
+            <rect x="18" y="34" width="44" height="32" rx="6" fill="#FFF5F7" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="15" y="26" width="50" height="10" rx="4" fill="#FCE2E7" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="36" y="26" width="8" height="40" fill="#E96B84" stroke="#5A4240" stroke-width="1.8"/>
+            <path d="M40 26 C31 15 21 21 29 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+            <path d="M40 26 C49 15 59 21 51 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Red Wax Seal (Bottom Left) -->
+        <div class="absolute -left-4 -bottom-4 z-20 w-14 h-14 animate-float-rev pointer-events-none">
+          <svg viewBox="0 0 70 70" class="w-full h-full drop-shadow-sm">
+            <circle cx="35" cy="35" r="25" fill="#D94E67" stroke="#9F2B41" stroke-width="2.2"/>
+            <circle cx="35" cy="35" r="18" fill="none" stroke="#F497A8" stroke-width="1.6"/>
+            <path d="M35 30 C32.5 26.5 27 28 27 32.5 C27 37 35 42.5 35 42.5 C35 42.5 43 37 43 32.5 C43 28 37.5 26.5 35 30 Z" fill="#F8B4C1"/>
+          </svg>
+        </div>
+
+        <!-- Pink Inkwell & Gold Fountain Pen (Bottom Right) -->
+        <div class="absolute -right-5 -bottom-4 z-20 w-16 h-16 animate-float pointer-events-none">
+          <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
+            <!-- Ink Bottle -->
+            <rect x="20" y="38" width="28" height="24" rx="7" fill="#F7B7C5" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="26" y="31" width="16" height="7" rx="2.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
+            <circle cx="34" cy="50" r="4" fill="#D94E67" opacity="0.65"/>
+            <!-- Gold Fountain Pen -->
+            <path d="M44 42 L64 16 L69 20 L49 46 L42 48 Z" fill="#F3C969" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="45" y1="45" x2="54" y2="33" stroke="#5A4240" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- Main Intro White Stationery Card -->
+        <div class="stationery-card stationery-card-dashed px-6 pt-12 pb-9">
+          <span class="inline-block bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-3.5 py-1 rounded-full tracking-wide mb-4">
+            Happy Letter Day
+          </span>
+
+          <h1 class="text-[28px] sm:text-[32px] font-bold leading-tight text-[#4A3735] mb-3">
+            Hii <span id="display-recipient" class="text-[#D94E67]">Cutie</span>,<br />
+            you've got a letter
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-[#8C7370] font-medium mb-7">
+            Sealed with love and sent just to you.
+          </p>
+
+          <button onclick="goToScreen(2)" class="btn-stitched text-base">
+            <span>Open it</span>
+            <span class="text-sm">💌</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: WAX SEAL ENVELOPE ("Sealed with love")
+         ========================================================= -->
+    <section id="screen-2" class="w-full hidden flex-col items-center text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#C48B93] mb-1">Step 1 of 7</span>
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-5">Sealed with love</h2>
+
+      <!-- 3D Cream Envelope with Interactive Red Double-Heart Wax Seal -->
+      <div
+        id="seal-envelope-box"
+        class="relative w-full max-w-[330px] aspect-[1.45/1] rounded-3xl bg-[#FBF1E4] border-2 border-[#E7D4C3] shadow-xl cursor-pointer overflow-hidden flex items-center justify-center transition-transform duration-200 select-none"
+      >
+        <!-- Envelope Flap & Fold SVG -->
+        <svg viewBox="0 0 340 235" class="w-full h-full">
+          <defs>
+            <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF9F0"/>
+              <stop offset="100%" stop-color="#F5E6D3"/>
+            </linearGradient>
+            <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF9"/>
+              <stop offset="100%" stop-color="#EFE0CE"/>
+            </linearGradient>
+          </defs>
+          <!-- Base -->
+          <rect x="0" y="0" width="340" height="235" fill="url(#envBody)"/>
+          <!-- Side & Bottom Folds -->
+          <path d="M0 0 L170 125 L0 235 Z" fill="#F6E8D7" stroke="#E4D0BC" stroke-width="1.5"/>
+          <path d="M340 0 L170 125 L340 235 Z" fill="#F6E8D7" stroke="#E4D0BC" stroke-width="1.5"/>
+          <path d="M0 235 L170 112 L340 235 Z" fill="#F9EDE0" stroke="#E2CCB7" stroke-width="1.5"/>
+          <!-- Top Triangular Flap -->
+          <path id="envelope-top-flap" d="M0 0 L170 135 L340 0 Z" fill="url(#envFlap)" stroke="#DFC7B0" stroke-width="2" style="transform-origin: 170px 0px; transition: transform 0.6s ease;"/>
+          <!-- Subtle Airmail Corner Accent -->
+          <text x="24" y="212" fill="#B59B8C" font-size="11" font-family="Quicksand, sans-serif" font-weight="700" letter-spacing="1.5">PAR AVION • LOVE MAIL</text>
+        </svg>
+
+        <!-- Glowing Red Double-Heart Wax Seal -->
+        <div
+          id="wax-seal-target"
+          class="absolute inset-0 flex items-center justify-center"
+        >
+          <div id="wax-seal-disc" class="relative w-24 h-24 rounded-full flex items-center justify-center animate-heartbeat transition-transform duration-150">
+            <!-- Outer Glow Ring -->
+            <div id="seal-glow" class="absolute inset-0 rounded-full bg-[#D94E67]/25 blur-md scale-110 transition-opacity"></div>
+            <svg viewBox="0 0 100 100" class="w-full h-full relative z-10 drop-shadow-md">
+              <!-- Organic Wax Blob Edge -->
+              <path d="M50 6 C62 6 73 11 81 19 C89 27 94 38 94 50 C94 63 88 74 80 82 C72 90 61 94 50 94 C38 94 27 89 19 81 C11 73 6 62 6 50 C6 37 11 26 20 18 C28 10 38 6 50 6 Z" fill="#D4435C" stroke="#9D263B" stroke-width="2.5"/>
+              <circle cx="50" cy="50" r="34" fill="#C63851" stroke="#E97A8E" stroke-width="2"/>
+              <!-- Double Interlocking Hearts -->
+              <path d="M44 43 C41 38.5 34 40 34 45.5 C34 51 44 57.5 44 57.5 C44 57.5 54 51 54 45.5 C54 40 47 38.5 44 43 Z" fill="#FAD0D8"/>
+              <path d="M57 47 C54.5 43.5 49 44.5 49 49 C49 53.5 57 59 57 59 C57 59 65 53.5 65 49 C65 44.5 59.5 43.5 57 47 Z" fill="#FFFDF9" opacity="0.92"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashed Airmail Hold Progress Bar -->
+      <div class="w-full max-w-[270px] mt-6">
+        <div class="w-full h-4 rounded-full bg-[#FFFDF9] border-2 border-dashed border-[#DFB9BF] p-0.5 overflow-hidden shadow-inner">
+          <div id="seal-progress-bar" class="h-full w-0 rounded-full airmail-progress-fill"></div>
+        </div>
+        <p id="seal-instruction" class="text-sm font-bold text-[#8C7370] mt-2.5 flex items-center justify-center gap-1.5">
+          <span>👆</span>
+          <span>Hold the seal to open it</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: MAIN HANDWRITTEN LETTER ("Dear you,")
+         ========================================================= -->
+    <section id="screen-3" class="w-full hidden flex-col items-center">
+      <div class="stationery-card lined-paper w-full max-w-[360px] px-6 pt-7 pb-10 relative overflow-visible">
+        <!-- Small Top Red Stamp -->
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C78F96]">Personal Delivery</span>
+          <div class="w-9 h-10 bg-[#FCE8EC] border border-dashed border-[#D94E67] rounded-md flex items-center justify-center text-[#D94E67] text-sm shadow-xs">
+            ♥
+          </div>
+        </div>
+
+        <!-- Handwritten Letter Content -->
+        <div id="letter-body" class="font-handwriting text-[23px] sm:text-[25px] leading-[32px] text-[#43302E] text-left space-y-4 min-h-[245px]">
+          <p id="letter-salutation" class="font-bold text-[#D94E67] text-[27px]"></p>
+          <p id="letter-p1"></p>
+          <p id="letter-p2"></p>
+        </div>
+
+        <!-- Gold Fountain Pen & Pink Inkwell Resting at Bottom-Right -->
+        <div class="absolute -right-3 -bottom-5 w-20 h-20 pointer-events-none">
+          <svg viewBox="0 0 90 90" class="w-full h-full drop-shadow-sm">
+            <rect x="22" y="45" width="32" height="27" rx="8" fill="#F8BCC9" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="29" y="37" width="18" height="8" rx="3" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
+            <path d="M38 55 C36 52.5 32.5 53.5 32.5 56 C32.5 58.5 38 62 38 62 C38 62 43.5 58.5 43.5 56 C43.5 53.5 40 52.5 38 55 Z" fill="#D94E67"/>
+            <path d="M47 48 L72 17 L78 22 L53 53 L44 56 Z" fill="#F4CA64" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="48" y1="52" x2="60" y2="37" stroke="#5A4240" stroke-width="1.6"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="mt-7">
+        <button onclick="goToScreen(4)" class="btn-stitched text-base">
+          <span>P.S. there's more</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: CLOTHESLINE POSTCARDS ("A few P.S. for you")
+         ========================================================= -->
+    <section id="screen-4" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735]">A few P.S. for you</h2>
+      <p class="text-sm text-[#8C7370] font-semibold mt-1 mb-3">Tap each postcard</p>
+
+      <!-- Curved Clothesline String with 3 Hanging Pastel Postcards -->
+      <div class="relative w-full max-w-[360px] pt-3 pb-2">
+        <!-- Curved String SVG -->
+        <svg viewBox="0 0 360 40" class="w-full h-9 overflow-visible">
+          <path d="M-10 8 Q180 34 370 8" fill="none" stroke="#9C7A6B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 3 Hanging Postcards -->
+        <div class="grid grid-cols-3 gap-2.5 -mt-5 px-1">
+          <!-- Postcard 1: Cream with Heart Stamp -->
+          <button
+            id="postcard-btn-0"
+            onclick="selectPostcard(0)"
+            class="group relative flex flex-col items-center animate-sway focus:outline-none"
+          >
+            <!-- Wooden Clothespin -->
+            <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
+            <div id="postcard-card-0" class="w-full aspect-[1/1.15] rounded-2xl bg-[#FFFDF8] border-2 border-[#EBD8C8] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div class="w-full flex justify-between items-center">
+                <span class="text-[10px] font-bold text-[#B39488]">#01</span>
+                <span class="w-5 h-5 rounded-sm bg-[#FCE6EA] border border-dashed border-[#D94E67] flex items-center justify-center text-[10px] text-[#D94E67]">♥</span>
+              </div>
+              <div class="text-2xl">💌</div>
+              <span class="text-[11px] font-bold text-[#7A5C58]">Tap me</span>
+            </div>
+          </button>
+
+          <!-- Postcard 2: Pastel Blue with Sun/Flower Stamp -->
+          <button
+            id="postcard-btn-1"
+            onclick="selectPostcard(1)"
+            class="group relative flex flex-col items-center animate-sway focus:outline-none mt-2"
+            style="animation-delay: 0.6s;"
+          >
+            <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
+            <div id="postcard-card-1" class="w-full aspect-[1/1.15] rounded-2xl bg-[#EAF4FB] border-2 border-[#C7DFEF] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div class="w-full flex justify-between items-center">
+                <span class="text-[10px] font-bold text-[#6B8FA8]">#02</span>
+                <span class="w-5 h-5 rounded-sm bg-[#FFF7D6] border border-dashed border-[#E2A93B] flex items-center justify-center text-[10px]">🌼</span>
+              </div>
+              <div class="text-2xl">☁️</div>
+              <span class="text-[11px] font-bold text-[#52748C]">Tap me</span>
+            </div>
+          </button>
+
+          <!-- Postcard 3: Sage Green with Star Stamp -->
+          <button
+            id="postcard-btn-2"
+            onclick="selectPostcard(2)"
+            class="group relative flex flex-col items-center animate-sway focus:outline-none"
+            style="animation-delay: 1.2s;"
+          >
+            <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
+            <div id="postcard-card-2" class="w-full aspect-[1/1.15] rounded-2xl bg-[#ECF6EE] border-2 border-[#C6E0CB] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div class="w-full flex justify-between items-center">
+                <span class="text-[10px] font-bold text-[#6A9173]">#03</span>
+                <span class="w-5 h-5 rounded-sm bg-[#FFF3D1] border border-dashed border-[#D99B26] flex items-center justify-center text-[10px]">⭐</span>
+              </div>
+              <div class="text-2xl">🌿</div>
+              <span class="text-[11px] font-bold text-[#4E7356]">Tap me</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashed Note Card Reveal Area -->
+      <div class="w-full max-w-[350px] mt-4">
+        <div id="ps-reveal-box" class="stationery-card stationery-card-dashed px-5 py-5 min-h-[115px] flex flex-col items-center justify-center relative">
+          <div id="ps-wax-badge" class="hidden w-8 h-8 rounded-full bg-[#D94E67] text-white font-bold text-sm items-center justify-center shadow-sm border-2 border-[#F7B7C5] mb-2">
+            1
+          </div>
+          <p id="ps-note-text" class="font-handwriting text-2xl text-[#5A4240] leading-snug">
+            Tap any hanging postcard above to read its secret P.S. note...
+          </p>
+        </div>
+      </div>
+
+      <!-- Progress Dots & Next Button -->
+      <div class="mt-5 flex flex-col items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span id="ps-dot-0" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
+          <span id="ps-dot-1" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
+          <span id="ps-dot-2" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
+        </div>
+
+        <button id="ps-next-btn" onclick="goToScreen(5)" class="btn-stitched text-base opacity-85">
+          <span>One more secret</span>
+          <span>🤫</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: INVISIBLE INK SCRATCH/RUB CARD ("One more secret")
+         ========================================================= -->
+    <section id="screen-5" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-4">One more secret</h2>
+
+      <!-- Warm Cream Textured Paper with Interactive Invisible Ink Canvas -->
+      <div
+        id="invisible-ink-card"
+        class="relative w-full max-w-[345px] h-[230px] rounded-3xl bg-[#F8EFE2] border-2 border-[#E7D4C0] shadow-lg overflow-hidden flex items-center justify-center p-6 cursor-crosshair touch-none"
+      >
+        <!-- Underlying Secret Handwritten Note -->
+        <div class="relative z-10 text-center pointer-events-none">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#D94E67] mb-2">Invisible Ink Revealed</span>
+          <p id="secret-ink-text" class="font-handwriting text-[26px] sm:text-[28px] leading-snug text-[#4A3735] font-semibold">
+            P.P.S. I still keep the first note you ever wrote me. I read it when I miss you.
+          </p>
+        </div>
+
+        <!-- Interactive Frost/Invisible Ink Overlay Canvas -->
+        <canvas id="ink-scratch-canvas" class="absolute inset-0 w-full h-full z-20 transition-opacity duration-700"></canvas>
+      </div>
+
+      <!-- Warming Progress Bar -->
+      <div class="w-full max-w-[270px] mt-5">
+        <div class="w-full h-3.5 rounded-full bg-[#FFFDF9] border-2 border-dashed border-[#DFB9BF] p-0.5 overflow-hidden">
+          <div id="ink-progress-bar" class="h-full w-0 rounded-full airmail-progress-fill"></div>
+        </div>
+        <p id="ink-instruction" class="text-sm font-bold text-[#8C7370] mt-2">
+          ✨ Rub the paper to warm the ink
+        </p>
+      </div>
+
+      <div id="ink-next-wrap" class="mt-5 opacity-0 pointer-events-none transition-all duration-500 transform translate-y-2">
+        <button onclick="goToScreen(6)" class="btn-stitched text-base">
+          <span>Tucked in the envelope</span>
+          <span>📮</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 6: PHOTO / STAMP GALLERY ("Tucked in the envelope")
+         ========================================================= -->
+    <section id="screen-6" class="w-full hidden flex-col items-center text-center">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <h2 class="text-2xl sm:text-[26px] font-bold text-[#4A3735]">Tucked in the envelope</h2>
+        <span id="stamp-counter-pill" class="bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-2.5 py-0.5 rounded-full">
+          1/5
+        </span>
+      </div>
+
+      <!-- Central Scalloped Postage Stamp Display -->
+      <div class="relative w-full max-w-[330px] my-2 flex flex-col items-center">
+        <div id="featured-stamp-card" class="postage-stamp w-56 sm:w-60 aspect-[1/1.08] flex flex-col items-center justify-between bg-[#FFFDF9] cursor-pointer" onclick="cycleStamp(1)">
+          <div class="w-full flex items-center justify-between px-1 text-[10px] font-bold text-[#B38B8E]">
+            <span>LOVE POST</span>
+            <span>05¢</span>
+          </div>
+          <!-- Dynamic Kawaii Illustration Container -->
+          <div id="featured-stamp-art" class="w-36 h-36 flex items-center justify-center"></div>
+          <p id="featured-stamp-caption" class="font-handwriting text-2xl font-bold text-[#4A3735] pb-0.5">
+            Us
+          </p>
+        </div>
+
+        <!-- 5 Clickable Thumbnail Stamps Row -->
+        <div id="stamp-thumbnails" class="grid grid-cols-5 gap-2 w-full mt-4 px-1"></div>
+      </div>
+
+      <p class="text-xs font-bold text-[#8C7370] mt-2">
+        Tap a stamp to bring it close • <span class="text-[#D94E67]">Keep these with the letter.</span>
+      </p>
+
+      <div class="mt-5">
+        <button onclick="goToScreen(7)" class="btn-stitched text-base">
+          <span>Play a little game</span>
+          <span>🎮</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 7: MEMORY MATCH MINI-GAME ("Match the stamps")
+         ========================================================= -->
+    <section id="screen-7" class="w-full hidden flex-col items-center text-center relative">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735]">Match the stamps</h2>
+      <p class="text-sm text-[#8C7370] font-semibold mt-0.5 mb-4">Find the three pairs.</p>
+
+      <!-- 3x2 Grid of 6 Airmail-Bordered Cards -->
+      <div id="memory-grid" class="grid grid-cols-3 gap-3 w-full max-w-[320px] relative"></div>
+
+      <!-- Cute Peeking Cat at Bottom-Right of Game Grid -->
+      <div class="w-full max-w-[330px] flex items-center justify-between mt-3 px-2">
+        <button id="skip-game-btn" onclick="autoCompleteMemoryGame()" class="text-xs font-bold text-[#9E827F] underline hover:text-[#D94E67] transition">
+          Just show me
+        </button>
+
+        <!-- Mini White Cat Holding a Heart -->
+        <div class="w-14 h-12 pointer-events-none">
+          <svg viewBox="0 0 90 75" class="w-full h-full">
+            <path d="M22 34 L18 10 L36 24 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M68 34 L72 10 L54 24 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <ellipse cx="45" cy="42" rx="26" ry="20" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+            <circle cx="36" cy="39" r="2.6" fill="#4A3735"/>
+            <circle cx="54" cy="39" r="2.6" fill="#4A3735"/>
+            <ellipse cx="30" cy="44" rx="4" ry="2.2" fill="#F7A8B8"/>
+            <ellipse cx="60" cy="44" rx="4" ry="2.2" fill="#F7A8B8"/>
+            <path d="M45 48 C42.5 44.5 37.5 46 37.5 50 C37.5 54 45 59 45 59 C45 59 52.5 54 52.5 50 C52.5 46 47.5 44.5 45 48 Z" fill="#D94E67"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Match Victory Message Box -->
+      <div id="game-win-box" class="hidden w-full max-w-[340px] mt-3 stationery-card stationery-card-dashed px-4 py-4 flex-col items-center screen-active">
+        <p class="font-handwriting text-2xl font-bold text-[#D94E67] mb-3">
+          Just like these stamps, we're a perfect match.
+        </p>
+        <button onclick="goToScreen(8)" class="btn-stitched text-base">
+          <span>Our songs</span>
+          <span>🎧</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 8: RETRO CASSETTE MIXTAPE ("I made you a mixtape")
+         ========================================================= -->
+    <section id="screen-8" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-3">I made you a mixtape</h2>
+
+      <!-- Cute Pastel Pink Retro Cassette Tape Illustration -->
+      <div class="w-full max-w-[325px] bg-[#F8C4CF] border-2 border-[#5A4240] rounded-3xl p-3.5 shadow-lg relative mb-4">
+        <!-- Corner Screws -->
+        <span class="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+        <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+        <span class="absolute bottom-2.5 left-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+        <span class="absolute bottom-2.5 right-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+
+        <!-- Inner Cream Label -->
+        <div class="bg-[#FFFDF8] border-2 border-[#5A4240] rounded-2xl px-4 py-3">
+          <div class="flex items-center justify-between border-b border-dashed border-[#E2C2C7] pb-1.5 mb-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#D94E67]">SIDE A</span>
+            <span class="font-handwriting text-xl font-bold text-[#4A3735]">For you on repeat</span>
+            <span class="text-[10px] font-bold text-[#8C7370]">60 MIN</span>
+          </div>
+
+          <!-- Cassette Reels Window -->
+          <div class="bg-[#4A3735] rounded-xl py-2.5 px-5 flex items-center justify-between">
+            <!-- Left Reel -->
+            <div id="reel-left" class="w-11 h-11 rounded-full bg-[#FFFDF9] border-2 border-[#D94E67] flex items-center justify-center">
+              <svg viewBox="0 0 40 40" class="w-8 h-8">
+                <circle cx="20" cy="20" r="6" fill="none" stroke="#5A4240" stroke-width="2"/>
+                <line x1="20" y1="4" x2="20" y2="12" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="20" y1="28" x2="20" y2="36" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="20" x2="12" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="20" x2="36" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Magnetic Tape Window -->
+            <div class="h-6 w-16 bg-[#2F2220] rounded-md border border-[#785C59] flex items-center justify-center overflow-hidden">
+              <div class="w-full h-3 bg-[#7D4E4B]"></div>
+            </div>
+
+            <!-- Right Reel -->
+            <div id="reel-right" class="w-11 h-11 rounded-full bg-[#FFFDF9] border-2 border-[#D94E67] flex items-center justify-center">
+              <svg viewBox="0 0 40 40" class="w-8 h-8">
+                <circle cx="20" cy="20" r="6" fill="none" stroke="#5A4240" stroke-width="2"/>
+                <line x1="20" y1="4" x2="20" y2="12" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="20" y1="28" x2="20" y2="36" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="20" x2="12" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="20" x2="36" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cassette Bottom Trapezoid -->
+        <div class="w-44 h-4 mx-auto mt-2 bg-[#E9A6B5] border border-[#5A4240] rounded-b-lg"></div>
+      </div>
+
+      <!-- Playable Song Tracks -->
+      <div class="w-full max-w-[335px] space-y-2.5 text-left">
+        <button
+          id="track-btn-0"
+          onclick="toggleTrack(0)"
+          class="w-full bg-[#FFFDF9] hover:bg-[#FFF5F7] border-2 border-[#F0D5DA] rounded-2xl px-4 py-3 flex items-center justify-between shadow-xs transition active:scale-98"
+        >
+          <div class="flex items-center gap-3">
+            <span id="track-icon-0" class="w-9 h-9 rounded-full bg-[#FCE6EA] text-[#D94E67] flex items-center justify-center font-bold text-sm shrink-0">
+              ▶
+            </span>
+            <div>
+              <p class="font-bold text-sm text-[#4A3735]">I love you - Akull</p>
+              <p class="text-xs text-[#8C7370]">For all the times I didn't say it</p>
+            </div>
+          </div>
+          <span id="track-eq-0" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
+        </button>
+
+        <button
+          id="track-btn-1"
+          onclick="toggleTrack(1)"
+          class="w-full bg-[#FFFDF9] hover:bg-[#FFF5F7] border-2 border-[#F0D5DA] rounded-2xl px-4 py-3 flex items-center justify-between shadow-xs transition active:scale-98"
+        >
+          <div class="flex items-center gap-3">
+            <span id="track-icon-1" class="w-9 h-9 rounded-full bg-[#FCE6EA] text-[#D94E67] flex items-center justify-center font-bold text-sm shrink-0">
+              ▶
+            </span>
+            <div>
+              <p class="font-bold text-sm text-[#4A3735]">Warm Star</p>
+              <p class="text-xs text-[#8C7370]">For the quiet late-night talks</p>
+            </div>
+          </div>
+          <span id="track-eq-1" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
+        </button>
+      </div>
+
+      <p class="text-xs font-bold text-[#8C7370] mt-3 mb-4">Tap a track to play it</p>
+
+      <button onclick="goToScreen(9)" class="btn-stitched text-base">
+        <span>One last thing</span>
+        <span>💌</span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 9: FINAL MAILBOX SCREEN ("Happy Letter Day!")
+         ========================================================= -->
+    <section id="screen-9" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-[28px] sm:text-[32px] font-bold text-[#4A3735] mb-1">Happy Letter Day!</h2>
+
+      <!-- Interactive Cute Red Postal Mailbox with Peeking White Cat -->
+      <button
+        id="mailbox-btn"
+        onclick="sendLoveBack()"
+        class="relative w-44 h-44 my-1 focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+        aria-label="Tap the post box to send love back"
+      >
+        <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-md">
+          <!-- Wooden Post -->
+          <rect x="81" y="122" width="18" height="48" rx="4" fill="#C9966B" stroke="#5A4240" stroke-width="2.5"/>
+          <!-- Mailbox Flag -->
+          <path d="M134 66 L154 66 L154 46 L142 46 L142 66" fill="#F4CA64" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Mailbox Rounded Red Body -->
+          <path d="M44 74 C44 42 136 42 136 74 L136 124 C136 128 132 131 128 131 L52 131 C48 131 44 128 44 124 Z" fill="#D94E67" stroke="#5A4240" stroke-width="2.6"/>
+          <!-- Open Slot Window -->
+          <rect x="58" y="66" width="64" height="30" rx="12" fill="#4A252B" stroke="#5A4240" stroke-width="2"/>
+          <!-- White Cat Peeking Out of Slot -->
+          <path d="M72 72 L69 57 L81 66 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M108 72 L111 57 L99 66 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="90" cy="78" rx="20" ry="14" fill="#FFFDF9"/>
+          <circle cx="83" cy="76" r="2.2" fill="#4A3735"/>
+          <circle cx="97" cy="76" r="2.2" fill="#4A3735"/>
+          <ellipse cx="78" cy="80" rx="3" ry="1.8" fill="#F7A8B8"/>
+          <ellipse cx="102" cy="80" rx="3" ry="1.8" fill="#F7A8B8"/>
+          <!-- Golden Heart Emblem on Front -->
+          <path d="M90 106 C87 101.5 80 103 80 108.5 C80 114 90 120.5 90 120.5 C90 120.5 100 114 100 108.5 C100 103 93 101.5 90 106 Z" fill="#F7CE68" stroke="#5A4240" stroke-width="2"/>
+        </svg>
+      </button>
+
+      <p class="text-xs font-bold text-[#D94E67] mb-3">
+        👆 Tap the post box to send love back
+      </p>
+
+      <!-- Framed Closing Note Card -->
+      <div class="stationery-card stationery-card-dashed w-full max-w-[345px] px-5 py-5 mb-5">
+        <p class="text-sm sm:text-[15px] text-[#5A4240] font-semibold leading-relaxed mb-3">
+          Write back soon. I'll be checking the post box (and my phone) every five minutes.
+        </p>
+        <p class="text-base font-bold text-[#4A3735]">
+          Yours always, <span id="display-signature" class="font-script text-2xl text-[#D94E67] ml-1">Me</span>
+        </p>
+      </div>
+
+      <button
+        onclick="resetExperience()"
+        class="inline-flex items-center gap-2 bg-[#FFFDF9] hover:bg-[#FCE8EC] text-[#D94E67] border-2 border-[#E6B5BE] font-bold text-sm px-6 py-2.5 rounded-full shadow-xs transition active:scale-95"
+      >
+        <span>↺</span>
+        <span>Read it again</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Pill -->
+  <div
+    id="toast-banner"
+    class="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-[#4A3735] text-[#FFFDF9] text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 transform -translate-y-2"
+  >
+    Love sent! 💌
   </div>
 
-  <div id="dialogue-banner">
-    <div id="speaker-label" class="speaker-tag">ANKIT SAYS</div>
-    <p id="dialogue-text">"Anik, wait a second... I wanna ask you something ❤️"</p>
-    <div id="dialogue-choices" class="choice-row"></div>
-  </div>
+  <!-- Subtle Bottom-Right Customize Trigger (`...`) -->
+  <button
+    onclick="openCustomizeModal()"
+    class="fixed bottom-5 right-4 z-40 w-9 h-9 rounded-full bg-[#FFFDF9]/90 border border-[#E7CFD3] text-[#8C7370] hover:text-[#D94E67] shadow-sm flex items-center justify-center text-sm font-bold transition active:scale-90"
+    title="Personalize this letter"
+    aria-label="Personalize letter"
+  >
+    •••
+  </button>
 
-  <div class="dpad-wrap" aria-label="Move Anik">
-    <div></div>
-    <button class="dpad-btn" data-dir="up">▲</button>
-    <div></div>
-    <button class="dpad-btn" data-dir="left">◀</button>
-    <button class="dpad-btn" data-dir="stop">❤️</button>
-    <button class="dpad-btn" data-dir="right">▶</button>
-    <div></div>
-    <button class="dpad-btn" data-dir="down">▼</button>
-    <div></div>
-  </div>
+  <!-- Optional Customize Letter Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#4A3735]/40 backdrop-blur-xs p-4">
+    <div class="stationery-card w-full max-w-md max-h-[88dvh] overflow-y-auto p-6 text-left relative">
+      <div class="flex items-center justify-between border-b border-[#F0DFD8] pb-3 mb-4">
+        <h3 class="text-lg font-bold text-[#4A3735]">Personalize Your Letter 💌</h3>
+        <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-[#FCE8EC] text-[#D94E67] font-bold">✕</button>
+      </div>
 
-  <div class="bottom-dock">
-    <button class="glass-btn" id="reset-walk-btn">🚶 Walk Together</button>
-    <button class="glass-btn" data-cam="follow">🎥 Follow Couple</button>
-    <button class="glass-btn" data-cam="wall">🐱 Feature Wall</button>
-  </div>
+      <div class="space-y-3.5 text-sm">
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Nickname on Intro Card</label>
+          <input id="input-recipient" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
 
-  <!-- Bulletproof Entrance Overlay -->
-  <div id="entrance-overlay">
-    <div class="entrance-card">
-      <div class="entrance-tag">Cinematic Anime Gallery</div>
-      <h1 class="entrance-title">ANKIT &amp; ANIK</h1>
-      <p class="entrance-sub">Walk together past our framed memories while Ankit holds your hand—then when Ankit says "I wanna ask you...", reply to see him kneel and propose.</p>
-      <button type="button" id="enter-btn" class="start-btn" onclick="enterGalleryNow()">Tap to Enter &amp; Play Song ✨</button>
-    </div>
-  </div>
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Letter Salutation</label>
+          <input id="input-salutation" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
 
-  <div id="customizer-modal">
-    <div class="modal-box">
-      <h3>Set Music &amp; Wall Photos</h3>
-      <p class="hint">Automatically loads <b>Music.mp3</b> and <b>A.PNG, B.PNG, C.PNG, D.PNG, P.png, Q.png</b> from your repository, or select files below:</p>
-      <div class="upload-row"><span>🎵 Song (Music.mp3)</span><input type="file" id="audio-input" accept="audio/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 1 (A.PNG)</span><input type="file" class="photo-input" data-slot="0" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 2 (B.PNG)</span><input type="file" class="photo-input" data-slot="1" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 3 (C.PNG)</span><input type="file" class="photo-input" data-slot="2" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 4 (D.PNG)</span><input type="file" class="photo-input" data-slot="3" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 5 (P.png)</span><input type="file" class="photo-input" data-slot="4" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 6 (Q.png)</span><input type="file" class="photo-input" data-slot="5" accept="image/*" /></div>
-      <div style="margin-top: 14px; text-align: right;">
-        <button type="button" id="close-customizer" class="glass-btn accent">Done</button>
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Main Letter Paragraph 1</label>
+          <textarea id="input-p1" rows="3" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Main Letter Paragraph 2</label>
+          <textarea id="input-p2" rows="2" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">P.S. Note #1</label>
+          <input id="input-ps1" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">P.S. Note #2</label>
+          <input id="input-ps2" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">P.S. Note #3</label>
+          <input id="input-ps3" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Invisible Ink Secret (P.P.S.)</label>
+          <textarea id="input-secret" rows="2" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Your Signature</label>
+          <input id="input-signature" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-5 pt-3 border-t border-[#F0DFD8]">
+        <button onclick="resetCustomizationDefaults()" class="px-4 py-2 rounded-full text-xs font-bold text-[#8C7370] hover:bg-[#F7ECEA]">
+          Reset Default
+        </button>
+        <button onclick="saveCustomization()" class="btn-stitched text-sm py-2.5 px-6">
+          Save & Apply
+        </button>
       </div>
     </div>
   </div>
 
-  <audio id="bg-music" src="Music.mp3" loop preload="auto"></audio>
+  <!-- Bottom Airmail Border -->
+  <div class="airmail-strip" aria-hidden="true"></div>
 
   <script>
-    // Immediate, dependency-free entrance handler so the button ALWAYS responds on tap/click
-    function enterGalleryNow() {
-      var overlay = document.getElementById('entrance-overlay');
-      var audioEl = document.getElementById('bg-music');
-      var musicBtn = document.getElementById('music-toggle');
+    /* =========================================================================
+       1. STATE & PERSONALIZATION DATA
+       ========================================================================= */
+    const DEFAULT_LETTER_DATA = {
+      recipient: "Cutie",
+      salutation: "Dear you,",
+      p1: "I don't say it enough, so I'm writing it down: you make ordinary days feel like something worth keeping. Thank you for every laugh, every late-night talk, and every time you stayed.",
+      p2: "Keep this letter somewhere safe and read it whenever you miss me.",
+      psNotes: [
+        "P.S. You're my favourite notification.",
+        "P.S. Every song makes more sense when I think of you.",
+        "P.S. You're still my favourite part of every single day."
+      ],
+      secretNote: "P.P.S. I still keep the first note you ever wrote me. I read it when I miss you.",
+      signature: "Me"
+    };
 
-      if (overlay) {
-        overlay.classList.add('hidden');
-        setTimeout(function () { overlay.style.display = 'none'; }, 460);
+    let letterData = JSON.parse(JSON.stringify(DEFAULT_LETTER_DATA));
+    let currentScreen = 1;
+
+    // Screen 4 state
+    let openedPostcards = [false, false, false];
+
+    // Screen 6 Stamps Gallery Data
+    const GALLERY_STAMPS = [
+      {
+        caption: "Us",
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="60" r="48" fill="#FCE8EC"/>
+          <!-- Two Cute Cats Side by Side -->
+          <path d="M31 54 L28 36 L42 46 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M55 54 L58 36 L44 46 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <ellipse cx="43" cy="64" rx="18" ry="15" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+          <circle cx="38" cy="62" r="2" fill="#4A3735"/><circle cx="48" cy="62" r="2" fill="#4A3735"/>
+          <ellipse cx="34" cy="66" rx="3" ry="1.6" fill="#F7A8B8"/>
+          <path d="M65 54 L62 36 L76 46 Z" fill="#F8EFE4" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M89 54 L92 36 L78 46 Z" fill="#F8EFE4" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <ellipse cx="77" cy="64" rx="18" ry="15" fill="#F8EFE4" stroke="#5A4240" stroke-width="2.2"/>
+          <circle cx="72" cy="62" r="2" fill="#4A3735"/><circle cx="82" cy="62" r="2" fill="#4A3735"/>
+          <ellipse cx="86" cy="66" rx="3" ry="1.6" fill="#F7A8B8"/>
+          <path d="M60 35 C57.5 31 52 32.5 52 37 C52 41.5 60 47 60 47 C60 47 68 41.5 68 37 C68 32.5 62.5 31 60 35 Z" fill="#D94E67"/>
+        </svg>`
+      },
+      {
+        caption: "Late night talks",
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="60" r="48" fill="#EBF3FA"/>
+          <path d="M68 28 A26 26 0 1 0 92 72 A21 21 0 1 1 68 28 Z" fill="#F7D06B" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="42" cy="40" r="2.5" fill="#D94E67"/>
+          <circle cx="82" cy="36" r="2" fill="#4E78A8"/>
+          <path d="M48 74 C45.5 70.5 40 72 40 76 C40 80 48 85 48 85 C48 85 56 80 56 76 C56 72 50.5 70.5 48 74 Z" fill="#D94E67"/>
+        </svg>`
+      },
+      {
+        caption: "Our laughs",
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="60" r="48" fill="#FFF4E4"/>
+          <circle cx="60" cy="62" r="28" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.4"/>
+          <path d="M46 56 Q50 51 54 56" fill="none" stroke="#4A3735" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M66 56 Q70 51 74 56" fill="none" stroke="#4A3735" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M49 66 Q60 79 71 66 Z" fill="#F27990" stroke="#5A4240" stroke-width="2"/>
+          <ellipse cx="43" cy="64" rx="4.5" ry="2.5" fill="#F7A8B8"/>
+          <ellipse cx="77" cy="64" rx="4.5" ry="2.5" fill="#F7A8B8"/>
+        </svg>`
+      },
+      {
+        caption: "Every moment",
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="60" r="48" fill="#EDF7EF"/>
+          <rect x="32" y="42" width="56" height="40" rx="10" fill="#F7B7C5" stroke="#5A4240" stroke-width="2.3"/>
+          <rect x="44" y="34" width="20" height="8" rx="3" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
+          <circle cx="60" cy="62" r="13" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.3"/>
+          <path d="M60 58 C58 55.5 54 56.5 54 59.5 C54 62.5 60 66.5 60 66.5 C60 66.5 66 62.5 66 59.5 C66 56.5 62 55.5 60 58 Z" fill="#D94E67"/>
+        </svg>`
+      },
+      {
+        caption: "Forever",
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
+          <circle cx="60" cy="60" r="48" fill="#FCE8EC"/>
+          <rect x="30" y="44" width="60" height="40" rx="8" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.3"/>
+          <path d="M31 46 L60 67 L89 46" fill="none" stroke="#5A4240" stroke-width="2.2"/>
+          <path d="M60 56 C57 52 50 53.5 50 58.5 C50 63.5 60 70 60 70 C60 70 70 63.5 70 58.5 C70 53.5 63 52 60 56 Z" fill="#D94E67"/>
+        </svg>`
       }
-      if (audioEl) {
-        var playPromise = audioEl.play();
-        if (playPromise && typeof playPromise.then === 'function') {
-          playPromise.then(function () {
-            if (musicBtn) musicBtn.textContent = '⏸️ Pause Music';
-          }).catch(function () {
-            if (musicBtn) musicBtn.textContent = '🎵 Play Music';
-          });
-        }
+    ];
+    let currentStampIndex = 0;
+
+    /* =========================================================================
+       2. INITIALIZATION & BACKGROUND PARTICLES
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      createFloatingDecorations();
+      applyLetterDataToUI();
+      setupWaxSealHold();
+      initGalleryStamps();
+      initMemoryGame();
+    });
+
+    function createFloatingDecorations() {
+      const container = document.getElementById("bg-decorations");
+      const items = ["♥", "✦", "♡", "·", "♥", "✧"];
+      const positions = [
+        { top: "12%", left: "8%", size: "13px", color: "#E89AA8", delay: "0s" },
+        { top: "22%", right: "10%", size: "15px", color: "#D94E67", delay: "1.2s" },
+        { top: "48%", left: "6%", size: "12px", color: "#7FA3C9", delay: "2.1s" },
+        { top: "68%", right: "8%", size: "14px", color: "#E89AA8", delay: "0.7s" },
+        { top: "82%", left: "12%", size: "12px", color: "#D94E67", delay: "1.8s" },
+        { top: "35%", right: "6%", size: "11px", color: "#D4A373", delay: "2.5s" }
+      ];
+
+      positions.forEach((pos, idx) => {
+        const el = document.createElement("span");
+        el.className = "bg-particle";
+        el.textContent = items[idx % items.length];
+        el.style.fontSize = pos.size;
+        el.style.color = pos.color;
+        el.style.animationDelay = pos.delay;
+        if (pos.top) el.style.top = pos.top;
+        if (pos.left) el.style.left = pos.left;
+        if (pos.right) el.style.right = pos.right;
+        container.appendChild(el);
+      });
+    }
+
+    function applyLetterDataToUI() {
+      document.getElementById("display-recipient").textContent = letterData.recipient;
+      document.getElementById("secret-ink-text").textContent = letterData.secretNote;
+      document.getElementById("display-signature").textContent = letterData.signature;
+      if (currentScreen === 3) {
+        renderLetterImmediately();
       }
     }
-  </script>
 
-  <!-- Classic Global Three.js + OrbitControls (Works on both file:// and HTTPS) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    /* =========================================================================
+       3. MULTI-SCREEN NAVIGATION
+       ========================================================================= */
+    function goToScreen(num) {
+      // Stop cassette playback when leaving screen 8
+      if (currentScreen === 8 && num !== 8) {
+        stopCassetteTracks();
+      }
 
-  <script>
-    (function () {
-      if (typeof THREE === 'undefined') {
-        document.getElementById('guide-pill').textContent = 'Please check your internet connection to load the 3D engine.';
+      for (let i = 1; i <= 9; i++) {
+        const sec = document.getElementById(`screen-${i}`);
+        if (sec) {
+          sec.classList.add("hidden");
+          sec.classList.remove("flex", "screen-active");
+        }
+      }
+
+      const target = document.getElementById(`screen-${num}`);
+      if (target) {
+        target.classList.remove("hidden");
+        target.classList.add("flex", "screen-active");
+      }
+
+      currentScreen = num;
+
+      // Show "You got flowers" badge after intro screen
+      const flowersBadge = document.getElementById("flowers-badge");
+      if (num >= 2) {
+        flowersBadge.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
+      } else {
+        flowersBadge.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
+      }
+
+      // Trigger screen-specific setup
+      if (num === 2) resetWaxSeal();
+      if (num === 3) startLetterTypewriter();
+      if (num === 5) setupInvisibleInkCanvas();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "-translate-y-2");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+      }, 2200);
+    }
+
+    function triggerFlowerShower() {
+      playSoftChime();
+      showToast("Fresh flowers just for you 🌸💐");
+      spawnHeartBurst(window.innerWidth * 0.25, 65, ["🌸", "🌷", "🌼", "💗"]);
+    }
+
+    function spawnHeartBurst(originX, originY, symbols = ["♥", "💕", "✨", "💌"]) {
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("span");
+        p.textContent = symbols[i % symbols.length];
+        p.style.position = "fixed";
+        p.style.left = `${originX}px`;
+        p.style.top = `${originY}px`;
+        p.style.fontSize = `${14 + Math.random() * 10}px`;
+        p.style.pointerEvents = "none";
+        p.style.zIndex = "60";
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 65;
+        p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+        p.style.animation = "popBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    /* =========================================================================
+       4. SCREEN 2: INTERACTIVE HOLD-TO-OPEN WAX SEAL
+       ========================================================================= */
+    let sealHoldProgress = 0;
+    let sealHolding = false;
+    let sealOpened = false;
+    let sealAnimFrame = null;
+
+    function resetWaxSeal() {
+      sealHoldProgress = 0;
+      sealHolding = false;
+      sealOpened = false;
+      document.getElementById("seal-progress-bar").style.width = "0%";
+      document.getElementById("envelope-top-flap").style.transform = "rotateX(0deg)";
+      document.getElementById("wax-seal-disc").style.transform = "scale(1)";
+      document.getElementById("seal-instruction").innerHTML = "<span>👆</span><span>Hold the seal to open it</span>";
+    }
+
+    function setupWaxSealHold() {
+      const box = document.getElementById("seal-envelope-box");
+
+      const startHold = (e) => {
+        if (sealOpened) return;
+        e.preventDefault();
+        sealHolding = true;
+        document.getElementById("wax-seal-disc").classList.remove("animate-heartbeat");
+        document.getElementById("seal-instruction").innerHTML = "<span>✨</span><span>Breaking the wax seal...</span>";
+        if (!sealAnimFrame) {
+          sealAnimFrame = requestAnimationFrame(updateSealHoldLoop);
+        }
+      };
+
+      const endHold = () => {
+        if (sealOpened) return;
+        sealHolding = false;
+        document.getElementById("wax-seal-disc").classList.add("animate-heartbeat");
+        if (sealHoldProgress < 100) {
+          document.getElementById("seal-instruction").innerHTML = "<span>👆</span><span>Hold the seal to open it</span>";
+        }
+      };
+
+      box.addEventListener("mousedown", startHold);
+      box.addEventListener("touchstart", startHold, { passive: false });
+      window.addEventListener("mouseup", endHold);
+      window.addEventListener("touchend", endHold);
+    }
+
+    function updateSealHoldLoop() {
+      if (sealOpened) {
+        sealAnimFrame = null;
         return;
       }
 
-      // ---------------------------------------------------------
-      // 1. SCENE, RENDERER & CAMERA
-      // ---------------------------------------------------------
-      const container = document.getElementById('canvas-container');
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x13141a);
-      scene.fog = new THREE.FogExp2(0x14151b, 0.014);
-
-      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 60);
-      camera.position.set(0, 1.85, 5.2);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
-      container.appendChild(renderer.domElement);
-
-      const controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.07;
-      controls.maxPolarAngle = Math.PI * 0.48;
-      controls.minPolarAngle = 0.16;
-      controls.minDistance = 1.3;
-      controls.maxDistance = 8.5;
-
-      // ---------------------------------------------------------
-      // 2. SOFT ANIME TOON GRADIENT & ROOM TEXTURES
-      // ---------------------------------------------------------
-      function createAnimeGradientMap() {
-        const c = document.createElement('canvas');
-        c.width = 5; c.height = 1;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#a6a8b8'; ctx.fillRect(0, 0, 1, 1);
-        ctx.fillStyle = '#c8cad8'; ctx.fillRect(1, 0, 1, 1);
-        ctx.fillStyle = '#e4e6f0'; ctx.fillRect(2, 0, 1, 1);
-        ctx.fillStyle = '#f6f7fb'; ctx.fillRect(3, 0, 1, 1);
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(4, 0, 1, 1);
-        const tex = new THREE.CanvasTexture(c);
-        tex.minFilter = THREE.NearestFilter;
-        tex.magFilter = THREE.NearestFilter;
-        return tex;
-      }
-      const animeGradMap = createAnimeGradientMap();
-
-      function animeMat(colorHex) {
-        return new THREE.MeshToonMaterial({ color: colorHex, gradientMap: animeGradMap });
+      if (sealHolding) {
+        sealHoldProgress = Math.min(100, sealHoldProgress + 1.85);
+      } else {
+        sealHoldProgress = Math.max(0, sealHoldProgress - 2.4);
       }
 
-      function createWhiteMarbleTexture() {
-        const c = document.createElement('canvas');
-        c.width = 1024; c.height = 1024;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#f8f9fb';
-        ctx.fillRect(0, 0, 1024, 1024);
+      const bar = document.getElementById("seal-progress-bar");
+      const disc = document.getElementById("wax-seal-disc");
+      bar.style.width = `${sealHoldProgress}%`;
 
-        for (let i = 0; i < 40; i++) {
-          ctx.beginPath();
-          let x = Math.random() * 1024;
-          let y = Math.random() * 1024;
-          ctx.moveTo(x, y);
-          for (let s = 0; s < 12; s++) {
-            x += (Math.random() - 0.35) * 140;
-            y += (Math.random() - 0.35) * 140;
-            ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = i % 5 === 0
-            ? 'rgba(212, 175, 135, 0.18)'
-            : 'rgba(155, 163, 178, ' + (0.08 + Math.random() * 0.10) + ')';
-          ctx.lineWidth = 1.2 + Math.random() * 4;
-          ctx.stroke();
-        }
-
-        ctx.strokeStyle = 'rgba(210, 215, 224, 0.6)';
-        ctx.lineWidth = 2;
-        for (let g = 0; g <= 1024; g += 256) {
-          ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 1024); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(1024, g); ctx.stroke();
-        }
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(4, 5);
-        return tex;
+      if (sealHolding) {
+        const wobble = Math.sin(sealHoldProgress * 0.45) * 3;
+        const scale = 1 + (sealHoldProgress / 100) * 0.14;
+        disc.style.transform = `scale(${scale}) rotate(${wobble}deg)`;
+      } else {
+        disc.style.transform = "scale(1)";
       }
 
-      function createFeatureWallTexture() {
-        const c = document.createElement('canvas');
-        c.width = 2048; c.height = 1024;
-        const ctx = c.getContext('2d');
-
-        ctx.fillStyle = '#fcfcfd';
-        ctx.fillRect(0, 0, 2048, 1024);
-
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(70, 60, 1908, 904);
-
-        const rad = ctx.createRadialGradient(1024, 480, 40, 1024, 480, 560);
-        rad.addColorStop(0, 'rgba(255, 224, 234, 0.85)');
-        rad.addColorStop(1, 'rgba(252, 252, 253, 0)');
-        ctx.fillStyle = rad;
-        ctx.fillRect(0, 0, 2048, 1024);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#18181b';
-        ctx.font = 'italic 700 126px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText('Will you be mine  ❤️', 1024, 340);
-
-        ctx.fillStyle = '#e11d48';
-        ctx.font = '700 32px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('ANKIT  •  FOREVER WITH  •  ANIK', 1024, 418);
-
-        const cx = 1024, cy = 700;
-        ctx.save();
-        ctx.fillStyle = 'rgba(0,0,0,0.07)';
-        ctx.beginPath(); ctx.ellipse(cx, cy + 145, 110, 20, 0, 0, Math.PI * 2); ctx.fill();
-
-        ctx.strokeStyle = '#27272a'; ctx.lineWidth = 16; ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(cx + 68, cy + 115);
-        ctx.bezierCurveTo(cx + 165, cy + 110, cx + 160, cy + 15, cx + 118, cy + 25);
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#27272a'; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.ellipse(cx, cy + 68, 74, 82, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#ffe4e6';
-        ctx.beginPath(); ctx.ellipse(cx, cy + 75, 44, 52, 0, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.moveTo(cx - 72, cy - 38); ctx.lineTo(cx - 88, cy - 118); ctx.lineTo(cx - 22, cy - 72); ctx.closePath(); ctx.fill(); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + 72, cy - 38); ctx.lineTo(cx + 88, cy - 118); ctx.lineTo(cx + 22, cy - 72); ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#fda4af';
-        ctx.beginPath(); ctx.moveTo(cx - 64, cy - 48); ctx.lineTo(cx - 76, cy - 102); ctx.lineTo(cx - 32, cy - 70); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(cx + 64, cy - 48); ctx.lineTo(cx + 76, cy - 102); ctx.lineTo(cx + 32, cy - 70); ctx.closePath(); ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.ellipse(cx, cy - 26, 86, 72, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = '#18181b';
-        ctx.beginPath(); ctx.arc(cx - 34, cy - 30, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + 34, cy - 30, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(cx - 38, cy - 34, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx + 30, cy - 34, 5, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = 'rgba(251, 113, 133, 0.58)';
-        ctx.beginPath(); ctx.ellipse(cx - 54, cy - 12, 15, 9, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(cx + 54, cy - 12, 15, 9, 0, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = '#fb7185';
-        ctx.beginPath(); ctx.arc(cx, cy - 14, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#27272a'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(cx - 8, cy - 8, 8, 0, Math.PI); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx + 8, cy - 8, 8, 0, Math.PI); ctx.stroke();
-
-        ctx.fillStyle = '#e11d48';
-        ctx.beginPath();
-        ctx.moveTo(cx, cy + 52);
-        ctx.bezierCurveTo(cx - 28, cy + 22, cx - 52, cy + 54, cx, cy + 84);
-        ctx.bezierCurveTo(cx + 52, cy + 54, cx + 28, cy + 22, cx, cy + 52);
-        ctx.fill();
-        ctx.restore();
-
-        return new THREE.CanvasTexture(c);
+      if (sealHoldProgress >= 100 && !sealOpened) {
+        sealOpened = true;
+        sealHolding = false;
+        playSoftChime();
+        const rect = disc.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        document.getElementById("seal-instruction").innerHTML = "<span>💌</span><span>Opened with love!</span>";
+        document.getElementById("envelope-top-flap").style.transform = "rotateX(180deg)";
+        disc.style.transform = "scale(0.85) translateY(24px)";
+        setTimeout(() => goToScreen(3), 650);
+        sealAnimFrame = null;
+        return;
       }
 
-      function createPlaceholderPhotoTexture(fileName, index) {
-        const c = document.createElement('canvas');
-        c.width = 512; c.height = 640;
-        const ctx = c.getContext('2d');
-        const palettes = [
-          ['#fff1f2', '#ffe4e6'], ['#f0f9ff', '#e0f2fe'], ['#fdf4ff', '#fae8ff'],
-          ['#fffbeb', '#fef3c7'], ['#f8fafc', '#f1f5f9'], ['#fff1f2', '#fecdd3']
-        ];
-        const [c1, c2] = palettes[index % palettes.length];
-        const grad = ctx.createLinearGradient(0, 0, 512, 640);
-        grad.addColorStop(0, c1); grad.addColorStop(1, c2);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 512, 640);
-
-        ctx.fillStyle = '#e11d48';
-        ctx.font = '60px serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('❤️', 256, 285);
-
-        ctx.fillStyle = '#1e293b';
-        ctx.font = '700 30px "Cormorant Garamond", serif';
-        ctx.fillText('Memory ' + (index + 1) + ' (' + fileName + ')', 256, 355);
-
-        ctx.fillStyle = '#64748b';
-        ctx.font = '17px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Loading ' + fileName + '...', 256, 398);
-
-        return new THREE.CanvasTexture(c);
+      if (sealHolding || sealHoldProgress > 0) {
+        sealAnimFrame = requestAnimationFrame(updateSealHoldLoop);
+      } else {
+        sealAnimFrame = null;
       }
+    }
 
-      // ---------------------------------------------------------
-      // 3. CLOSED ROOM: WHITE MARBLE FLOOR, WHITE WALLS, BLACK CEILING, LOW WOODEN BENCH & 6 FRAMES
-      // ---------------------------------------------------------
-      const roomW = 9.4;
-      const roomD = 12.6;
-      const roomH = 4.2;
+    /* =========================================================================
+       5. SCREEN 3: TYPEWRITER HANDWRITTEN LETTER REVEAL
+       ========================================================================= */
+    let typewriterTimer = null;
 
-      const floorMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(roomW, roomD),
-        new THREE.MeshPhysicalMaterial({
-          map: createWhiteMarbleTexture(),
-          roughness: 0.18,
-          metalness: 0.04,
-          clearcoat: 0.85,
-          clearcoatRoughness: 0.12
-        })
-      );
-      floorMesh.rotation.x = -Math.PI / 2;
-      floorMesh.receiveShadow = true;
-      scene.add(floorMesh);
+    function renderLetterImmediately() {
+      clearInterval(typewriterTimer);
+      document.getElementById("letter-salutation").textContent = letterData.salutation;
+      document.getElementById("letter-p1").textContent = letterData.p1;
+      document.getElementById("letter-p2").textContent = letterData.p2;
+    }
 
-      const whiteWallMat = new THREE.MeshStandardMaterial({ color: 0xf9fafb, roughness: 0.85 });
+    function startLetterTypewriter() {
+      clearInterval(typewriterTimer);
+      const elSal = document.getElementById("letter-salutation");
+      const elP1 = document.getElementById("letter-p1");
+      const elP2 = document.getElementById("letter-p2");
 
-      const backWall = new THREE.Mesh(
-        new THREE.PlaneGeometry(roomW, roomH),
-        new THREE.MeshBasicMaterial({ map: createFeatureWallTexture() })
-      );
-      backWall.position.set(0, roomH / 2, -roomD / 2);
-      scene.add(backWall);
+      elSal.textContent = "";
+      elP1.textContent = "";
+      elP2.textContent = "";
 
-      const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(roomW, roomH), whiteWallMat);
-      frontWall.position.set(0, roomH / 2, roomD / 2);
-      frontWall.rotation.y = Math.PI;
-      scene.add(frontWall);
-
-      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(roomD, roomH), whiteWallMat);
-      leftWall.position.set(-roomW / 2, roomH / 2, 0);
-      leftWall.rotation.y = Math.PI / 2;
-      scene.add(leftWall);
-
-      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(roomD, roomH), whiteWallMat);
-      rightWall.position.set(roomW / 2, roomH / 2, 0);
-      rightWall.rotation.y = -Math.PI / 2;
-      scene.add(rightWall);
-
-      const ceiling = new THREE.Mesh(
-        new THREE.PlaneGeometry(roomW, roomD),
-        new THREE.MeshBasicMaterial({ color: 0x0b0c10 })
-      );
-      ceiling.position.set(0, roomH, 0);
-      ceiling.rotation.x = Math.PI / 2;
-      scene.add(ceiling);
-
-      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfff8eb });
-      [-2.4, 2.4].forEach(function (lx) {
-        [-3.4, 0.0, 3.4].forEach(function (lz) {
-          const bulb = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), bulbMat);
-          bulb.rotation.x = Math.PI / 2;
-          bulb.position.set(lx, roomH - 0.005, lz);
-          scene.add(bulb);
-        });
-      });
-
-      // Low Wooden Gallery Bench
-      const benchWoodMat = new THREE.MeshStandardMaterial({ color: 0xa67346, roughness: 0.45, metalness: 0.05 });
-      const benchGroup = new THREE.Group();
-      benchGroup.position.set(0, 0, -5.05);
-      const benchTop = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.07, 0.56), benchWoodMat);
-      benchTop.position.y = 0.42;
-      benchTop.castShadow = true;
-      benchTop.receiveShadow = true;
-      benchGroup.add(benchTop);
-
-      [-0.95, 0.95].forEach(function (bx) {
-        [-0.18, 0.18].forEach(function (bz) {
-          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.40, 0.07), benchWoodMat);
-          leg.position.set(bx, 0.20, bz);
-          leg.castShadow = true;
-          benchGroup.add(leg);
-        });
-      });
-      scene.add(benchGroup);
-
-      // 6 Framed Wall Photos matching exact GitHub repository filenames:
-      // A.PNG, B.PNG, C.PNG, D.PNG, P.png, Q.png
-      const photoFileNames = ['A.PNG', 'B.PNG', 'C.PNG', 'D.PNG', 'P.png', 'Q.png'];
-      const wallPhotoMaterials = [];
-      const frameOuterMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.35 });
-      const matBoardMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const texLoader = new THREE.TextureLoader();
-
-      const frameCoords = [
-        { x: -roomW / 2 + 0.03, y: 2.0, z: 3.1, ry: Math.PI / 2 },
-        { x: -roomW / 2 + 0.03, y: 2.0, z: 0.0, ry: Math.PI / 2 },
-        { x: -roomW / 2 + 0.03, y: 2.0, z: -3.1, ry: Math.PI / 2 },
-        { x: roomW / 2 - 0.03, y: 2.0, z: 3.1, ry: -Math.PI / 2 },
-        { x: roomW / 2 - 0.03, y: 2.0, z: 0.0, ry: -Math.PI / 2 },
-        { x: roomW / 2 - 0.03, y: 2.0, z: -3.1, ry: -Math.PI / 2 }
+      const sections = [
+        { el: elSal, text: letterData.salutation },
+        { el: elP1, text: letterData.p1 },
+        { el: elP2, text: letterData.p2 }
       ];
 
-      frameCoords.forEach(function (fc, idx) {
-        const fGroup = new THREE.Group();
-        fGroup.position.set(fc.x, fc.y, fc.z);
-        fGroup.rotation.y = fc.ry;
-
-        const outer = new THREE.Mesh(new THREE.BoxGeometry(1.22, 1.52, 0.05), frameOuterMat);
-        fGroup.add(outer);
-
-        const innerMat = new THREE.Mesh(new THREE.PlaneGeometry(1.10, 1.40), matBoardMat);
-        innerMat.position.z = 0.027;
-        fGroup.add(innerMat);
-
-        const fileName = photoFileNames[idx];
-        const photoMat = new THREE.MeshBasicMaterial({
-          map: createPlaceholderPhotoTexture(fileName, idx)
-        });
-        wallPhotoMaterials.push(photoMat);
-
-        texLoader.load(
-          fileName,
-          function (tex) {
-            tex.encoding = THREE.sRGBEncoding;
-            photoMat.map = tex;
-            photoMat.needsUpdate = true;
-          },
-          undefined,
-          function () {
-            const altName = fileName === fileName.toUpperCase() ? fileName.toLowerCase() : fileName.toUpperCase();
-            texLoader.load(altName, function (texAlt) {
-              texAlt.encoding = THREE.sRGBEncoding;
-              photoMat.map = texAlt;
-              photoMat.needsUpdate = true;
-            });
-          }
-        );
-
-        const artMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 1.24), photoMat);
-        artMesh.position.z = 0.029;
-        fGroup.add(artMesh);
-
-        scene.add(fGroup);
-      });
-
-      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 1.45);
-      scene.add(hemiLight);
-
-      const keyLight = new THREE.DirectionalLight(0xfff5e8, 1.25);
-      keyLight.position.set(2.4, 4.4, 3.2);
-      keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(2048, 2048);
-      keyLight.shadow.bias = -0.0004;
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0xffe4e6, 0.75);
-      rimLight.position.set(-2.5, 2.5, -3.5);
-      scene.add(rimLight);
-
-      // ---------------------------------------------------------
-      // 4. CINEMATIC 3D ANIME CHARACTERS (Capsule helper for r128 compatibility)
-      // ---------------------------------------------------------
-      function makeCapsule(radius, length, mat) {
-        const g = new THREE.Group();
-        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, length, 16), mat);
-        cyl.castShadow = true;
-        g.add(cyl);
-        const topSph = new THREE.Mesh(new THREE.SphereGeometry(radius, 16, 12), mat);
-        topSph.position.y = length / 2;
-        g.add(topSph);
-        const botSph = new THREE.Mesh(new THREE.SphereGeometry(radius, 16, 12), mat);
-        botSph.position.y = -length / 2;
-        g.add(botSph);
-        return g;
-      }
-
-      const animeMaleSkin = animeMat(0xffe0cc);
-      const animeFemaleSkin = animeMat(0xffece0);
-      const animeHairBlack = animeMat(0x161822);
-      const animeHairBrown = animeMat(0x523426);
-      const suitNavyToon = animeMat(0x181f30);
-      const waistcoatToon = animeMat(0x252e45);
-      const whiteShirtToon = animeMat(0xffffff);
-      const tieCrimsonToon = animeMat(0xe11d48);
-      const shoeDarkToon = animeMat(0x111217);
-
-      const redShirtToon = animeMat(0xc81e32);
-      const darkBlueJeansToon = animeMat(0x1e3252);
-      const whiteCoordToon = animeMat(0xfcfcfc);
-      const goldToon = animeMat(0xfbbf24);
-
-      function addAnimeFaceDetails(headGroup, zPos, scale, isFemale) {
-        [-0.036 * scale, 0.036 * scale].forEach(function (ex) {
-          const eyeWhite = new THREE.Mesh(
-            new THREE.CircleGeometry(0.020 * scale, 18),
-            new THREE.MeshBasicMaterial({ color: 0xffffff })
-          );
-          eyeWhite.scale.set(0.95, isFemale ? 1.18 : 0.92, 1);
-          eyeWhite.position.set(ex, -0.002 * scale, zPos);
-          headGroup.add(eyeWhite);
-
-          const iris = new THREE.Mesh(
-            new THREE.CircleGeometry(0.0155 * scale, 18),
-            new THREE.MeshBasicMaterial({ color: isFemale ? 0x4a2518 : 0x1a1e2e })
-          );
-          iris.scale.set(0.92, isFemale ? 1.15 : 0.95, 1);
-          iris.position.set(ex, -0.002 * scale, zPos + 0.001);
-          headGroup.add(iris);
-
-          const sparkleBig = new THREE.Mesh(
-            new THREE.CircleGeometry(0.0055 * scale, 12),
-            new THREE.MeshBasicMaterial({ color: 0xffffff })
-          );
-          sparkleBig.position.set(ex - 0.004 * scale, 0.004 * scale, zPos + 0.002);
-          headGroup.add(sparkleBig);
-
-          const sparkleSmall = new THREE.Mesh(
-            new THREE.CircleGeometry(0.0028 * scale, 10),
-            new THREE.MeshBasicMaterial({ color: 0xffffff })
-          );
-          sparkleSmall.position.set(ex + 0.004 * scale, -0.005 * scale, zPos + 0.002);
-          headGroup.add(sparkleSmall);
-
-          const lash = new THREE.Mesh(
-            new THREE.BoxGeometry(0.036 * scale, 0.0042 * scale, 0.002),
-            new THREE.MeshBasicMaterial({ color: 0x18181b })
-          );
-          lash.position.set(ex, 0.018 * scale, zPos + 0.001);
-          headGroup.add(lash);
-        });
-
-        [-0.048 * scale, 0.048 * scale].forEach(function (bx) {
-          const blush = new THREE.Mesh(
-            new THREE.CircleGeometry(0.016 * scale, 14),
-            new THREE.MeshBasicMaterial({ color: 0xfb7185, transparent: true, opacity: isFemale ? 0.52 : 0.28 })
-          );
-          blush.scale.set(1.3, 0.7, 1);
-          blush.position.set(bx, -0.024 * scale, zPos - 0.001);
-          blush.rotation.y = bx > 0 ? 0.32 : -0.32;
-          headGroup.add(blush);
-        });
-
-        const mouth = new THREE.Mesh(
-          new THREE.CircleGeometry(0.0085 * scale, 12),
-          new THREE.MeshBasicMaterial({ color: 0xe15b6d })
-        );
-        mouth.scale.set(1.35, 0.62, 1);
-        mouth.position.set(0, -0.046 * scale, zPos - 0.002);
-        headGroup.add(mouth);
-      }
-
-      // --- BUILD ANKIT (6'1", Short Black Hair, 3-Piece Suit) ---
-      function buildAnimeAnkit() {
-        const root = new THREE.Group();
-
-        const pelvis = new THREE.Group();
-        pelvis.position.set(0, 0.99, 0);
-        root.add(pelvis);
-
-        const leftHip = new THREE.Group();
-        leftHip.position.set(-0.10, 0, 0);
-        pelvis.add(leftHip);
-
-        const leftThigh = makeCapsule(0.068, 0.35, suitNavyToon);
-        leftThigh.position.set(0, -0.21, 0);
-        leftHip.add(leftThigh);
-
-        const leftKnee = new THREE.Group();
-        leftKnee.position.set(0, -0.44, 0);
-        leftHip.add(leftKnee);
-
-        const leftShin = makeCapsule(0.055, 0.37, suitNavyToon);
-        leftShin.position.set(0, -0.22, 0);
-        leftKnee.add(leftShin);
-
-        const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.06, 0.23), shoeDarkToon);
-        leftShoe.position.set(0, -0.45, 0.05);
-        leftShoe.castShadow = true;
-        leftKnee.add(leftShoe);
-
-        const rightHip = new THREE.Group();
-        rightHip.position.set(0.10, 0, 0);
-        pelvis.add(rightHip);
-
-        const rightThigh = makeCapsule(0.068, 0.35, suitNavyToon);
-        rightThigh.position.set(0, -0.21, 0);
-        rightHip.add(rightThigh);
-
-        const rightKnee = new THREE.Group();
-        rightKnee.position.set(0, -0.44, 0);
-        rightHip.add(rightKnee);
-
-        const rightShin = makeCapsule(0.055, 0.37, suitNavyToon);
-        rightShin.position.set(0, -0.22, 0);
-        rightKnee.add(rightShin);
-
-        const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.06, 0.23), shoeDarkToon);
-        rightShoe.position.set(0, -0.45, 0.05);
-        rightShoe.castShadow = true;
-        rightKnee.add(rightShoe);
-
-        const torso = new THREE.Group();
-        pelvis.add(torso);
-
-        const waistcoat = new THREE.Mesh(new THREE.CylinderGeometry(0.168, 0.135, 0.49, 20), waistcoatToon);
-        waistcoat.position.set(0, 0.26, 0.015);
-        waistcoat.scale.set(1.06, 1, 0.68);
-        waistcoat.castShadow = true;
-        torso.add(waistcoat);
-
-        const shirtV = new THREE.Mesh(new THREE.ConeGeometry(0.070, 0.22, 14), whiteShirtToon);
-        shirtV.rotation.x = Math.PI;
-        shirtV.position.set(0, 0.41, 0.108);
-        torso.add(shirtV);
-
-        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.24, 0.014), tieCrimsonToon);
-        tie.position.set(0, 0.34, 0.124);
-        torso.add(tie);
-
-        [-1, 1].forEach(function (side) {
-          const jacketSide = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.188, 0.155, 0.55, 20, 1, false, side > 0 ? 0.15 : Math.PI - 0.15, Math.PI - 0.3),
-            suitNavyToon
-          );
-          jacketSide.position.set(side * 0.014, 0.25, 0);
-          jacketSide.scale.set(1.14, 1, 0.74);
-          jacketSide.castShadow = true;
-          torso.add(jacketSide);
-        });
-
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.056, 0.13, 16), animeMaleSkin);
-        neck.position.set(0, 0.54, 0);
-        torso.add(neck);
-
-        const headGroup = new THREE.Group();
-        headGroup.position.set(0, 0.70, 0.01);
-        torso.add(headGroup);
-
-        const face = new THREE.Mesh(new THREE.SphereGeometry(0.114, 24, 24), animeMaleSkin);
-        face.scale.set(0.92, 1.08, 0.92);
-        face.castShadow = true;
-        headGroup.add(face);
-
-        const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.122, 22, 22), animeHairBlack);
-        hairBack.position.set(0, 0.025, -0.015);
-        hairBack.scale.set(0.98, 1.05, 1.02);
-        headGroup.add(hairBack);
-
-        [-0.048, 0, 0.048].forEach(function (bx, idx) {
-          const bang = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.085, 10), animeHairBlack);
-          bang.rotation.x = Math.PI - 0.25;
-          bang.rotation.z = (idx - 1) * -0.22;
-          bang.position.set(bx, 0.068, 0.095);
-          headGroup.add(bang);
-        });
-
-        addAnimeFaceDetails(headGroup, 0.104, 1.02, false);
-
-        const leftShoulder = new THREE.Group();
-        leftShoulder.position.set(-0.21, 0.46, 0);
-        torso.add(leftShoulder);
-
-        const leftUpperArm = makeCapsule(0.046, 0.24, suitNavyToon);
-        leftUpperArm.position.set(0, -0.14, 0);
-        leftShoulder.add(leftUpperArm);
-
-        const leftElbow = new THREE.Group();
-        leftElbow.position.set(0, -0.28, 0);
-        leftShoulder.add(leftElbow);
-
-        const leftForearm = makeCapsule(0.040, 0.23, suitNavyToon);
-        leftForearm.position.set(0, -0.13, 0);
-        leftElbow.add(leftForearm);
-
-        const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), animeMaleSkin);
-        leftHand.position.set(0, -0.27, 0);
-        leftElbow.add(leftHand);
-
-        const rightShoulder = new THREE.Group();
-        rightShoulder.position.set(0.21, 0.46, 0);
-        torso.add(rightShoulder);
-
-        const rightUpperArm = makeCapsule(0.046, 0.24, suitNavyToon);
-        rightUpperArm.position.set(0, -0.14, 0);
-        rightShoulder.add(rightUpperArm);
-
-        const rightElbow = new THREE.Group();
-        rightElbow.position.set(0, -0.28, 0);
-        rightShoulder.add(rightElbow);
-
-        const rightForearm = makeCapsule(0.040, 0.23, suitNavyToon);
-        rightForearm.position.set(0, -0.13, 0);
-        rightElbow.add(rightForearm);
-
-        const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), animeMaleSkin);
-        rightHand.position.set(0, -0.27, 0);
-        rightElbow.add(rightHand);
-
-        const ringBox = new THREE.Group();
-        ringBox.position.set(0, -0.29, 0.06);
-        rightElbow.add(ringBox);
-
-        const boxBase = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.038, 0.075), animeMat(0x27272a));
-        ringBox.add(boxBase);
-
-        const boxLid = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.015, 0.075), animeMat(0x27272a));
-        boxLid.position.set(0, 0.045, -0.032);
-        boxLid.rotation.x = -1.15;
-        ringBox.add(boxLid);
-
-        const ringBand = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.0035, 10, 20), goldToon);
-        ringBand.position.set(0, 0.028, 0);
-        ringBox.add(ringBand);
-
-        const diamond = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.013, 0),
-          new THREE.MeshBasicMaterial({ color: 0xffffff })
-        );
-        diamond.position.set(0, 0.046, 0);
-        ringBox.add(diamond);
-
-        return {
-          root, pelvis, torso, headGroup,
-          leftHip, leftKnee, rightHip, rightKnee,
-          leftShoulder, leftElbow, leftHand,
-          rightShoulder, rightElbow,
-          ringBox, diamond
-        };
-      }
-
-      // --- BUILD ANIK (5'6", Long Brown Hair, Red Long-Sleeve Shirt & Dark Blue Jeans) ---
-      function buildAnimeAnik() {
-        const root = new THREE.Group();
-        const outfitMeshes = { tops: [], sleeves: [], pants: [] };
-
-        const pelvis = new THREE.Group();
-        pelvis.position.set(0, 0.90, 0);
-        root.add(pelvis);
-
-        const leftHip = new THREE.Group();
-        leftHip.position.set(-0.08, 0, 0);
-        pelvis.add(leftHip);
-
-        const leftLeg = makeCapsule(0.064, 0.72, darkBlueJeansToon);
-        leftLeg.position.set(0, -0.42, 0);
-        leftHip.add(leftLeg);
-        outfitMeshes.pants.push(leftLeg);
-
-        const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.052, 0.18), whiteCoordToon);
-        leftShoe.position.set(0, -0.87, 0.03);
-        leftHip.add(leftShoe);
-
-        const rightHip = new THREE.Group();
-        rightHip.position.set(0.08, 0, 0);
-        pelvis.add(rightHip);
-
-        const rightLeg = makeCapsule(0.064, 0.72, darkBlueJeansToon);
-        rightLeg.position.set(0, -0.42, 0);
-        rightHip.add(rightLeg);
-        outfitMeshes.pants.push(rightLeg);
-
-        const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.052, 0.18), whiteCoordToon);
-        rightShoe.position.set(0, -0.87, 0.03);
-        rightHip.add(rightShoe);
-
-        const waistBand = new THREE.Mesh(new THREE.CylinderGeometry(0.126, 0.142, 0.13, 20), darkBlueJeansToon);
-        waistBand.position.set(0, 0.03, 0);
-        waistBand.scale.set(1.05, 1, 0.76);
-        pelvis.add(waistBand);
-        outfitMeshes.pants.push(waistBand);
-
-        const torso = new THREE.Group();
-        pelvis.add(torso);
-
-        const shirtBody = new THREE.Mesh(new THREE.CylinderGeometry(0.162, 0.125, 0.35, 22), redShirtToon);
-        shirtBody.position.set(0, 0.23, 0);
-        shirtBody.scale.set(1.12, 1, 0.74);
-        shirtBody.castShadow = true;
-        torso.add(shirtBody);
-        outfitMeshes.tops.push(shirtBody);
-
-        const collarTrim = new THREE.Mesh(new THREE.TorusGeometry(0.128, 0.017, 10, 24), redShirtToon);
-        collarTrim.rotation.x = Math.PI / 2;
-        collarTrim.position.set(0, 0.405, 0);
-        collarTrim.scale.set(1.20, 0.62, 1);
-        torso.add(collarTrim);
-        outfitMeshes.tops.push(collarTrim);
-
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.040, 0.046, 0.11, 16), animeFemaleSkin);
-        neck.position.set(0, 0.45, 0);
-        torso.add(neck);
-
-        const headGroup = new THREE.Group();
-        headGroup.position.set(0, 0.59, 0.01);
-        torso.add(headGroup);
-
-        const face = new THREE.Mesh(new THREE.SphereGeometry(0.104, 24, 24), animeFemaleSkin);
-        face.scale.set(0.92, 1.05, 0.90);
-        face.castShadow = true;
-        headGroup.add(face);
-
-        const hairCrown = new THREE.Mesh(new THREE.SphereGeometry(0.113, 22, 22), animeHairBrown);
-        hairCrown.position.set(0, 0.022, -0.014);
-        hairCrown.scale.set(0.99, 1.05, 1.03);
-        headGroup.add(hairCrown);
-
-        const hairBack = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.158, 0.54, 20), animeHairBrown);
-        hairBack.position.set(0, -0.23, -0.052);
-        hairBack.scale.set(1.08, 1, 0.64);
-        hairBack.castShadow = true;
-        headGroup.add(hairBack);
-
-        [-1, 1].forEach(function (side) {
-          const sideLock = makeCapsule(0.022, 0.24, animeHairBrown);
-          sideLock.position.set(side * 0.078, -0.06, 0.055);
-          sideLock.rotation.z = side * -0.14;
-          headGroup.add(sideLock);
-        });
-
-        addAnimeFaceDetails(headGroup, 0.094, 0.96, true);
-
-        function createAnikArm(side) {
-          const shoulder = new THREE.Group();
-          shoulder.position.set(side * 0.178, 0.37, 0);
-          torso.add(shoulder);
-
-          const upperArm = makeCapsule(0.037, 0.21, redShirtToon);
-          upperArm.position.set(0, -0.12, 0);
-          shoulder.add(upperArm);
-          outfitMeshes.sleeves.push(upperArm);
-
-          const elbow = new THREE.Group();
-          elbow.position.set(0, -0.24, 0);
-          shoulder.add(elbow);
-
-          const forearm = makeCapsule(0.032, 0.20, redShirtToon);
-          forearm.position.set(0, -0.11, 0);
-          elbow.add(forearm);
-          outfitMeshes.sleeves.push(forearm);
-
-          const hand = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 12), animeFemaleSkin);
-          hand.position.set(0, -0.23, 0);
-          elbow.add(hand);
-
-          return { shoulder, elbow, hand };
+      let secIdx = 0;
+      let charIdx = 0;
+
+      typewriterTimer = setInterval(() => {
+        if (secIdx >= sections.length) {
+          clearInterval(typewriterTimer);
+          return;
         }
-
-        const leftArm = createAnikArm(-1);
-        const rightArm = createAnikArm(1);
-
-        function setOutfitStyle(style) {
-          const isRedDenim = style === 'red-denim';
-          outfitMeshes.tops.forEach(function (m) { m.material = isRedDenim ? redShirtToon : whiteCoordToon; });
-          outfitMeshes.sleeves.forEach(function (m) {
-            const mat = isRedDenim ? redShirtToon : animeFemaleSkin;
-            m.children.forEach(function (c) { c.material = mat; });
-          });
-          outfitMeshes.pants.forEach(function (m) {
-            const mat = isRedDenim ? darkBlueJeansToon : whiteCoordToon;
-            if (m.children && m.children.length) {
-              m.children.forEach(function (c) { c.material = mat; });
-            } else {
-              m.material = mat;
-            }
-          });
+        const current = sections[secIdx];
+        current.el.textContent += current.text.charAt(charIdx);
+        charIdx++;
+        if (charIdx >= current.text.length) {
+          secIdx++;
+          charIdx = 0;
         }
+      }, 22);
+    }
 
-        return { root, pelvis, torso, headGroup, leftHip, rightHip, leftArm, rightArm, setOutfitStyle };
-      }
+    /* =========================================================================
+       6. SCREEN 4: CLOTHESLINE POSTCARDS
+       ========================================================================= */
+    function selectPostcard(index) {
+      playSoftChime();
+      openedPostcards[index] = true;
 
-      const ankit = buildAnimeAnkit();
-      scene.add(ankit.root);
-
-      const anik = buildAnimeAnik();
-      scene.add(anik.root);
-
-      let currentOutfit = 'red-denim';
-      const outfitBtn = document.getElementById('outfit-toggle');
-      outfitBtn.addEventListener('click', function () {
-        currentOutfit = currentOutfit === 'red-denim' ? 'white-coord' : 'red-denim';
-        anik.setOutfitStyle(currentOutfit);
-        outfitBtn.textContent = currentOutfit === 'red-denim'
-          ? '👗 Outfit: Red & Denim'
-          : '👗 Outfit: White Co-ord';
-      });
-
-      // ---------------------------------------------------------
-      // 5. FLOATING ANIME HEARTS
-      // ---------------------------------------------------------
-      const heartShape = new THREE.Shape();
-      heartShape.moveTo(0, 0.05);
-      heartShape.bezierCurveTo(0, 0.08, -0.05, 0.08, -0.05, 0.04);
-      heartShape.bezierCurveTo(-0.05, 0.01, 0, -0.02, 0, -0.05);
-      heartShape.bezierCurveTo(0, -0.02, 0.05, 0.01, 0.05, 0.04);
-      heartShape.bezierCurveTo(0.05, 0.08, 0, 0.08, 0, 0.05);
-      const heartGeo = new THREE.ShapeGeometry(heartShape);
-      const heartMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e, side: THREE.DoubleSide });
-
-      const floatingHearts = [];
-      function spawnHearts(count, originX, originZ) {
-        for (let i = 0; i < count; i++) {
-          const h = new THREE.Mesh(heartGeo, heartMat);
-          h.position.set(originX + (Math.random() - 0.5) * 2.0, 0.7 + Math.random() * 1.1, originZ + (Math.random() - 0.5) * 1.2);
-          h.scale.setScalar(1.1 + Math.random() * 1.3);
-          scene.add(h);
-          floatingHearts.push({ mesh: h, vy: 0.008 + Math.random() * 0.01, phase: Math.random() * Math.PI * 2 });
+      // Highlight active card & update dot
+      for (let i = 0; i < 3; i++) {
+        const card = document.getElementById(`postcard-card-${i}`);
+        const dot = document.getElementById(`ps-dot-${i}`);
+        if (i === index) {
+          card.classList.add("ring-2", "ring-[#D94E67]", "-translate-y-1.5");
+        } else {
+          card.classList.remove("ring-2", "ring-[#D94E67]", "-translate-y-1.5");
+        }
+        if (openedPostcards[i]) {
+          dot.classList.remove("bg-[#E5C9CD]");
+          dot.classList.add("bg-[#D94E67]");
         }
       }
 
-      // ---------------------------------------------------------
-      // 6. TWO-STEP CONVERSATION & MOVEMENT FLOW
-      // ---------------------------------------------------------
-      const anikPos = new THREE.Vector3(0.45, 0, 3.2);
-      const ankitPos = new THREE.Vector3(-0.32, 0, 3.2);
-      let anikYaw = Math.PI;
-      let targetMovePoint = null;
+      const badge = document.getElementById("ps-wax-badge");
+      badge.classList.remove("hidden");
+      badge.classList.add("inline-flex");
+      badge.textContent = index + 1;
 
-      const keys = { up: false, down: false, left: false, right: false };
+      const noteEl = document.getElementById("ps-note-text");
+      noteEl.textContent = letterData.psNotes[index];
 
-      let mode = 'walk';
-      let modeStartTime = 0;
-      let lastHeartBurst = 0;
-      let cameraMode = 'follow';
-      let userDragging = false;
+      if (openedPostcards.every(Boolean)) {
+        const nextBtn = document.getElementById("ps-next-btn");
+        nextBtn.classList.remove("opacity-85");
+      }
+    }
 
-      const guidePill = document.getElementById('guide-pill');
-      const dialogueBanner = document.getElementById('dialogue-banner');
-      const speakerLabel = document.getElementById('speaker-label');
-      const dialogueText = document.getElementById('dialogue-text');
-      const dialogueChoices = document.getElementById('dialogue-choices');
+    /* =========================================================================
+       7. SCREEN 5: INVISIBLE INK SCRATCH / RUB WARMING CARD
+       ========================================================================= */
+    let inkRevealed = false;
 
-      function showDialogue(speaker, text, buttons) {
-        speakerLabel.textContent = speaker;
-        dialogueText.textContent = text;
-        dialogueChoices.innerHTML = '';
-        buttons.forEach(function (b) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = b.accent ? 'glass-btn accent' : 'glass-btn';
-          btn.textContent = b.label;
-          if (b.dodge) {
-            btn.addEventListener('pointerenter', function () {
-              btn.style.transform = 'translate(' + ((Math.random() - 0.5) * 130) + 'px, ' + ((Math.random() - 0.5) * 65) + 'px)';
-            });
-          }
-          btn.addEventListener('click', b.onClick);
-          dialogueChoices.appendChild(btn);
-        });
-        dialogueBanner.classList.add('visible');
+    function setupInvisibleInkCanvas() {
+      inkRevealed = false;
+      const card = document.getElementById("invisible-ink-card");
+      const canvas = document.getElementById("ink-scratch-canvas");
+      const bar = document.getElementById("ink-progress-bar");
+      const nextWrap = document.getElementById("ink-next-wrap");
+      const instruction = document.getElementById("ink-instruction");
+
+      canvas.style.opacity = "1";
+      canvas.style.pointerEvents = "auto";
+      bar.style.width = "0%";
+      nextWrap.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
+      instruction.textContent = "✨ Rub the paper to warm the ink";
+
+      const rect = card.getBoundingClientRect();
+      canvas.width = rect.width || 330;
+      canvas.height = rect.height || 230;
+
+      const ctx = canvas.getContext("2d");
+      // Fill warm textured parchment overlay hiding the invisible ink
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#F4E7D7";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle paper grain dots & hint watermark
+      ctx.fillStyle = "#DFCBB5";
+      for (let i = 0; i < 90; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 1.3, 0, Math.PI * 2);
+        ctx.fill();
       }
 
-      window.addEventListener('keydown', function (e) {
-        if (['ArrowUp', 'KeyW'].includes(e.code)) { keys.up = true; targetMovePoint = null; }
-        if (['ArrowDown', 'KeyS'].includes(e.code)) { keys.down = true; targetMovePoint = null; }
-        if (['ArrowLeft', 'KeyA'].includes(e.code)) { keys.left = true; targetMovePoint = null; }
-        if (['ArrowRight', 'KeyD'].includes(e.code)) { keys.right = true; targetMovePoint = null; }
+      ctx.strokeStyle = "#DEC6B0";
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#B09383";
+      ctx.font = "700 15px Quicksand, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Hidden in invisible ink...", canvas.width / 2, canvas.height / 2 - 6);
+      ctx.font = "600 13px Quicksand, sans-serif";
+      ctx.fillText("(Swipe back & forth to warm)", canvas.width / 2, canvas.height / 2 + 16);
+
+      let isDrawing = false;
+      let strokeCount = 0;
+
+      const scratchAt = (clientX, clientY) => {
+        if (inkRevealed) return;
+        const bounds = canvas.getBoundingClientRect();
+        const x = clientX - bounds.left;
+        const y = clientY - bounds.top;
+
+        ctx.globalCompositeOperation = "destination-out";
+        const grad = ctx.createRadialGradient(x, y, 4, x, y, 28);
+        grad.addColorStop(0, "rgba(0,0,0,1)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokeCount++;
+        const pct = Math.min(100, Math.round((strokeCount / 42) * 100));
+        bar.style.width = `${pct}%`;
+
+        if (pct >= 100 && !inkRevealed) {
+          inkRevealed = true;
+          playSoftChime();
+          canvas.style.opacity = "0";
+          canvas.style.pointerEvents = "none";
+          instruction.textContent = "💌 Warmed & revealed!";
+          nextWrap.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
+        }
+      };
+
+      canvas.onmousedown = (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); };
+      canvas.onmousemove = (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); };
+      window.addEventListener("mouseup", () => { isDrawing = false; });
+
+      canvas.ontouchstart = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const t = e.touches[0];
+        scratchAt(t.clientX, t.clientY);
+      };
+      canvas.ontouchmove = (e) => {
+        e.preventDefault();
+        if (!isDrawing) return;
+        const t = e.touches[0];
+        scratchAt(t.clientX, t.clientY);
+      };
+      canvas.ontouchend = () => { isDrawing = false; };
+    }
+
+    /* =========================================================================
+       8. SCREEN 6: PHOTO / STAMP GALLERY ("Tucked in the envelope")
+       ========================================================================= */
+    function initGalleryStamps() {
+      const thumbs = document.getElementById("stamp-thumbnails");
+      thumbs.innerHTML = "";
+      GALLERY_STAMPS.forEach((stamp, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `thumb-stamp-${idx}`;
+        btn.onclick = () => selectGalleryStamp(idx);
+        btn.className = "bg-[#FFFDF9] border-2 border-dashed border-[#E2C2C7] rounded-xl p-1.5 shadow-xs transition-transform hover:scale-105 active:scale-95 flex items-center justify-center aspect-square";
+        btn.innerHTML = `<div class="w-10 h-10">${stamp.svg}</div>`;
+        thumbs.appendChild(btn);
       });
-      window.addEventListener('keyup', function (e) {
-        if (['ArrowUp', 'KeyW'].includes(e.code)) keys.up = false;
-        if (['ArrowDown', 'KeyS'].includes(e.code)) keys.down = false;
-        if (['ArrowLeft', 'KeyA'].includes(e.code)) keys.left = false;
-        if (['ArrowRight', 'KeyD'].includes(e.code)) keys.right = false;
-      });
+      selectGalleryStamp(0);
+    }
 
-      document.querySelectorAll('.dpad-btn').forEach(function (btn) {
-        const dir = btn.dataset.dir;
-        const setDir = function (val) {
-          if (dir === 'stop') { targetMovePoint = null; return; }
-          keys[dir] = val;
-          if (val) targetMovePoint = null;
-        };
-        btn.addEventListener('pointerdown', function (e) { e.preventDefault(); setDir(true); });
-        btn.addEventListener('pointerup', function () { setDir(false); });
-        btn.addEventListener('pointerleave', function () { setDir(false); });
-      });
+    function selectGalleryStamp(idx) {
+      currentStampIndex = idx;
+      const item = GALLERY_STAMPS[idx];
+      document.getElementById("stamp-counter-pill").textContent = `${idx + 1}/${GALLERY_STAMPS.length}`;
+      document.getElementById("featured-stamp-art").innerHTML = item.svg;
+      document.getElementById("featured-stamp-caption").textContent = item.caption;
 
-      const raycaster = new THREE.Raycaster();
-      const pointerNDC = new THREE.Vector2();
-      let downPos = { x: 0, y: 0 };
-
-      renderer.domElement.addEventListener('pointerdown', function (e) {
-        downPos = { x: e.clientX, y: e.clientY };
-      });
-
-      renderer.domElement.addEventListener('pointerup', function (e) {
-        const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-        if (dist > 8 || mode !== 'walk') return;
-
-        pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-        pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
-        raycaster.setFromCamera(pointerNDC, camera);
-        const hits = raycaster.intersectObject(floorMesh);
-        if (hits.length > 0) {
-          const pt = hits[0].point;
-          targetMovePoint = new THREE.Vector3(
-            THREE.MathUtils.clamp(pt.x, -3.4, 3.4),
-            0,
-            THREE.MathUtils.clamp(pt.z, -4.1, 5.2)
-          );
+      GALLERY_STAMPS.forEach((_, i) => {
+        const el = document.getElementById(`thumb-stamp-${i}`);
+        if (i === idx) {
+          el.classList.add("ring-2", "ring-[#D94E67]", "-translate-y-1");
+        } else {
+          el.classList.remove("ring-2", "ring-[#D94E67]", "-translate-y-1");
         }
       });
+    }
 
-      function triggerAskStep() {
-        if (mode !== 'walk') return;
-        mode = 'ask';
-        modeStartTime = performance.now();
-        targetMovePoint = null;
-        cameraMode = 'follow';
-        userDragging = false;
-        guidePill.textContent = "Ankit stops and looks into Anik's eyes... ❤️";
+    function cycleStamp(step) {
+      playSoftChime();
+      const next = (currentStampIndex + step + GALLERY_STAMPS.length) % GALLERY_STAMPS.length;
+      selectGalleryStamp(next);
+    }
 
-        showDialogue(
-          'ANKIT SAYS TO ANIK',
-          '"Anik... I wanna ask you something ❤️"',
-          [
-            {
-              label: 'Yes, ask me ❤️',
-              accent: true,
-              onClick: function () { triggerKneelPropose(); }
-            },
-            {
-              label: 'What is it? 🙈',
-              accent: false,
-              onClick: function () { triggerKneelPropose(); }
-            }
-          ]
-        );
+    /* =========================================================================
+       9. SCREEN 7: MEMORY MATCH MINI-GAME ("Match the stamps")
+       ========================================================================= */
+    const STAMP_PAIRS = [
+      {
+        id: "seal",
+        label: "Wax Seal",
+        svg: `<svg viewBox="0 0 70 70" class="w-14 h-14">
+          <circle cx="35" cy="35" r="25" fill="#D94E67" stroke="#9F2B41" stroke-width="2.2"/>
+          <circle cx="35" cy="35" r="18" fill="none" stroke="#F497A8" stroke-width="1.6"/>
+          <path d="M35 30 C32.5 26.5 27 28 27 32.5 C27 37 35 42.5 35 42.5 C35 42.5 43 37 43 32.5 C43 28 37.5 26.5 35 30 Z" fill="#FFFDF9"/>
+        </svg>`
+      },
+      {
+        id: "plane",
+        label: "Paper Plane",
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14">
+          <path d="M10 38 L68 16 L50 64 L36 47 L68 16 L28 43 Z" fill="#F9B8C6" stroke="#5A4240" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M28 43 L36 47 L33 59 Z" fill="#E38297" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: "gift",
+        label: "Gift Box",
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14">
+          <rect x="18" y="34" width="44" height="32" rx="6" fill="#FFF5F7" stroke="#5A4240" stroke-width="2.4"/>
+          <rect x="15" y="26" width="50" height="10" rx="4" fill="#FCE2E7" stroke="#5A4240" stroke-width="2.4"/>
+          <rect x="36" y="26" width="8" height="40" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+          <path d="M40 26 C31 15 21 21 29 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+          <path d="M40 26 C49 15 59 21 51 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+        </svg>`
       }
+    ];
 
-      function triggerKneelPropose() {
-        mode = 'propose';
-        modeStartTime = performance.now();
-        dialogueBanner.classList.remove('visible');
-        guidePill.textContent = 'Ankit drops to one knee with a ring • Anik holds her hand to her chest in surprise ❤️';
+    let memoryDeck = [];
+    let flippedCards = [];
+    let matchedPairsCount = 0;
+    let lockBoard = false;
 
-        setTimeout(function () {
-          if (mode === 'propose') {
-            spawnHearts(16, anikPos.x, anikPos.z);
-            showDialogue(
-              'ANKIT PROPOSES',
-              '"Anik, will you be mine forever?"',
-              [
-                {
-                  label: 'Yes, Forever ❤️',
-                  accent: true,
-                  onClick: function () { triggerPassionateKiss(); }
-                },
-                {
-                  label: 'Think Again 🙈',
-                  accent: false,
-                  dodge: true,
-                  onClick: function () {}
-                }
-              ]
-            );
+    function initMemoryGame() {
+      const grid = document.getElementById("memory-grid");
+      grid.innerHTML = "";
+      flippedCards = [];
+      matchedPairsCount = 0;
+      lockBoard = false;
+
+      document.getElementById("game-win-box").classList.add("hidden");
+      document.getElementById("game-win-box").classList.remove("flex");
+      document.getElementById("skip-game-btn").classList.remove("hidden");
+
+      memoryDeck = [...STAMP_PAIRS, ...STAMP_PAIRS]
+        .map((item, idx) => ({ ...item, uid: idx, sort: Math.random() }))
+        .sort((a, b) => a.sort - b.sort);
+
+      memoryDeck.forEach((card, index) => {
+        const cardEl = document.createElement("div");
+        cardEl.className = "flip-card aspect-square";
+        cardEl.dataset.index = index;
+        cardEl.dataset.pairId = card.id;
+        cardEl.onclick = () => handleMemoryCardClick(cardEl);
+
+        cardEl.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-2xl text-[#D94E67]">♥</span>
+            </div>
+            <div class="flip-card-back flex-col p-1.5">
+              ${card.svg}
+            </div>
+          </div>
+        `;
+        grid.appendChild(cardEl);
+      });
+    }
+
+    function handleMemoryCardClick(cardEl) {
+      if (lockBoard) return;
+      if (cardEl.classList.contains("flipped") || cardEl.classList.contains("matched")) return;
+
+      playSoftChime();
+      cardEl.classList.add("flipped");
+      flippedCards.push(cardEl);
+
+      if (flippedCards.length === 2) {
+        lockBoard = true;
+        const [c1, c2] = flippedCards;
+        if (c1.dataset.pairId === c2.dataset.pairId) {
+          c1.classList.add("matched");
+          c2.classList.add("matched");
+          flippedCards = [];
+          lockBoard = false;
+          matchedPairsCount++;
+
+          if (matchedPairsCount === 3) {
+            onMemoryGameCompleted();
           }
-        }, 1500);
-      }
-
-      function triggerPassionateKiss() {
-        mode = 'kiss';
-        modeStartTime = performance.now();
-        cameraMode = 'follow';
-        userDragging = false;
-        spawnHearts(38, anikPos.x, anikPos.z);
-        guidePill.textContent = 'She said YES! Ankit & Anik share a passionate kiss ❤️';
-        showDialogue('FOREVER TOGETHER', '"She said YES! Ankit & Anik Forever ❤️"', []);
-        setTimeout(function () {
-          dialogueBanner.classList.remove('visible');
-        }, 2000);
-      }
-
-      function resetToWalk() {
-        mode = 'walk';
-        targetMovePoint = null;
-        cameraMode = 'follow';
-        userDragging = false;
-        dialogueBanner.classList.remove('visible');
-        guidePill.textContent = 'Tap anywhere on the floor or use arrows to move Anik — Ankit holds your hand everywhere ❤️';
-      }
-
-      document.getElementById('ask-now-btn').addEventListener('click', triggerAskStep);
-      document.getElementById('reset-walk-btn').addEventListener('click', resetToWalk);
-
-      controls.addEventListener('start', function () {
-        userDragging = true;
-        cameraMode = 'manual';
-      });
-
-      document.querySelectorAll('[data-cam]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          userDragging = false;
-          cameraMode = btn.dataset.cam;
-        });
-      });
-
-      // ---------------------------------------------------------
-      // 7. AUDIO & WALL PHOTO UPLOAD HANDLERS
-      // ---------------------------------------------------------
-      const audioEl = document.getElementById('bg-music');
-      const musicBtn = document.getElementById('music-toggle');
-
-      function updateMusicButton() {
-        musicBtn.textContent = audioEl.paused ? '🎵 Play Music' : '⏸️ Pause Music';
-      }
-
-      musicBtn.addEventListener('click', function () {
-        if (audioEl.paused) audioEl.play().then(updateMusicButton).catch(function () {});
-        else { audioEl.pause(); updateMusicButton(); }
-      });
-
-      const modal = document.getElementById('customizer-modal');
-      document.getElementById('open-customizer').addEventListener('click', function () { modal.classList.add('open'); });
-      document.getElementById('close-customizer').addEventListener('click', function () { modal.classList.remove('open'); });
-
-      document.getElementById('audio-input').addEventListener('change', function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        audioEl.src = URL.createObjectURL(file);
-        audioEl.play().then(updateMusicButton).catch(function () {});
-      });
-
-      document.querySelectorAll('.photo-input').forEach(function (input) {
-        input.addEventListener('change', function (e) {
-          const file = e.target.files[0];
-          const slot = Number(input.dataset.slot);
-          if (!file || !wallPhotoMaterials[slot]) return;
-          texLoader.load(URL.createObjectURL(file), function (tex) {
-            tex.encoding = THREE.sRGBEncoding;
-            wallPhotoMaterials[slot].map = tex;
-            wallPhotoMaterials[slot].needsUpdate = true;
-          });
-        });
-      });
-
-      // ---------------------------------------------------------
-      // 8. SCREEN NAMEPLATES
-      // ---------------------------------------------------------
-      const labelAnkit = document.getElementById('label-ankit');
-      const labelAnik = document.getElementById('label-anik');
-      const tempVec = new THREE.Vector3();
-
-      function updateNameplate(headObj, el, yOffset) {
-        headObj.getWorldPosition(tempVec);
-        tempVec.y += yOffset;
-        tempVec.project(camera);
-        if (tempVec.z > 1) { el.style.opacity = '0'; return; }
-        el.style.opacity = '1';
-        el.style.left = ((tempVec.x * 0.5 + 0.5) * window.innerWidth) + 'px';
-        el.style.top = ((-tempVec.y * 0.5 + 0.5) * window.innerHeight) + 'px';
-      }
-
-      // ---------------------------------------------------------
-      // 9. MAIN ANIMATION LOOP
-      // ---------------------------------------------------------
-      function easeInOutCubic(t) {
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      let walkPhase = 0;
-
-      function animate(now) {
-        requestAnimationFrame(animate);
-
-        let anikMoving = false;
-        const moveSpeed = 0.042;
-
-        if (mode === 'walk') {
-          let vx = 0, vz = 0;
-          if (keys.up) vz -= 1;
-          if (keys.down) vz += 1;
-          if (keys.left) vx -= 1;
-          if (keys.right) vx += 1;
-
-          if (vx !== 0 || vz !== 0) {
-            const len = Math.hypot(vx, vz);
-            vx = (vx / len) * moveSpeed;
-            vz = (vz / len) * moveSpeed;
-            anikPos.x = THREE.MathUtils.clamp(anikPos.x + vx, -3.4, 3.4);
-            anikPos.z = THREE.MathUtils.clamp(anikPos.z + vz, -4.1, 5.2);
-            anikYaw = Math.atan2(vx, vz);
-            anikMoving = true;
-          } else if (targetMovePoint) {
-            const dx = targetMovePoint.x - anikPos.x;
-            const dz = targetMovePoint.z - anikPos.z;
-            const d = Math.hypot(dx, dz);
-            if (d > 0.06) {
-              anikPos.x += (dx / d) * moveSpeed;
-              anikPos.z += (dz / d) * moveSpeed;
-              anikYaw = Math.atan2(dx, dz);
-              anikMoving = true;
-            } else {
-              targetMovePoint = null;
-            }
-          }
-
-          if (anikPos.z < -3.7 && Math.abs(anikPos.x) < 1.35) {
-            triggerAskStep();
-          }
-
-          const leftOffset = new THREE.Vector3(-0.56, 0, -0.05).applyAxisAngle(new THREE.Vector3(0, 1, 0), anikYaw);
-          const desiredAnkitPos = anikPos.clone().add(leftOffset);
-          desiredAnkitPos.x = THREE.MathUtils.clamp(desiredAnkitPos.x, -3.7, 3.7);
-          desiredAnkitPos.z = THREE.MathUtils.clamp(desiredAnkitPos.z, -4.3, 5.3);
-
-          const ankitStepDist = ankitPos.distanceTo(desiredAnkitPos);
-          ankitPos.lerp(desiredAnkitPos, 0.14);
-          const ankitMoving = anikMoving || ankitStepDist > 0.03;
-
-          let diffAnik = anikYaw - anik.root.rotation.y;
-          while (diffAnik > Math.PI) diffAnik -= Math.PI * 2;
-          while (diffAnik < -Math.PI) diffAnik += Math.PI * 2;
-          anik.root.rotation.y += diffAnik * 0.16;
-
-          let diffAnkit = anikYaw - ankit.root.rotation.y;
-          while (diffAnkit > Math.PI) diffAnkit -= Math.PI * 2;
-          while (diffAnkit < -Math.PI) diffAnkit += Math.PI * 2;
-          ankit.root.rotation.y += diffAnkit * 0.14;
-
-          if (ankitMoving) walkPhase += 0.14;
-          const step = ankitMoving ? Math.sin(walkPhase) : 0;
-          const bob = ankitMoving ? Math.abs(Math.sin(walkPhase)) * 0.022 : 0;
-
-          anik.root.position.copy(anikPos);
-          ankit.root.position.copy(ankitPos);
-          ankit.ringBox.visible = false;
-
-          anik.pelvis.position.y = 0.90 + bob;
-          anik.torso.rotation.x = 0;
-          anik.headGroup.rotation.set(0, anikMoving ? Math.sin(walkPhase * 0.4) * 0.25 : 0, 0);
-          anik.leftHip.rotation.x = step * 0.35;
-          anik.rightHip.rotation.x = -step * 0.35;
-
-          anik.leftArm.shoulder.rotation.set(-0.22, 0, -0.36);
-          anik.leftArm.elbow.rotation.set(-0.35, 0, 0);
-          anik.rightArm.shoulder.rotation.set(step * 0.22, 0, 0.08);
-          anik.rightArm.elbow.rotation.set(-0.1, 0, 0);
-
-          ankit.pelvis.position.y = 0.99 + bob;
-          ankit.torso.rotation.x = 0;
-          ankit.headGroup.rotation.set(0, ankitMoving ? -Math.sin(walkPhase * 0.4) * 0.25 : 0, 0);
-          ankit.leftHip.rotation.x = -step * 0.35;
-          ankit.leftKnee.rotation.x = Math.max(0, step) * 0.35;
-          ankit.rightHip.rotation.x = step * 0.35;
-          ankit.rightKnee.rotation.x = Math.max(0, -step) * 0.35;
-
-          ankit.leftShoulder.rotation.set(step * 0.22, 0, -0.08);
-          ankit.leftElbow.rotation.set(-0.15, 0, 0);
-          ankit.rightShoulder.rotation.set(-0.22, 0, 0.36);
-          ankit.rightElbow.rotation.set(-0.35, 0, 0);
-
-        } else if (mode === 'ask') {
-          const targetAnkit = anikPos.clone().add(new THREE.Vector3(-0.78, 0, 0));
-          targetAnkit.x = THREE.MathUtils.clamp(targetAnkit.x, -3.4, 3.4);
-          ankitPos.lerp(targetAnkit, 0.12);
-
-          ankit.root.position.copy(ankitPos);
-          anik.root.position.copy(anikPos);
-
-          ankit.root.rotation.y = THREE.MathUtils.lerp(ankit.root.rotation.y, Math.PI / 2, 0.15);
-          anik.root.rotation.y = THREE.MathUtils.lerp(anik.root.rotation.y, -Math.PI / 2, 0.15);
-
-          ankit.pelvis.position.y = 0.99;
-          ankit.torso.rotation.x = 0.04;
-          ankit.headGroup.rotation.set(0.08, 0, Math.sin(now * 0.002) * 0.03);
-          ankit.leftHip.rotation.x = 0;
-          ankit.leftKnee.rotation.x = 0;
-          ankit.rightHip.rotation.x = 0;
-          ankit.rightKnee.rotation.x = 0;
-          ankit.ringBox.visible = false;
-
-          ankit.leftShoulder.rotation.set(-0.45, 0, -0.15);
-          ankit.leftElbow.rotation.set(-0.4, 0, 0);
-          ankit.rightShoulder.rotation.set(-0.1, 0, 0.06);
-          ankit.rightElbow.rotation.set(-0.2, 0, 0);
-
-          anik.pelvis.position.y = 0.90;
-          anik.torso.rotation.x = 0;
-          anik.headGroup.rotation.set(-0.06, 0, Math.sin(now * 0.0022) * 0.04);
-          anik.leftHip.rotation.x = 0;
-          anik.rightHip.rotation.x = 0;
-          anik.leftArm.shoulder.rotation.set(-0.1, 0, -0.06);
-          anik.leftArm.elbow.rotation.set(-0.15, 0, 0);
-          anik.rightArm.shoulder.rotation.set(-0.45, 0, 0.15);
-          anik.rightArm.elbow.rotation.set(-0.4, 0, 0);
-
-        } else if (mode === 'propose') {
-          const t = Math.min((now - modeStartTime) / 1600, 1);
-          const kneel = easeInOutCubic(t);
-          const react = easeInOutCubic(Math.max(0, Math.min((now - modeStartTime - 450) / 1200, 1)));
-
-          const targetAnkit = anikPos.clone().add(new THREE.Vector3(-0.96, 0, 0));
-          targetAnkit.x = THREE.MathUtils.clamp(targetAnkit.x, -3.4, 3.4);
-          ankitPos.lerp(targetAnkit, 0.1);
-
-          ankit.root.position.copy(ankitPos);
-          anik.root.position.set(anikPos.x + react * 0.08, 0, anikPos.z);
-
-          ankit.root.rotation.y = THREE.MathUtils.lerp(ankit.root.rotation.y, Math.PI / 2, 0.14);
-          anik.root.rotation.y = THREE.MathUtils.lerp(anik.root.rotation.y, -Math.PI / 2, 0.14);
-
-          ankit.pelvis.position.y = THREE.MathUtils.lerp(0.99, 0.54, kneel);
-          ankit.torso.rotation.x = THREE.MathUtils.lerp(0.04, 0.14, kneel);
-          ankit.headGroup.rotation.set(THREE.MathUtils.lerp(0.08, -0.22, kneel), 0, 0);
-          ankit.leftHip.rotation.x = THREE.MathUtils.lerp(0, -1.45, kneel);
-          ankit.leftKnee.rotation.x = THREE.MathUtils.lerp(0, 1.45, kneel);
-          ankit.rightHip.rotation.x = THREE.MathUtils.lerp(0, 0.18, kneel);
-          ankit.rightKnee.rotation.x = THREE.MathUtils.lerp(0, 1.38, kneel);
-
-          ankit.leftShoulder.rotation.set(0, 0, -0.06);
-          ankit.leftElbow.rotation.set(-0.15, 0, 0);
-          ankit.rightShoulder.rotation.set(THREE.MathUtils.lerp(0, -1.05, kneel), 0, 0);
-          ankit.rightElbow.rotation.set(THREE.MathUtils.lerp(-0.15, -0.45, kneel), 0, 0);
-          ankit.ringBox.visible = true;
-          ankit.diamond.rotation.y = now * 0.004;
-
-          anik.pelvis.position.y = 0.90;
-          anik.torso.rotation.x = THREE.MathUtils.lerp(0, -0.06, react);
-          anik.headGroup.rotation.set(THREE.MathUtils.lerp(0, 0.12, react), 0, THREE.MathUtils.lerp(0, 0.12, react));
-          anik.leftHip.rotation.x = 0;
-          anik.rightHip.rotation.x = 0;
-
-          anik.rightArm.shoulder.rotation.set(THREE.MathUtils.lerp(0, -1.15, react), 0, THREE.MathUtils.lerp(0.08, 0.42, react));
-          anik.rightArm.elbow.rotation.set(THREE.MathUtils.lerp(-0.1, -1.55, react), 0, THREE.MathUtils.lerp(0, -0.65, react));
-
-          anik.leftArm.shoulder.rotation.set(THREE.MathUtils.lerp(0, -1.85, react), 0, THREE.MathUtils.lerp(-0.08, -0.25, react));
-          anik.leftArm.elbow.rotation.set(THREE.MathUtils.lerp(-0.1, -1.45, react), 0, THREE.MathUtils.lerp(0, 0.45, react));
-
-        } else if (mode === 'kiss') {
-          const sinceAccept = (now - modeStartTime) / 1000;
-          const kissT = easeInOutCubic(Math.min(sinceAccept / 1.8, 1));
-          const breath = kissT > 0.7 ? Math.sin(now * 0.0045) * 0.025 : 0;
-
-          if (kissT > 0.7 && now - lastHeartBurst > 850) {
-            spawnHearts(5, anikPos.x, anikPos.z);
-            lastHeartBurst = now;
-          }
-
-          const meetX = anikPos.x - 0.14 * kissT;
-          ankit.root.position.set(THREE.MathUtils.lerp(ankitPos.x, meetX - 0.14, kissT), 0, anikPos.z);
-          anik.root.position.set(THREE.MathUtils.lerp(anikPos.x + 0.08, meetX + 0.14, kissT), 0, anikPos.z);
-
-          ankit.root.rotation.y = Math.PI / 2;
-          anik.root.rotation.y = -Math.PI / 2;
-          ankit.ringBox.visible = false;
-
-          ankit.pelvis.position.y = THREE.MathUtils.lerp(0.54, 0.99, kissT);
-          ankit.leftHip.rotation.x = THREE.MathUtils.lerp(-1.45, 0, kissT);
-          ankit.leftKnee.rotation.x = THREE.MathUtils.lerp(1.45, 0, kissT);
-          ankit.rightHip.rotation.x = THREE.MathUtils.lerp(0.18, 0, kissT);
-          ankit.rightKnee.rotation.x = THREE.MathUtils.lerp(1.38, 0, kissT);
-
-          ankit.torso.rotation.x = kissT * (0.16 + breath);
-          ankit.headGroup.rotation.set(kissT * (0.32 + breath), 0, kissT * 0.14);
-
-          anik.torso.rotation.x = kissT * (0.14 + breath);
-          anik.headGroup.rotation.set(kissT * (-0.28 - breath), 0, kissT * -0.14);
-
-          ankit.leftShoulder.rotation.set(-0.95 * kissT, 0, 0.38 * kissT);
-          ankit.leftElbow.rotation.set(-1.05 * kissT, 0, 0);
-          ankit.rightShoulder.rotation.set(-0.95 * kissT, 0, -0.38 * kissT);
-          ankit.rightElbow.rotation.set(-1.05 * kissT, 0, 0);
-
-          anik.leftArm.shoulder.rotation.set(-1.85 * kissT, 0, 0.26 * kissT);
-          anik.leftArm.elbow.rotation.set(-0.95 * kissT, 0, 0);
-          anik.rightArm.shoulder.rotation.set(-1.85 * kissT, 0, -0.26 * kissT);
-          anik.rightArm.elbow.rotation.set(-0.95 * kissT, 0, 0);
+        } else {
+          setTimeout(() => {
+            c1.classList.remove("flipped");
+            c2.classList.remove("flipped");
+            flippedCards = [];
+            lockBoard = false;
+          }, 700);
         }
+      }
+    }
 
-        if (!userDragging) {
-          if (cameraMode === 'wall') {
-            camera.position.lerp(new THREE.Vector3(0, 2.05, 0.6), 0.06);
-            controls.target.lerp(new THREE.Vector3(0, 2.05, -6.2), 0.07);
-          } else if (mode === 'kiss') {
-            const angle = (now - modeStartTime) * 0.0005;
-            camera.position.lerp(new THREE.Vector3(anikPos.x + Math.sin(angle) * 1.55, 1.48, anikPos.z + Math.cos(angle) * 1.55), 0.06);
-            controls.target.lerp(new THREE.Vector3(anikPos.x - 0.1, 1.42, anikPos.z), 0.08);
-          } else if (mode === 'ask' || mode === 'propose') {
-            camera.position.lerp(new THREE.Vector3(anikPos.x - 0.35, 1.45, anikPos.z + 2.25), 0.06);
-            controls.target.lerp(new THREE.Vector3(anikPos.x - 0.35, 1.20, anikPos.z), 0.08);
-          } else {
-            camera.position.lerp(new THREE.Vector3(anikPos.x * 0.65, 1.85, anikPos.z + 2.65), 0.06);
-            controls.target.lerp(new THREE.Vector3(anikPos.x - 0.2, 1.35, anikPos.z - 0.3), 0.08);
-          }
-        }
+    function autoCompleteMemoryGame() {
+      const cards = document.querySelectorAll("#memory-grid .flip-card");
+      cards.forEach((c) => c.classList.add("flipped", "matched"));
+      matchedPairsCount = 3;
+      onMemoryGameCompleted();
+    }
 
-        for (let i = floatingHearts.length - 1; i >= 0; i--) {
-          const item = floatingHearts[i];
-          item.mesh.position.y += item.vy;
-          item.mesh.position.x += Math.sin(now * 0.002 + item.phase) * 0.003;
-          item.mesh.lookAt(camera.position);
-          if (item.mesh.position.y > 3.9) {
-            scene.remove(item.mesh);
-            floatingHearts.splice(i, 1);
-          }
-        }
+    function onMemoryGameCompleted() {
+      playSoftChime();
+      document.getElementById("skip-game-btn").classList.add("hidden");
+      const winBox = document.getElementById("game-win-box");
+      winBox.classList.remove("hidden");
+      winBox.classList.add("flex");
+      const rect = winBox.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + 20);
+    }
 
-        controls.update();
-        updateNameplate(ankit.headGroup, labelAnkit, 0.24);
-        updateNameplate(anik.headGroup, labelAnik, 0.22);
-        renderer.render(scene, camera);
+    /* =========================================================================
+       10. SCREEN 8 & AMBIENT: WEB AUDIO SYNTHESIZED MUSIC BOX & MIXTAPE
+       ========================================================================= */
+    let audioCtx = null;
+    let activeTrackIndex = -1;
+    let trackLoopTimer = null;
+    let ambientPlaying = false;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, duration = 0.5, volume = 0.08, type = "sine") {
+      try {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration + 0.02);
+      } catch (e) {
+        // Ignore if browser blocks audio before interaction
+      }
+    }
+
+    function playSoftChime() {
+      playNote(587.33, 0.28, 0.05, "sine"); // D5
+      setTimeout(() => playNote(880, 0.4, 0.05, "sine"), 75); // A5
+    }
+
+    const TRACK_MELODIES = [
+      // Track 0: Warm romantic acoustic-style music box ("I love you - Akull" vibe)
+      [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33],
+      // Track 1: Gentle starry lullaby ("Warm Star")
+      [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.00, 523.25, 659.25, 523.25]
+    ];
+
+    function toggleTrack(index) {
+      if (activeTrackIndex === index) {
+        stopCassetteTracks();
+        return;
       }
 
-      window.addEventListener('resize', function () {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
+      stopCassetteTracks();
+      activeTrackIndex = index;
 
-      animate(performance.now());
-    })();
+      // Spin reels & update UI
+      document.getElementById("reel-left").classList.add("animate-reel");
+      document.getElementById("reel-right").classList.add("animate-reel");
+      document.getElementById(`track-icon-${index}`).textContent = "❚❚";
+      document.getElementById(`track-eq-${index}`).classList.remove("opacity-0");
+      document.getElementById(`track-btn-${index}`).classList.add("border-[#D94E67]", "bg-[#FFF5F7]");
+
+      let step = 0;
+      const notes = TRACK_MELODIES[index];
+      const playStep = () => {
+        if (activeTrackIndex !== index) return;
+        playNote(notes[step % notes.length], 0.55, 0.08, "triangle");
+        if (step % 4 === 0) {
+          playNote(notes[step % notes.length] / 2, 0.9, 0.04, "sine");
+        }
+        step++;
+      };
+
+      playStep();
+      trackLoopTimer = setInterval(playStep, 430);
+    }
+
+    function stopCassetteTracks() {
+      activeTrackIndex = -1;
+      clearInterval(trackLoopTimer);
+      document.getElementById("reel-left").classList.remove("animate-reel");
+      document.getElementById("reel-right").classList.remove("animate-reel");
+
+      for (let i = 0; i < 2; i++) {
+        document.getElementById(`track-icon-${i}`).textContent = "▶";
+        document.getElementById(`track-eq-${i}`).classList.add("opacity-0");
+        document.getElementById(`track-btn-${i}`).classList.remove("border-[#D94E67]", "bg-[#FFF5F7]");
+      }
+    }
+
+    function toggleAmbientMusic() {
+      ambientPlaying = !ambientPlaying;
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+
+      if (ambientPlaying) {
+        icon.textContent = "🎶";
+        label.textContent = "Music On";
+        if (currentScreen !== 8) {
+          let step = 0;
+          const notes = TRACK_MELODIES[1];
+          window._ambientTimer = setInterval(() => {
+            if (!ambientPlaying || currentScreen === 8) return;
+            playNote(notes[step % notes.length], 0.65, 0.045, "sine");
+            step++;
+          }, 560);
+        }
+      } else {
+        icon.textContent = "🎵";
+        label.textContent = "Music Off";
+        clearInterval(window._ambientTimer);
+        stopCassetteTracks();
+      }
+    }
+
+    /* =========================================================================
+       11. SCREEN 9: FINAL MAILBOX & RESET
+       ========================================================================= */
+    function sendLoveBack() {
+      playSoftChime();
+      const btn = document.getElementById("mailbox-btn");
+      btn.style.transform = "scale(1.12) rotate(-4deg)";
+      setTimeout(() => {
+        btn.style.transform = "";
+      }, 240);
+
+      const rect = btn.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["💌", "♥", "💕", "🌸"]);
+      showToast("Love sent! 💌");
+    }
+
+    function resetExperience() {
+      openedPostcards = [false, false, false];
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`ps-dot-${i}`).classList.remove("bg-[#D94E67]");
+        document.getElementById(`ps-dot-${i}`).classList.add("bg-[#E5C9CD]");
+        document.getElementById(`postcard-card-${i}`).classList.remove("ring-2", "ring-[#D94E67]", "-translate-y-1.5");
+      }
+      document.getElementById("ps-wax-badge").classList.add("hidden");
+      document.getElementById("ps-note-text").textContent = "Tap any hanging postcard above to read its secret P.S. note...";
+
+      selectGalleryStamp(0);
+      initMemoryGame();
+      stopCassetteTracks();
+      goToScreen(1);
+    }
+
+    /* =========================================================================
+       12. CUSTOMIZE LETTER MODAL LOGIC
+       ========================================================================= */
+    function openCustomizeModal() {
+      document.getElementById("input-recipient").value = letterData.recipient;
+      document.getElementById("input-salutation").value = letterData.salutation;
+      document.getElementById("input-p1").value = letterData.p1;
+      document.getElementById("input-p2").value = letterData.p2;
+      document.getElementById("input-ps1").value = letterData.psNotes[0];
+      document.getElementById("input-ps2").value = letterData.psNotes[1];
+      document.getElementById("input-ps3").value = letterData.psNotes[2];
+      document.getElementById("input-secret").value = letterData.secretNote;
+      document.getElementById("input-signature").value = letterData.signature;
+
+      const modal = document.getElementById("customize-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById("customize-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveCustomization() {
+      letterData.recipient = document.getElementById("input-recipient").value.trim() || DEFAULT_LETTER_DATA.recipient;
+      letterData.salutation = document.getElementById("input-salutation").value.trim() || DEFAULT_LETTER_DATA.salutation;
+      letterData.p1 = document.getElementById("input-p1").value.trim() || DEFAULT_LETTER_DATA.p1;
+      letterData.p2 = document.getElementById("input-p2").value.trim() || DEFAULT_LETTER_DATA.p2;
+      letterData.psNotes = [
+        document.getElementById("input-ps1").value.trim() || DEFAULT_LETTER_DATA.psNotes[0],
+        document.getElementById("input-ps2").value.trim() || DEFAULT_LETTER_DATA.psNotes[1],
+        document.getElementById("input-ps3").value.trim() || DEFAULT_LETTER_DATA.psNotes[2]
+      ];
+      letterData.secretNote = document.getElementById("input-secret").value.trim() || DEFAULT_LETTER_DATA.secretNote;
+      letterData.signature = document.getElementById("input-signature").value.trim() || DEFAULT_LETTER_DATA.signature;
+
+      applyLetterDataToUI();
+      closeCustomizeModal();
+      showToast("Letter updated! ✨");
+    }
+
+    function resetCustomizationDefaults() {
+      letterData = JSON.parse(JSON.stringify(DEFAULT_LETTER_DATA));
+      openCustomizeModal();
+      applyLetterDataToUI();
+      showToast("Restored default text 💌");
+    }
   </script>
 </body>
 </html>
