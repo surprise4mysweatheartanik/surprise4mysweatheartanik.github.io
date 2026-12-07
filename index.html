@@ -312,6 +312,9 @@
 </head>
 <body>
 
+  <!-- Uploaded Mixtape Audio File (A.mp3) -->
+  <audio id="audio-track-a" src="A.mp3" preload="auto"></audio>
+
   <!-- Top Airmail Border -->
   <div class="airmail-strip" aria-hidden="true"></div>
 
@@ -326,7 +329,6 @@
       class="opacity-0 pointer-events-none transition-all duration-500 transform -translate-y-2 inline-flex items-center gap-2 bg-[#FFFDF9]/95 border border-[#F2D5DA] shadow-sm px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7A5452] hover:scale-105 active:scale-95"
       title="Tap for flower petals!"
     >
-      <!-- Mini Bouquet SVG -->
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="none">
         <path d="M10 18L16 29L22 18H10Z" fill="#F3D1B0" stroke="#B68763" stroke-width="1.6" stroke-linejoin="round"/>
         <circle cx="12" cy="13" r="4.2" fill="#F26B83"/>
@@ -357,7 +359,7 @@
   <main id="app-container" class="flex-1 w-full max-w-md mx-auto px-4 py-2 flex flex-col items-center justify-center relative z-20">
 
     <!-- =========================================================
-         SCREEN 1: INTRO CARD ("Hii Cutie, you've got a letter")
+         SCREEN 1: INTRO CARD
          ========================================================= -->
     <section id="screen-1" class="w-full flex flex-col items-center text-center screen-active">
       <div class="relative w-full max-w-[355px] mt-12">
@@ -365,34 +367,26 @@
         <!-- Peeking Cute White Cat Holding Love Letter (Top Edge) -->
         <div class="absolute -top-[62px] left-1/2 -translate-x-1/2 z-20 w-36 h-24 pointer-events-none">
           <svg viewBox="0 0 160 110" class="w-full h-full drop-shadow-sm">
-            <!-- Left & Right Ears -->
             <path d="M44 46 L38 14 L64 32 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M46 41 L43 22 L59 33 Z" fill="#F8BBD0"/>
             <path d="M116 46 L122 14 L96 32 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M114 41 L117 22 L101 33 Z" fill="#F8BBD0"/>
-            <!-- Head -->
             <ellipse cx="80" cy="54" rx="40" ry="30" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5"/>
-            <!-- Cute Eyes -->
             <circle cx="65" cy="50" r="3.6" fill="#4A3735"/>
             <circle cx="63.8" cy="48.8" r="1.2" fill="#FFF"/>
             <circle cx="95" cy="50" r="3.6" fill="#4A3735"/>
             <circle cx="93.8" cy="48.8" r="1.2" fill="#FFF"/>
-            <!-- Rosy Cheeks -->
             <ellipse cx="56" cy="57" rx="5.5" ry="3.2" fill="#F7A8B8" opacity="0.75"/>
             <ellipse cx="104" cy="57" rx="5.5" ry="3.2" fill="#F7A8B8" opacity="0.75"/>
-            <!-- Nose & Mouth -->
             <path d="M77.5 55.5 L82.5 55.5 L80 58.5 Z" fill="#F27990"/>
             <path d="M74 60 Q77 63.5 80 60 Q83 63.5 86 60" fill="none" stroke="#5A4240" stroke-width="2" stroke-linecap="round"/>
-            <!-- Whiskers -->
             <line x1="34" y1="52" x2="46" y2="54" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
             <line x1="33" y1="59" x2="45" y2="59" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
             <line x1="126" y1="52" x2="114" y2="54" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
             <line x1="127" y1="59" x2="115" y2="59" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
-            <!-- Mini Envelope Held by Paws -->
             <rect x="55" y="67" width="50" height="33" rx="6" fill="#FCE9EC" stroke="#5A4240" stroke-width="2.2"/>
             <path d="M56 69 L80 86 L104 69" fill="none" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
             <path d="M80 79 C78 76.5 74 77.5 74 80.5 C74 83.5 80 87 80 87 C80 87 86 83.5 86 80.5 C86 77.5 82 76.5 80 79 Z" fill="#D94E67"/>
-            <!-- Paws -->
             <ellipse cx="55" cy="79" rx="8.5" ry="6.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
             <ellipse cx="105" cy="79" rx="8.5" ry="6.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
           </svg>
@@ -430,11 +424,9 @@
         <!-- Pink Inkwell & Gold Fountain Pen (Bottom Right) -->
         <div class="absolute -right-5 -bottom-4 z-20 w-16 h-16 animate-float pointer-events-none">
           <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
-            <!-- Ink Bottle -->
             <rect x="20" y="38" width="28" height="24" rx="7" fill="#F7B7C5" stroke="#5A4240" stroke-width="2.2"/>
             <rect x="26" y="31" width="16" height="7" rx="2.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
             <circle cx="34" cy="50" r="4" fill="#D94E67" opacity="0.65"/>
-            <!-- Gold Fountain Pen -->
             <path d="M44 42 L64 16 L69 20 L49 46 L42 48 Z" fill="#F3C969" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
             <line x1="45" y1="45" x2="54" y2="33" stroke="#5A4240" stroke-width="1.5"/>
           </svg>
@@ -443,16 +435,16 @@
         <!-- Main Intro White Stationery Card -->
         <div class="stationery-card stationery-card-dashed px-6 pt-12 pb-9">
           <span class="inline-block bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-3.5 py-1 rounded-full tracking-wide mb-4">
-            Happy Letter Day
+            Indonesia → Armenia • Love Mail
           </span>
 
           <h1 class="text-[28px] sm:text-[32px] font-bold leading-tight text-[#4A3735] mb-3">
-            Hii <span id="display-recipient" class="text-[#D94E67]">Cutie</span>,<br />
+            Hii <span id="display-recipient" class="text-[#D94E67]">My Love</span>,<br />
             you've got a letter
           </h1>
 
           <p class="text-sm sm:text-[15px] text-[#8C7370] font-medium mb-7">
-            Sealed with love and sent just to you.
+            From your heart in Indonesia to where you are in Armenia.
           </p>
 
           <button onclick="goToScreen(2)" class="btn-stitched text-base">
@@ -464,18 +456,16 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 2: WAX SEAL ENVELOPE ("Sealed with love")
+         SCREEN 2: WAX SEAL ENVELOPE
          ========================================================= -->
     <section id="screen-2" class="w-full hidden flex-col items-center text-center">
       <span class="text-xs font-bold uppercase tracking-widest text-[#C48B93] mb-1">Step 1 of 7</span>
       <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-5">Sealed with love</h2>
 
-      <!-- 3D Cream Envelope with Interactive Red Double-Heart Wax Seal -->
       <div
         id="seal-envelope-box"
         class="relative w-full max-w-[330px] aspect-[1.45/1] rounded-3xl bg-[#FBF1E4] border-2 border-[#E7D4C3] shadow-xl cursor-pointer overflow-hidden flex items-center justify-center transition-transform duration-200 select-none"
       >
-        <!-- Envelope Flap & Fold SVG -->
         <svg viewBox="0 0 340 235" class="w-full h-full">
           <defs>
             <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
@@ -487,31 +477,20 @@
               <stop offset="100%" stop-color="#EFE0CE"/>
             </linearGradient>
           </defs>
-          <!-- Base -->
           <rect x="0" y="0" width="340" height="235" fill="url(#envBody)"/>
-          <!-- Side & Bottom Folds -->
           <path d="M0 0 L170 125 L0 235 Z" fill="#F6E8D7" stroke="#E4D0BC" stroke-width="1.5"/>
           <path d="M340 0 L170 125 L340 235 Z" fill="#F6E8D7" stroke="#E4D0BC" stroke-width="1.5"/>
           <path d="M0 235 L170 112 L340 235 Z" fill="#F9EDE0" stroke="#E2CCB7" stroke-width="1.5"/>
-          <!-- Top Triangular Flap -->
           <path id="envelope-top-flap" d="M0 0 L170 135 L340 0 Z" fill="url(#envFlap)" stroke="#DFC7B0" stroke-width="2" style="transform-origin: 170px 0px; transition: transform 0.6s ease;"/>
-          <!-- Subtle Airmail Corner Accent -->
-          <text x="24" y="212" fill="#B59B8C" font-size="11" font-family="Quicksand, sans-serif" font-weight="700" letter-spacing="1.5">PAR AVION • LOVE MAIL</text>
+          <text x="24" y="212" fill="#B59B8C" font-size="11" font-family="Quicksand, sans-serif" font-weight="700" letter-spacing="1.5">PAR AVION • ARMENIA EXPRESS</text>
         </svg>
 
-        <!-- Glowing Red Double-Heart Wax Seal -->
-        <div
-          id="wax-seal-target"
-          class="absolute inset-0 flex items-center justify-center"
-        >
+        <div id="wax-seal-target" class="absolute inset-0 flex items-center justify-center">
           <div id="wax-seal-disc" class="relative w-24 h-24 rounded-full flex items-center justify-center animate-heartbeat transition-transform duration-150">
-            <!-- Outer Glow Ring -->
             <div id="seal-glow" class="absolute inset-0 rounded-full bg-[#D94E67]/25 blur-md scale-110 transition-opacity"></div>
             <svg viewBox="0 0 100 100" class="w-full h-full relative z-10 drop-shadow-md">
-              <!-- Organic Wax Blob Edge -->
               <path d="M50 6 C62 6 73 11 81 19 C89 27 94 38 94 50 C94 63 88 74 80 82 C72 90 61 94 50 94 C38 94 27 89 19 81 C11 73 6 62 6 50 C6 37 11 26 20 18 C28 10 38 6 50 6 Z" fill="#D4435C" stroke="#9D263B" stroke-width="2.5"/>
               <circle cx="50" cy="50" r="34" fill="#C63851" stroke="#E97A8E" stroke-width="2"/>
-              <!-- Double Interlocking Hearts -->
               <path d="M44 43 C41 38.5 34 40 34 45.5 C34 51 44 57.5 44 57.5 C44 57.5 54 51 54 45.5 C54 40 47 38.5 44 43 Z" fill="#FAD0D8"/>
               <path d="M57 47 C54.5 43.5 49 44.5 49 49 C49 53.5 57 59 57 59 C57 59 65 53.5 65 49 C65 44.5 59.5 43.5 57 47 Z" fill="#FFFDF9" opacity="0.92"/>
             </svg>
@@ -519,7 +498,6 @@
         </div>
       </div>
 
-      <!-- Dashed Airmail Hold Progress Bar -->
       <div class="w-full max-w-[270px] mt-6">
         <div class="w-full h-4 rounded-full bg-[#FFFDF9] border-2 border-dashed border-[#DFB9BF] p-0.5 overflow-hidden shadow-inner">
           <div id="seal-progress-bar" class="h-full w-0 rounded-full airmail-progress-fill"></div>
@@ -532,26 +510,23 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 3: MAIN HANDWRITTEN LETTER ("Dear you,")
+         SCREEN 3: MAIN HANDWRITTEN LETTER
          ========================================================= -->
     <section id="screen-3" class="w-full hidden flex-col items-center">
       <div class="stationery-card lined-paper w-full max-w-[360px] px-6 pt-7 pb-10 relative overflow-visible">
-        <!-- Small Top Red Stamp -->
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#C78F96]">Personal Delivery</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C78F96]">Long-Distance Delivery</span>
           <div class="w-9 h-10 bg-[#FCE8EC] border border-dashed border-[#D94E67] rounded-md flex items-center justify-center text-[#D94E67] text-sm shadow-xs">
             ♥
           </div>
         </div>
 
-        <!-- Handwritten Letter Content -->
         <div id="letter-body" class="font-handwriting text-[23px] sm:text-[25px] leading-[32px] text-[#43302E] text-left space-y-4 min-h-[245px]">
           <p id="letter-salutation" class="font-bold text-[#D94E67] text-[27px]"></p>
           <p id="letter-p1"></p>
           <p id="letter-p2"></p>
         </div>
 
-        <!-- Gold Fountain Pen & Pink Inkwell Resting at Bottom-Right -->
         <div class="absolute -right-3 -bottom-5 w-20 h-20 pointer-events-none">
           <svg viewBox="0 0 90 90" class="w-full h-full drop-shadow-sm">
             <rect x="22" y="45" width="32" height="27" rx="8" fill="#F8BCC9" stroke="#5A4240" stroke-width="2.2"/>
@@ -572,28 +547,23 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 4: CLOTHESLINE POSTCARDS ("A few P.S. for you")
+         SCREEN 4: CLOTHESLINE POSTCARDS
          ========================================================= -->
     <section id="screen-4" class="w-full hidden flex-col items-center text-center">
       <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735]">A few P.S. for you</h2>
       <p class="text-sm text-[#8C7370] font-semibold mt-1 mb-3">Tap each postcard</p>
 
-      <!-- Curved Clothesline String with 3 Hanging Pastel Postcards -->
       <div class="relative w-full max-w-[360px] pt-3 pb-2">
-        <!-- Curved String SVG -->
         <svg viewBox="0 0 360 40" class="w-full h-9 overflow-visible">
           <path d="M-10 8 Q180 34 370 8" fill="none" stroke="#9C7A6B" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
 
-        <!-- 3 Hanging Postcards -->
         <div class="grid grid-cols-3 gap-2.5 -mt-5 px-1">
-          <!-- Postcard 1: Cream with Heart Stamp -->
           <button
             id="postcard-btn-0"
             onclick="selectPostcard(0)"
             class="group relative flex flex-col items-center animate-sway focus:outline-none"
           >
-            <!-- Wooden Clothespin -->
             <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
             <div id="postcard-card-0" class="w-full aspect-[1/1.15] rounded-2xl bg-[#FFFDF8] border-2 border-[#EBD8C8] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
               <div class="w-full flex justify-between items-center">
@@ -605,7 +575,6 @@
             </div>
           </button>
 
-          <!-- Postcard 2: Pastel Blue with Sun/Flower Stamp -->
           <button
             id="postcard-btn-1"
             onclick="selectPostcard(1)"
@@ -623,7 +592,6 @@
             </div>
           </button>
 
-          <!-- Postcard 3: Sage Green with Star Stamp -->
           <button
             id="postcard-btn-2"
             onclick="selectPostcard(2)"
@@ -643,7 +611,6 @@
         </div>
       </div>
 
-      <!-- Dashed Note Card Reveal Area -->
       <div class="w-full max-w-[350px] mt-4">
         <div id="ps-reveal-box" class="stationery-card stationery-card-dashed px-5 py-5 min-h-[115px] flex flex-col items-center justify-center relative">
           <div id="ps-wax-badge" class="hidden w-8 h-8 rounded-full bg-[#D94E67] text-white font-bold text-sm items-center justify-center shadow-sm border-2 border-[#F7B7C5] mb-2">
@@ -655,7 +622,6 @@
         </div>
       </div>
 
-      <!-- Progress Dots & Next Button -->
       <div class="mt-5 flex flex-col items-center gap-3">
         <div class="flex items-center gap-2">
           <span id="ps-dot-0" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
@@ -671,29 +637,23 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 5: INVISIBLE INK SCRATCH/RUB CARD ("One more secret")
+         SCREEN 5: INVISIBLE INK SCRATCH/RUB CARD
          ========================================================= -->
     <section id="screen-5" class="w-full hidden flex-col items-center text-center">
       <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-4">One more secret</h2>
 
-      <!-- Warm Cream Textured Paper with Interactive Invisible Ink Canvas -->
       <div
         id="invisible-ink-card"
         class="relative w-full max-w-[345px] h-[230px] rounded-3xl bg-[#F8EFE2] border-2 border-[#E7D4C0] shadow-lg overflow-hidden flex items-center justify-center p-6 cursor-crosshair touch-none"
       >
-        <!-- Underlying Secret Handwritten Note -->
         <div class="relative z-10 text-center pointer-events-none">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#D94E67] mb-2">Invisible Ink Revealed</span>
-          <p id="secret-ink-text" class="font-handwriting text-[26px] sm:text-[28px] leading-snug text-[#4A3735] font-semibold">
-            P.P.S. I still keep the first note you ever wrote me. I read it when I miss you.
-          </p>
+          <p id="secret-ink-text" class="font-handwriting text-[26px] sm:text-[28px] leading-snug text-[#4A3735] font-semibold"></p>
         </div>
 
-        <!-- Interactive Frost/Invisible Ink Overlay Canvas -->
         <canvas id="ink-scratch-canvas" class="absolute inset-0 w-full h-full z-20 transition-opacity duration-700"></canvas>
       </div>
 
-      <!-- Warming Progress Bar -->
       <div class="w-full max-w-[270px] mt-5">
         <div class="w-full h-3.5 rounded-full bg-[#FFFDF9] border-2 border-dashed border-[#DFB9BF] p-0.5 overflow-hidden">
           <div id="ink-progress-bar" class="h-full w-0 rounded-full airmail-progress-fill"></div>
@@ -712,36 +672,34 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 6: PHOTO / STAMP GALLERY ("Tucked in the envelope")
+         SCREEN 6: PHOTO / STAMP GALLERY (A.jpg, B.jpg, C.jpg, D.jpg)
          ========================================================= -->
     <section id="screen-6" class="w-full hidden flex-col items-center text-center">
       <div class="flex items-center justify-center gap-2.5 mb-2">
         <h2 class="text-2xl sm:text-[26px] font-bold text-[#4A3735]">Tucked in the envelope</h2>
         <span id="stamp-counter-pill" class="bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-2.5 py-0.5 rounded-full">
-          1/5
+          1/4
         </span>
       </div>
 
-      <!-- Central Scalloped Postage Stamp Display -->
       <div class="relative w-full max-w-[330px] my-2 flex flex-col items-center">
         <div id="featured-stamp-card" class="postage-stamp w-56 sm:w-60 aspect-[1/1.08] flex flex-col items-center justify-between bg-[#FFFDF9] cursor-pointer" onclick="cycleStamp(1)">
           <div class="w-full flex items-center justify-between px-1 text-[10px] font-bold text-[#B38B8E]">
-            <span>LOVE POST</span>
+            <span>AIRMAIL</span>
             <span>05¢</span>
           </div>
-          <!-- Dynamic Kawaii Illustration Container -->
-          <div id="featured-stamp-art" class="w-36 h-36 flex items-center justify-center"></div>
+          <div id="featured-stamp-art" class="w-36 h-36 flex items-center justify-center overflow-hidden"></div>
           <p id="featured-stamp-caption" class="font-handwriting text-2xl font-bold text-[#4A3735] pb-0.5">
-            Us
+            My whole heart
           </p>
         </div>
 
-        <!-- 5 Clickable Thumbnail Stamps Row -->
-        <div id="stamp-thumbnails" class="grid grid-cols-5 gap-2 w-full mt-4 px-1"></div>
+        <!-- 4 Clickable Thumbnail Stamps Row -->
+        <div id="stamp-thumbnails" class="grid grid-cols-4 gap-2 w-full mt-4 px-1"></div>
       </div>
 
       <p class="text-xs font-bold text-[#8C7370] mt-2">
-        Tap a stamp to bring it close • <span class="text-[#D94E67]">Keep these with the letter.</span>
+        Tap a stamp to bring it close • <span class="text-[#D94E67]">Every mile leads back to you.</span>
       </p>
 
       <div class="mt-5">
@@ -753,22 +711,19 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 7: MEMORY MATCH MINI-GAME ("Match the stamps")
+         SCREEN 7: MEMORY MATCH MINI-GAME
          ========================================================= -->
     <section id="screen-7" class="w-full hidden flex-col items-center text-center relative">
       <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735]">Match the stamps</h2>
       <p class="text-sm text-[#8C7370] font-semibold mt-0.5 mb-4">Find the three pairs.</p>
 
-      <!-- 3x2 Grid of 6 Airmail-Bordered Cards -->
       <div id="memory-grid" class="grid grid-cols-3 gap-3 w-full max-w-[320px] relative"></div>
 
-      <!-- Cute Peeking Cat at Bottom-Right of Game Grid -->
       <div class="w-full max-w-[330px] flex items-center justify-between mt-3 px-2">
         <button id="skip-game-btn" onclick="autoCompleteMemoryGame()" class="text-xs font-bold text-[#9E827F] underline hover:text-[#D94E67] transition">
           Just show me
         </button>
 
-        <!-- Mini White Cat Holding a Heart -->
         <div class="w-14 h-12 pointer-events-none">
           <svg viewBox="0 0 90 75" class="w-full h-full">
             <path d="M22 34 L18 10 L36 24 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
@@ -783,10 +738,9 @@
         </div>
       </div>
 
-      <!-- Match Victory Message Box -->
       <div id="game-win-box" class="hidden w-full max-w-[340px] mt-3 stationery-card stationery-card-dashed px-4 py-4 flex-col items-center screen-active">
         <p class="font-handwriting text-2xl font-bold text-[#D94E67] mb-3">
-          Just like these stamps, we're a perfect match.
+          No matter how far apart, we're still a perfect match.
         </p>
         <button onclick="goToScreen(8)" class="btn-stitched text-base">
           <span>Our songs</span>
@@ -796,20 +750,17 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 8: RETRO CASSETTE MIXTAPE ("I made you a mixtape")
+         SCREEN 8: RETRO CASSETTE MIXTAPE (A.mp3 + Synth)
          ========================================================= -->
     <section id="screen-8" class="w-full hidden flex-col items-center text-center">
       <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-3">I made you a mixtape</h2>
 
-      <!-- Cute Pastel Pink Retro Cassette Tape Illustration -->
       <div class="w-full max-w-[325px] bg-[#F8C4CF] border-2 border-[#5A4240] rounded-3xl p-3.5 shadow-lg relative mb-4">
-        <!-- Corner Screws -->
         <span class="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
         <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
         <span class="absolute bottom-2.5 left-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
         <span class="absolute bottom-2.5 right-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
 
-        <!-- Inner Cream Label -->
         <div class="bg-[#FFFDF8] border-2 border-[#5A4240] rounded-2xl px-4 py-3">
           <div class="flex items-center justify-between border-b border-dashed border-[#E2C2C7] pb-1.5 mb-2.5">
             <span class="text-[10px] font-bold uppercase tracking-widest text-[#D94E67]">SIDE A</span>
@@ -817,9 +768,7 @@
             <span class="text-[10px] font-bold text-[#8C7370]">60 MIN</span>
           </div>
 
-          <!-- Cassette Reels Window -->
           <div class="bg-[#4A3735] rounded-xl py-2.5 px-5 flex items-center justify-between">
-            <!-- Left Reel -->
             <div id="reel-left" class="w-11 h-11 rounded-full bg-[#FFFDF9] border-2 border-[#D94E67] flex items-center justify-center">
               <svg viewBox="0 0 40 40" class="w-8 h-8">
                 <circle cx="20" cy="20" r="6" fill="none" stroke="#5A4240" stroke-width="2"/>
@@ -830,12 +779,10 @@
               </svg>
             </div>
 
-            <!-- Magnetic Tape Window -->
             <div class="h-6 w-16 bg-[#2F2220] rounded-md border border-[#785C59] flex items-center justify-center overflow-hidden">
               <div class="w-full h-3 bg-[#7D4E4B]"></div>
             </div>
 
-            <!-- Right Reel -->
             <div id="reel-right" class="w-11 h-11 rounded-full bg-[#FFFDF9] border-2 border-[#D94E67] flex items-center justify-center">
               <svg viewBox="0 0 40 40" class="w-8 h-8">
                 <circle cx="20" cy="20" r="6" fill="none" stroke="#5A4240" stroke-width="2"/>
@@ -848,11 +795,9 @@
           </div>
         </div>
 
-        <!-- Cassette Bottom Trapezoid -->
         <div class="w-44 h-4 mx-auto mt-2 bg-[#E9A6B5] border border-[#5A4240] rounded-b-lg"></div>
       </div>
 
-      <!-- Playable Song Tracks -->
       <div class="w-full max-w-[335px] space-y-2.5 text-left">
         <button
           id="track-btn-0"
@@ -864,8 +809,8 @@
               ▶
             </span>
             <div>
-              <p class="font-bold text-sm text-[#4A3735]">I love you - Akull</p>
-              <p class="text-xs text-[#8C7370]">For all the times I didn't say it</p>
+              <p class="font-bold text-sm text-[#4A3735]">Found You (A.mp3)</p>
+              <p class="text-xs text-[#8C7370]">Playing while I count down the days to see you</p>
             </div>
           </div>
           <span id="track-eq-0" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
@@ -882,7 +827,7 @@
             </span>
             <div>
               <p class="font-bold text-sm text-[#4A3735]">Warm Star</p>
-              <p class="text-xs text-[#8C7370]">For the quiet late-night talks</p>
+              <p class="text-xs text-[#8C7370]">For late nights between Indonesia & Armenia</p>
             </div>
           </div>
           <span id="track-eq-1" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
@@ -892,18 +837,17 @@
       <p class="text-xs font-bold text-[#8C7370] mt-3 mb-4">Tap a track to play it</p>
 
       <button onclick="goToScreen(9)" class="btn-stitched text-base">
-        <span>One last thing</span>
+        <span>One last question</span>
         <span>💌</span>
       </button>
     </section>
 
     <!-- =========================================================
-         SCREEN 9: FINAL MAILBOX SCREEN ("Happy Letter Day!")
+         SCREEN 9: FINAL MAILBOX & ROMANTIC QUESTION
          ========================================================= -->
     <section id="screen-9" class="w-full hidden flex-col items-center text-center">
       <h2 class="text-[28px] sm:text-[32px] font-bold text-[#4A3735] mb-1">Happy Letter Day!</h2>
 
-      <!-- Interactive Cute Red Postal Mailbox with Peeking White Cat -->
       <button
         id="mailbox-btn"
         onclick="sendLoveBack()"
@@ -911,15 +855,10 @@
         aria-label="Tap the post box to send love back"
       >
         <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-md">
-          <!-- Wooden Post -->
           <rect x="81" y="122" width="18" height="48" rx="4" fill="#C9966B" stroke="#5A4240" stroke-width="2.5"/>
-          <!-- Mailbox Flag -->
           <path d="M134 66 L154 66 L154 46 L142 46 L142 66" fill="#F4CA64" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- Mailbox Rounded Red Body -->
           <path d="M44 74 C44 42 136 42 136 74 L136 124 C136 128 132 131 128 131 L52 131 C48 131 44 128 44 124 Z" fill="#D94E67" stroke="#5A4240" stroke-width="2.6"/>
-          <!-- Open Slot Window -->
           <rect x="58" y="66" width="64" height="30" rx="12" fill="#4A252B" stroke="#5A4240" stroke-width="2"/>
-          <!-- White Cat Peeking Out of Slot -->
           <path d="M72 72 L69 57 L81 66 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
           <path d="M108 72 L111 57 L99 66 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
           <ellipse cx="90" cy="78" rx="20" ry="14" fill="#FFFDF9"/>
@@ -927,19 +866,21 @@
           <circle cx="97" cy="76" r="2.2" fill="#4A3735"/>
           <ellipse cx="78" cy="80" rx="3" ry="1.8" fill="#F7A8B8"/>
           <ellipse cx="102" cy="80" rx="3" ry="1.8" fill="#F7A8B8"/>
-          <!-- Golden Heart Emblem on Front -->
           <path d="M90 106 C87 101.5 80 103 80 108.5 C80 114 90 120.5 90 120.5 C90 120.5 100 114 100 108.5 C100 103 93 101.5 90 106 Z" fill="#F7CE68" stroke="#5A4240" stroke-width="2"/>
         </svg>
       </button>
 
       <p class="text-xs font-bold text-[#D94E67] mb-3">
-        👆 Tap the post box to send love back
+        👆 Tap the post box to send your answer & love back
       </p>
 
-      <!-- Framed Closing Note Card -->
+      <!-- Framed Closing Note + Romantic Question Card -->
       <div class="stationery-card stationery-card-dashed w-full max-w-[345px] px-5 py-5 mb-5">
-        <p class="text-sm sm:text-[15px] text-[#5A4240] font-semibold leading-relaxed mb-3">
-          Write back soon. I'll be checking the post box (and my phone) every five minutes.
+        <p id="display-romantic-question" class="font-handwriting text-[25px] sm:text-[27px] font-bold text-[#D94E67] leading-snug mb-2.5">
+          Will you let me keep choosing you every day—from Indonesia, to Armenia, and wherever life takes us next?
+        </p>
+        <p class="text-sm text-[#5A4240] font-semibold leading-relaxed mb-3">
+          Write back soon. I'll be checking my phone every five minutes waiting for your smile.
         </p>
         <p class="text-base font-bold text-[#4A3735]">
           Yours always, <span id="display-signature" class="font-script text-2xl text-[#D94E67] ml-1">Me</span>
@@ -1025,6 +966,11 @@
         </div>
 
         <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Romantic Question on Final Screen</label>
+          <textarea id="input-question" rows="2" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
           <label class="block font-bold text-[#6E5452] mb-1">Your Signature</label>
           <input id="input-signature" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
         </div>
@@ -1049,17 +995,18 @@
        1. STATE & PERSONALIZATION DATA
        ========================================================================= */
     const DEFAULT_LETTER_DATA = {
-      recipient: "Cutie",
-      salutation: "Dear you,",
-      p1: "I don't say it enough, so I'm writing it down: you make ordinary days feel like something worth keeping. Thank you for every laugh, every late-night talk, and every time you stayed.",
-      p2: "Keep this letter somewhere safe and read it whenever you miss me.",
+      recipient: "My Love",
+      salutation: "My dearest,",
+      p1: "Even with thousands of miles between Indonesia and Armenia, you are the closest thing to home my heart knows. Every call, every voice note, and every little update from your day makes distance feel a little softer.",
+      p2: "Keep this letter close whenever the miles feel long—my heart is right there with you in Armenia.",
       psNotes: [
-        "P.S. You're my favourite notification.",
-        "P.S. Every song makes more sense when I think of you.",
-        "P.S. You're still my favourite part of every single day."
+        "P.S. Seeing you in Armenia only makes me fall for you harder.",
+        "P.S. No matter the time difference, you're always my favourite thought.",
+        "P.S. Every moment with you feels worth every mile between us."
       ],
-      secretNote: "P.P.S. I still keep the first note you ever wrote me. I read it when I miss you.",
-      signature: "Me"
+      secretNote: "P.P.S. I still replay our sweetest moments in my head when the distance gets quiet—you mean the world to me.",
+      romanticQuestion: "Will you let me keep choosing you every day—from Indonesia, to Armenia, and wherever life takes us next?",
+      signature: "Yours always"
     };
 
     let letterData = JSON.parse(JSON.stringify(DEFAULT_LETTER_DATA));
@@ -1068,67 +1015,12 @@
     // Screen 4 state
     let openedPostcards = [false, false, false];
 
-    // Screen 6 Stamps Gallery Data
+    // Screen 6 Stamps Gallery Data (A.jpg, B.jpg, C.jpg, D.jpg)
     const GALLERY_STAMPS = [
-      {
-        caption: "Us",
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
-          <circle cx="60" cy="60" r="48" fill="#FCE8EC"/>
-          <!-- Two Cute Cats Side by Side -->
-          <path d="M31 54 L28 36 L42 46 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M55 54 L58 36 L44 46 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
-          <ellipse cx="43" cy="64" rx="18" ry="15" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
-          <circle cx="38" cy="62" r="2" fill="#4A3735"/><circle cx="48" cy="62" r="2" fill="#4A3735"/>
-          <ellipse cx="34" cy="66" rx="3" ry="1.6" fill="#F7A8B8"/>
-          <path d="M65 54 L62 36 L76 46 Z" fill="#F8EFE4" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M89 54 L92 36 L78 46 Z" fill="#F8EFE4" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
-          <ellipse cx="77" cy="64" rx="18" ry="15" fill="#F8EFE4" stroke="#5A4240" stroke-width="2.2"/>
-          <circle cx="72" cy="62" r="2" fill="#4A3735"/><circle cx="82" cy="62" r="2" fill="#4A3735"/>
-          <ellipse cx="86" cy="66" rx="3" ry="1.6" fill="#F7A8B8"/>
-          <path d="M60 35 C57.5 31 52 32.5 52 37 C52 41.5 60 47 60 47 C60 47 68 41.5 68 37 C68 32.5 62.5 31 60 35 Z" fill="#D94E67"/>
-        </svg>`
-      },
-      {
-        caption: "Late night talks",
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
-          <circle cx="60" cy="60" r="48" fill="#EBF3FA"/>
-          <path d="M68 28 A26 26 0 1 0 92 72 A21 21 0 1 1 68 28 Z" fill="#F7D06B" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="42" cy="40" r="2.5" fill="#D94E67"/>
-          <circle cx="82" cy="36" r="2" fill="#4E78A8"/>
-          <path d="M48 74 C45.5 70.5 40 72 40 76 C40 80 48 85 48 85 C48 85 56 80 56 76 C56 72 50.5 70.5 48 74 Z" fill="#D94E67"/>
-        </svg>`
-      },
-      {
-        caption: "Our laughs",
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
-          <circle cx="60" cy="60" r="48" fill="#FFF4E4"/>
-          <circle cx="60" cy="62" r="28" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.4"/>
-          <path d="M46 56 Q50 51 54 56" fill="none" stroke="#4A3735" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M66 56 Q70 51 74 56" fill="none" stroke="#4A3735" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M49 66 Q60 79 71 66 Z" fill="#F27990" stroke="#5A4240" stroke-width="2"/>
-          <ellipse cx="43" cy="64" rx="4.5" ry="2.5" fill="#F7A8B8"/>
-          <ellipse cx="77" cy="64" rx="4.5" ry="2.5" fill="#F7A8B8"/>
-        </svg>`
-      },
-      {
-        caption: "Every moment",
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
-          <circle cx="60" cy="60" r="48" fill="#EDF7EF"/>
-          <rect x="32" y="42" width="56" height="40" rx="10" fill="#F7B7C5" stroke="#5A4240" stroke-width="2.3"/>
-          <rect x="44" y="34" width="20" height="8" rx="3" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
-          <circle cx="60" cy="62" r="13" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.3"/>
-          <path d="M60 58 C58 55.5 54 56.5 54 59.5 C54 62.5 60 66.5 60 66.5 C60 66.5 66 62.5 66 59.5 C66 56.5 62 55.5 60 58 Z" fill="#D94E67"/>
-        </svg>`
-      },
-      {
-        caption: "Forever",
-        svg: `<svg viewBox="0 0 120 120" class="w-full h-full">
-          <circle cx="60" cy="60" r="48" fill="#FCE8EC"/>
-          <rect x="30" y="44" width="60" height="40" rx="8" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.3"/>
-          <path d="M31 46 L60 67 L89 46" fill="none" stroke="#5A4240" stroke-width="2.2"/>
-          <path d="M60 56 C57 52 50 53.5 50 58.5 C50 63.5 60 70 60 70 C60 70 70 63.5 70 58.5 C70 53.5 63 52 60 56 Z" fill="#D94E67"/>
-        </svg>`
-      }
+      { caption: "My whole heart", img: "A.jpg" },
+      { caption: "Miles to Armenia", img: "B.jpg" },
+      { caption: "That smile", img: "C.jpg" },
+      { caption: "Always us", img: "D.jpg" }
     ];
     let currentStampIndex = 0;
 
@@ -1172,6 +1064,7 @@
     function applyLetterDataToUI() {
       document.getElementById("display-recipient").textContent = letterData.recipient;
       document.getElementById("secret-ink-text").textContent = letterData.secretNote;
+      document.getElementById("display-romantic-question").textContent = letterData.romanticQuestion;
       document.getElementById("display-signature").textContent = letterData.signature;
       if (currentScreen === 3) {
         renderLetterImmediately();
@@ -1182,7 +1075,6 @@
        3. MULTI-SCREEN NAVIGATION
        ========================================================================= */
     function goToScreen(num) {
-      // Stop cassette playback when leaving screen 8
       if (currentScreen === 8 && num !== 8) {
         stopCassetteTracks();
       }
@@ -1203,7 +1095,6 @@
 
       currentScreen = num;
 
-      // Show "You got flowers" badge after intro screen
       const flowersBadge = document.getElementById("flowers-badge");
       if (num >= 2) {
         flowersBadge.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
@@ -1211,7 +1102,6 @@
         flowersBadge.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
       }
 
-      // Trigger screen-specific setup
       if (num === 2) resetWaxSeal();
       if (num === 3) startLetterTypewriter();
       if (num === 5) setupInvisibleInkCanvas();
@@ -1224,12 +1114,12 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "-translate-y-2");
-      }, 2200);
+      }, 2400);
     }
 
     function triggerFlowerShower() {
       playSoftChime();
-      showToast("Fresh flowers just for you 🌸💐");
+      showToast("Flowers sent across the miles 🌸💐");
       spawnHeartBurst(window.innerWidth * 0.25, 65, ["🌸", "🌷", "🌼", "💗"]);
     }
 
@@ -1398,7 +1288,6 @@
       playSoftChime();
       openedPostcards[index] = true;
 
-      // Highlight active card & update dot
       for (let i = 0; i < 3; i++) {
         const card = document.getElementById(`postcard-card-${i}`);
         const dot = document.getElementById(`ps-dot-${i}`);
@@ -1451,12 +1340,10 @@
       canvas.height = rect.height || 230;
 
       const ctx = canvas.getContext("2d");
-      // Fill warm textured parchment overlay hiding the invisible ink
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#F4E7D7";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle paper grain dots & hint watermark
       ctx.fillStyle = "#DFCBB5";
       for (let i = 0; i < 90; i++) {
         ctx.beginPath();
@@ -1529,7 +1416,7 @@
     }
 
     /* =========================================================================
-       8. SCREEN 6: PHOTO / STAMP GALLERY ("Tucked in the envelope")
+       8. SCREEN 6: PHOTO / STAMP GALLERY (A.jpg, B.jpg, C.jpg, D.jpg)
        ========================================================================= */
     function initGalleryStamps() {
       const thumbs = document.getElementById("stamp-thumbnails");
@@ -1538,8 +1425,8 @@
         const btn = document.createElement("button");
         btn.id = `thumb-stamp-${idx}`;
         btn.onclick = () => selectGalleryStamp(idx);
-        btn.className = "bg-[#FFFDF9] border-2 border-dashed border-[#E2C2C7] rounded-xl p-1.5 shadow-xs transition-transform hover:scale-105 active:scale-95 flex items-center justify-center aspect-square";
-        btn.innerHTML = `<div class="w-10 h-10">${stamp.svg}</div>`;
+        btn.className = "bg-[#FFFDF9] border-2 border-dashed border-[#E2C2C7] rounded-xl p-1 shadow-xs transition-transform hover:scale-105 active:scale-95 flex items-center justify-center aspect-square overflow-hidden";
+        btn.innerHTML = `<img src="${stamp.img}" alt="${stamp.caption}" class="w-full h-full object-cover rounded-lg" />`;
         thumbs.appendChild(btn);
       });
       selectGalleryStamp(0);
@@ -1549,7 +1436,12 @@
       currentStampIndex = idx;
       const item = GALLERY_STAMPS[idx];
       document.getElementById("stamp-counter-pill").textContent = `${idx + 1}/${GALLERY_STAMPS.length}`;
-      document.getElementById("featured-stamp-art").innerHTML = item.svg;
+      document.getElementById("featured-stamp-art").innerHTML = `
+        <img
+          src="${item.img}"
+          alt="${item.caption}"
+          class="w-full h-full object-cover rounded-xl border border-[#F0D5DA] shadow-xs"
+        />`;
       document.getElementById("featured-stamp-caption").textContent = item.caption;
 
       GALLERY_STAMPS.forEach((_, i) => {
@@ -1569,7 +1461,7 @@
     }
 
     /* =========================================================================
-       9. SCREEN 7: MEMORY MATCH MINI-GAME ("Match the stamps")
+       9. SCREEN 7: MEMORY MATCH MINI-GAME
        ========================================================================= */
     const STAMP_PAIRS = [
       {
@@ -1693,7 +1585,7 @@
     }
 
     /* =========================================================================
-       10. SCREEN 8 & AMBIENT: WEB AUDIO SYNTHESIZED MUSIC BOX & MIXTAPE
+       10. SCREEN 8 & AMBIENT: A.mp3 PLAYER + MUSIC BOX FALLBACK
        ========================================================================= */
     let audioCtx = null;
     let activeTrackIndex = -1;
@@ -1733,16 +1625,22 @@
     }
 
     function playSoftChime() {
-      playNote(587.33, 0.28, 0.05, "sine"); // D5
-      setTimeout(() => playNote(880, 0.4, 0.05, "sine"), 75); // A5
+      playNote(587.33, 0.28, 0.05, "sine");
+      setTimeout(() => playNote(880, 0.4, 0.05, "sine"), 75);
     }
 
     const TRACK_MELODIES = [
-      // Track 0: Warm romantic acoustic-style music box ("I love you - Akull" vibe)
       [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33],
-      // Track 1: Gentle starry lullaby ("Warm Star")
       [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.00, 523.25, 659.25, 523.25]
     ];
+
+    function setCassetteActiveUI(index) {
+      document.getElementById("reel-left").classList.add("animate-reel");
+      document.getElementById("reel-right").classList.add("animate-reel");
+      document.getElementById(`track-icon-${index}`).textContent = "❚❚";
+      document.getElementById(`track-eq-${index}`).classList.remove("opacity-0");
+      document.getElementById(`track-btn-${index}`).classList.add("border-[#D94E67]", "bg-[#FFF5F7]");
+    }
 
     function toggleTrack(index) {
       if (activeTrackIndex === index) {
@@ -1752,25 +1650,33 @@
 
       stopCassetteTracks();
       activeTrackIndex = index;
+      setCassetteActiveUI(index);
 
-      // Spin reels & update UI
-      document.getElementById("reel-left").classList.add("animate-reel");
-      document.getElementById("reel-right").classList.add("animate-reel");
-      document.getElementById(`track-icon-${index}`).textContent = "❚❚";
-      document.getElementById(`track-eq-${index}`).classList.remove("opacity-0");
-      document.getElementById(`track-btn-${index}`).classList.add("border-[#D94E67]", "bg-[#FFF5F7]");
+      if (index === 0) {
+        const audioEl = document.getElementById("audio-track-a");
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {
+          startSynthLoop(0);
+        });
+        audioEl.onended = () => {
+          if (activeTrackIndex === 0) stopCassetteTracks();
+        };
+      } else {
+        startSynthLoop(1);
+      }
+    }
 
+    function startSynthLoop(melodyIdx) {
       let step = 0;
-      const notes = TRACK_MELODIES[index];
+      const notes = TRACK_MELODIES[melodyIdx];
       const playStep = () => {
-        if (activeTrackIndex !== index) return;
+        if (activeTrackIndex !== melodyIdx) return;
         playNote(notes[step % notes.length], 0.55, 0.08, "triangle");
         if (step % 4 === 0) {
           playNote(notes[step % notes.length] / 2, 0.9, 0.04, "sine");
         }
         step++;
       };
-
       playStep();
       trackLoopTimer = setInterval(playStep, 430);
     }
@@ -1778,6 +1684,12 @@
     function stopCassetteTracks() {
       activeTrackIndex = -1;
       clearInterval(trackLoopTimer);
+
+      const audioEl = document.getElementById("audio-track-a");
+      if (audioEl) {
+        audioEl.pause();
+      }
+
       document.getElementById("reel-left").classList.remove("animate-reel");
       document.getElementById("reel-right").classList.remove("animate-reel");
 
@@ -1826,7 +1738,7 @@
 
       const rect = btn.getBoundingClientRect();
       spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["💌", "♥", "💕", "🌸"]);
-      showToast("Love sent! 💌");
+      showToast("Love sent to Armenia! 💌");
     }
 
     function resetExperience() {
@@ -1857,6 +1769,7 @@
       document.getElementById("input-ps2").value = letterData.psNotes[1];
       document.getElementById("input-ps3").value = letterData.psNotes[2];
       document.getElementById("input-secret").value = letterData.secretNote;
+      document.getElementById("input-question").value = letterData.romanticQuestion;
       document.getElementById("input-signature").value = letterData.signature;
 
       const modal = document.getElementById("customize-modal");
@@ -1881,6 +1794,7 @@
         document.getElementById("input-ps3").value.trim() || DEFAULT_LETTER_DATA.psNotes[2]
       ];
       letterData.secretNote = document.getElementById("input-secret").value.trim() || DEFAULT_LETTER_DATA.secretNote;
+      letterData.romanticQuestion = document.getElementById("input-question").value.trim() || DEFAULT_LETTER_DATA.romanticQuestion;
       letterData.signature = document.getElementById("input-signature").value.trim() || DEFAULT_LETTER_DATA.signature;
 
       applyLetterDataToUI();
