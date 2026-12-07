@@ -185,7 +185,7 @@
       <button id="outfit-toggle" class="glass-btn">👗 Outfit: Red &amp; Denim</button>
     </div>
     <div class="pill-group">
-      <button id="open-customizer" class="glass-btn">🖼️ Music &amp; P–V Photos</button>
+      <button id="open-customizer" class="glass-btn">🖼️ Music &amp; Gallery Photos</button>
     </div>
   </div>
 
@@ -225,16 +225,15 @@
 
   <div id="customizer-modal">
     <div class="modal-box">
-      <h3>Set Music &amp; Wall Photos (P – V)</h3>
-      <p class="hint">Automatically loads <b>Audio.mp3</b> and <b>P.jpeg, Q.jpeg, R.jpeg, S.jpeg, T.jpeg, U.jpeg, V.jpeg</b> from your folder, or select files below:</p>
+      <h3>Set Music &amp; Wall Photos</h3>
+      <p class="hint">Automatically loads <b>Audio.mp3</b> and <b>A.PNG, B.PNG, C.PNG, D.PNG, P.png, Q.png</b> from your repository, or select files below:</p>
       <div class="upload-row"><span>🎵 Song (Audio.mp3)</span><input type="file" id="audio-input" accept="audio/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 1 (P.jpeg)</span><input type="file" class="photo-input" data-slot="0" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 2 (Q.jpeg)</span><input type="file" class="photo-input" data-slot="1" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 3 (R.jpeg)</span><input type="file" class="photo-input" data-slot="2" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 4 (S.jpeg)</span><input type="file" class="photo-input" data-slot="3" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 5 (T.jpeg)</span><input type="file" class="photo-input" data-slot="4" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 6 (U.jpeg)</span><input type="file" class="photo-input" data-slot="5" accept="image/*" /></div>
-      <div class="upload-row"><span>🖼️ Frame 7 (V.jpeg)</span><input type="file" class="photo-input" data-slot="6" accept="image/*" /></div>
+      <div class="upload-row"><span>🖼️ Frame 1 (A.PNG)</span><input type="file" class="photo-input" data-slot="0" accept="image/*" /></div>
+      <div class="upload-row"><span>🖼️ Frame 2 (B.PNG)</span><input type="file" class="photo-input" data-slot="1" accept="image/*" /></div>
+      <div class="upload-row"><span>🖼️ Frame 3 (C.PNG)</span><input type="file" class="photo-input" data-slot="2" accept="image/*" /></div>
+      <div class="upload-row"><span>🖼️ Frame 4 (D.PNG)</span><input type="file" class="photo-input" data-slot="3" accept="image/*" /></div>
+      <div class="upload-row"><span>🖼️ Frame 5 (P.png)</span><input type="file" class="photo-input" data-slot="4" accept="image/*" /></div>
+      <div class="upload-row"><span>🖼️ Frame 6 (Q.png)</span><input type="file" class="photo-input" data-slot="5" accept="image/*" /></div>
       <div style="margin-top: 14px; text-align: right;">
         <button type="button" id="close-customizer" class="glass-btn accent">Done</button>
       </div>
@@ -455,7 +454,7 @@
         const ctx = c.getContext('2d');
         const palettes = [
           ['#fff1f2', '#ffe4e6'], ['#f0f9ff', '#e0f2fe'], ['#fdf4ff', '#fae8ff'],
-          ['#fffbeb', '#fef3c7'], ['#f8fafc', '#f1f5f9'], ['#fff1f2', '#fecdd3'], ['#f0fdf4', '#dcfce7']
+          ['#fffbeb', '#fef3c7'], ['#f8fafc', '#f1f5f9'], ['#fff1f2', '#fecdd3']
         ];
         const [c1, c2] = palettes[index % palettes.length];
         const grad = ctx.createLinearGradient(0, 0, 512, 640);
@@ -474,13 +473,13 @@
 
         ctx.fillStyle = '#64748b';
         ctx.font = '17px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('Place ' + fileName + ' in folder or upload', 256, 398);
+        ctx.fillText('Loading ' + fileName + '...', 256, 398);
 
         return new THREE.CanvasTexture(c);
       }
 
       // ---------------------------------------------------------
-      // 3. CLOSED ROOM: WHITE MARBLE FLOOR, WHITE WALLS, BLACK CEILING, LOW WOODEN BENCH & 7 FRAMES (P–V)
+      // 3. CLOSED ROOM: WHITE MARBLE FLOOR, WHITE WALLS, BLACK CEILING, LOW WOODEN BENCH & 6 FRAMES
       // ---------------------------------------------------------
       const roomW = 9.4;
       const roomD = 12.6;
@@ -562,18 +561,18 @@
       });
       scene.add(benchGroup);
 
-      // 7 Framed Wall Photos: P.jpeg, Q.jpeg, R.jpeg, S.jpeg, T.jpeg, U.jpeg, V.jpeg
-      const photoFileNames = ['P.jpeg', 'Q.jpeg', 'R.jpeg', 'S.jpeg', 'T.jpeg', 'U.jpeg', 'V.jpeg'];
+      // 6 Framed Wall Photos matching exact GitHub repository filenames:
+      // A.PNG, B.PNG, C.PNG, D.PNG, P.png, Q.png
+      const photoFileNames = ['A.PNG', 'B.PNG', 'C.PNG', 'D.PNG', 'P.png', 'Q.png'];
       const wallPhotoMaterials = [];
       const frameOuterMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.35 });
       const matBoardMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
       const texLoader = new THREE.TextureLoader();
 
       const frameCoords = [
-        { x: -roomW / 2 + 0.03, y: 2.0, z: 3.9, ry: Math.PI / 2 },
-        { x: -roomW / 2 + 0.03, y: 2.0, z: 1.3, ry: Math.PI / 2 },
-        { x: -roomW / 2 + 0.03, y: 2.0, z: -1.3, ry: Math.PI / 2 },
-        { x: -roomW / 2 + 0.03, y: 2.0, z: -3.9, ry: Math.PI / 2 },
+        { x: -roomW / 2 + 0.03, y: 2.0, z: 3.1, ry: Math.PI / 2 },
+        { x: -roomW / 2 + 0.03, y: 2.0, z: 0.0, ry: Math.PI / 2 },
+        { x: -roomW / 2 + 0.03, y: 2.0, z: -3.1, ry: Math.PI / 2 },
         { x: roomW / 2 - 0.03, y: 2.0, z: 3.1, ry: -Math.PI / 2 },
         { x: roomW / 2 - 0.03, y: 2.0, z: 0.0, ry: -Math.PI / 2 },
         { x: roomW / 2 - 0.03, y: 2.0, z: -3.1, ry: -Math.PI / 2 }
@@ -606,9 +605,10 @@
           },
           undefined,
           function () {
-            texLoader.load(fileName.toLowerCase(), function (texLow) {
-              texLow.encoding = THREE.sRGBEncoding;
-              photoMat.map = texLow;
+            const altName = fileName === fileName.toUpperCase() ? fileName.toLowerCase() : fileName.toUpperCase();
+            texLoader.load(altName, function (texAlt) {
+              texAlt.encoding = THREE.sRGBEncoding;
+              photoMat.map = texAlt;
               photoMat.needsUpdate = true;
             });
           }
@@ -1273,7 +1273,7 @@
       });
 
       // ---------------------------------------------------------
-      // 7. AUDIO & P–V WALL PHOTO UPLOAD HANDLERS
+      // 7. AUDIO & WALL PHOTO UPLOAD HANDLERS
       // ---------------------------------------------------------
       const audioEl = document.getElementById('bg-music');
       const musicBtn = document.getElementById('music-toggle');
