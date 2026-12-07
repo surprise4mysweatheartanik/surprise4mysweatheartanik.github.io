@@ -313,7 +313,7 @@
 <body>
 
   <!-- Uploaded Mixtape Audio File (A.mp3) -->
-  <audio id="audio-track-a" src="A.mp3" preload="auto"></audio>
+  <audio id="audio-track-a" src="A.mp3" preload="auto" loop></audio>
 
   <!-- Top Airmail Border -->
   <div class="airmail-strip" aria-hidden="true"></div>
@@ -347,7 +347,7 @@
         id="music-toggle-btn"
         onclick="toggleAmbientMusic()"
         class="inline-flex items-center gap-1.5 bg-[#FFFDF9]/95 border border-[#F2D5DA] shadow-sm px-3 py-1.5 rounded-full text-xs font-bold text-[#8C6664] hover:text-[#D94E67] transition active:scale-95"
-        aria-label="Toggle gentle music box"
+        aria-label="Toggle music"
       >
         <span id="music-icon">🎵</span>
         <span id="music-label" class="hidden sm:inline">Music Off</span>
@@ -435,7 +435,7 @@
         <!-- Main Intro White Stationery Card -->
         <div class="stationery-card stationery-card-dashed px-6 pt-12 pb-9">
           <span class="inline-block bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-3.5 py-1 rounded-full tracking-wide mb-4">
-            Indonesia → Armenia • Love Mail
+            India → Armenia • Love Mail
           </span>
 
           <h1 class="text-[28px] sm:text-[32px] font-bold leading-tight text-[#4A3735] mb-3">
@@ -444,7 +444,7 @@
           </h1>
 
           <p class="text-sm sm:text-[15px] text-[#8C7370] font-medium mb-7">
-            From your heart in Indonesia to where you are in Armenia.
+            From your heart in India to where you are in Armenia.
           </p>
 
           <button onclick="goToScreen(2)" class="btn-stitched text-base">
@@ -510,7 +510,7 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 3: MAIN HANDWRITTEN LETTER
+         SCREEN 3: MAIN HANDWRITTEN LETTER (Music auto-starts here)
          ========================================================= -->
     <section id="screen-3" class="w-full hidden flex-col items-center">
       <div class="stationery-card lined-paper w-full max-w-[360px] px-6 pt-7 pb-10 relative overflow-visible">
@@ -672,7 +672,7 @@
     </section>
 
     <!-- =========================================================
-         SCREEN 6: PHOTO / STAMP GALLERY (A.jpg, B.jpg, C.jpg, D.jpg)
+         SCREEN 6: PHOTO / STAMP GALLERY (A.PNG, B.PNG, C.PNG, D.PNG)
          ========================================================= -->
     <section id="screen-6" class="w-full hidden flex-col items-center text-center">
       <div class="flex items-center justify-center gap-2.5 mb-2">
@@ -827,7 +827,7 @@
             </span>
             <div>
               <p class="font-bold text-sm text-[#4A3735]">Warm Star</p>
-              <p class="text-xs text-[#8C7370]">For late nights between Indonesia & Armenia</p>
+              <p class="text-xs text-[#8C7370]">For late nights between India & Armenia</p>
             </div>
           </div>
           <span id="track-eq-1" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
@@ -874,16 +874,15 @@
         👆 Tap the post box to send your answer & love back
       </p>
 
-      <!-- Framed Closing Note + Romantic Question Card -->
       <div class="stationery-card stationery-card-dashed w-full max-w-[345px] px-5 py-5 mb-5">
         <p id="display-romantic-question" class="font-handwriting text-[25px] sm:text-[27px] font-bold text-[#D94E67] leading-snug mb-2.5">
-          Will you let me keep choosing you every day—from Indonesia, to Armenia, and wherever life takes us next?
+          Will you let me keep choosing you every day—from India, to Armenia, and wherever life takes us next?
         </p>
         <p class="text-sm text-[#5A4240] font-semibold leading-relaxed mb-3">
           Write back soon. I'll be checking my phone every five minutes waiting for your smile.
         </p>
         <p class="text-base font-bold text-[#4A3735]">
-          Yours always, <span id="display-signature" class="font-script text-2xl text-[#D94E67] ml-1">Me</span>
+          Yours always, <span id="display-signature" class="font-script text-2xl text-[#D94E67] ml-1">Yours always</span>
         </p>
       </div>
 
@@ -997,30 +996,31 @@
     const DEFAULT_LETTER_DATA = {
       recipient: "My Love",
       salutation: "My dearest,",
-      p1: "Even with thousands of miles between Indonesia and Armenia, you are the closest thing to home my heart knows. Every call, every voice note, and every little update from your day makes distance feel a little softer.",
-      p2: "Keep this letter close whenever the miles feel long—my heart is right there with you in Armenia.",
+      p1: "From India to Armenia, every single mile between us only reminds me how much you mean to me. Your voice, your smile, and your stories from Armenia bring warmth into my days.",
+      p2: "Keep this letter close whenever the distance feels heavy—my heart is right there with you.",
       psNotes: [
-        "P.S. Seeing you in Armenia only makes me fall for you harder.",
-        "P.S. No matter the time difference, you're always my favourite thought.",
+        "P.S. Thinking of you in Armenia makes every day feel a little brighter.",
+        "P.S. No matter how far apart we are, you're still my favourite thought.",
         "P.S. Every moment with you feels worth every mile between us."
       ],
       secretNote: "P.P.S. I still replay our sweetest moments in my head when the distance gets quiet—you mean the world to me.",
-      romanticQuestion: "Will you let me keep choosing you every day—from Indonesia, to Armenia, and wherever life takes us next?",
+      romanticQuestion: "Will you let me keep choosing you every day—from India, to Armenia, and wherever life takes us next?",
       signature: "Yours always"
     };
 
     let letterData = JSON.parse(JSON.stringify(DEFAULT_LETTER_DATA));
     let currentScreen = 1;
+    let hasEnteredLetterOnce = false;
 
     // Screen 4 state
     let openedPostcards = [false, false, false];
 
-    // Screen 6 Stamps Gallery Data (A.jpg, B.jpg, C.jpg, D.jpg)
+    // Screen 6 Stamps Gallery Data (A.PNG, B.PNG, C.PNG, D.PNG)
     const GALLERY_STAMPS = [
-      { caption: "My whole heart", img: "A.jpg" },
-      { caption: "Miles to Armenia", img: "B.jpg" },
-      { caption: "That smile", img: "C.jpg" },
-      { caption: "Always us", img: "D.jpg" }
+      { caption: "My whole heart", img: "A.PNG" },
+      { caption: "Miles to Armenia", img: "B.PNG" },
+      { caption: "That smile", img: "C.PNG" },
+      { caption: "Always us", img: "D.PNG" }
     ];
     let currentStampIndex = 0;
 
@@ -1075,10 +1075,6 @@
        3. MULTI-SCREEN NAVIGATION
        ========================================================================= */
     function goToScreen(num) {
-      if (currentScreen === 8 && num !== 8) {
-        stopCassetteTracks();
-      }
-
       for (let i = 1; i <= 9; i++) {
         const sec = document.getElementById(`screen-${i}`);
         if (sec) {
@@ -1103,7 +1099,13 @@
       }
 
       if (num === 2) resetWaxSeal();
-      if (num === 3) startLetterTypewriter();
+      if (num === 3) {
+        startLetterTypewriter();
+        if (!hasEnteredLetterOnce) {
+          hasEnteredLetterOnce = true;
+          playLetterEntryMusic();
+        }
+      }
       if (num === 5) setupInvisibleInkCanvas();
     }
 
@@ -1416,7 +1418,7 @@
     }
 
     /* =========================================================================
-       8. SCREEN 6: PHOTO / STAMP GALLERY (A.jpg, B.jpg, C.jpg, D.jpg)
+       8. SCREEN 6: PHOTO / STAMP GALLERY (A.PNG, B.PNG, C.PNG, D.PNG)
        ========================================================================= */
     function initGalleryStamps() {
       const thumbs = document.getElementById("stamp-thumbnails");
@@ -1585,7 +1587,7 @@
     }
 
     /* =========================================================================
-       10. SCREEN 8 & AMBIENT: A.mp3 PLAYER + MUSIC BOX FALLBACK
+       10. SCREEN 8 & AMBIENT: A.mp3 AUTO-PLAY ON LETTER ENTRY + MIXTAPE
        ========================================================================= */
     let audioCtx = null;
     let activeTrackIndex = -1;
@@ -1634,6 +1636,19 @@
       [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.00, 523.25, 659.25, 523.25]
     ];
 
+    function syncMusicHeaderBadge(isPlaying) {
+      ambientPlaying = isPlaying;
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+      if (isPlaying) {
+        icon.textContent = "🎶";
+        label.textContent = "Music On";
+      } else {
+        icon.textContent = "🎵";
+        label.textContent = "Music Off";
+      }
+    }
+
     function setCassetteActiveUI(index) {
       document.getElementById("reel-left").classList.add("animate-reel");
       document.getElementById("reel-right").classList.add("animate-reel");
@@ -1642,15 +1657,32 @@
       document.getElementById(`track-btn-${index}`).classList.add("border-[#D94E67]", "bg-[#FFF5F7]");
     }
 
+    // Plays A.mp3 automatically right after entering the letter
+    function playLetterEntryMusic() {
+      clearInterval(window._ambientTimer);
+      clearInterval(trackLoopTimer);
+      activeTrackIndex = 0;
+      setCassetteActiveUI(0);
+      syncMusicHeaderBadge(true);
+
+      const audioEl = document.getElementById("audio-track-a");
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {
+        startSynthLoop(0);
+      });
+    }
+
     function toggleTrack(index) {
       if (activeTrackIndex === index) {
         stopCassetteTracks();
+        syncMusicHeaderBadge(false);
         return;
       }
 
       stopCassetteTracks();
       activeTrackIndex = index;
       setCassetteActiveUI(index);
+      syncMusicHeaderBadge(true);
 
       if (index === 0) {
         const audioEl = document.getElementById("audio-track-a");
@@ -1658,9 +1690,6 @@
         audioEl.play().catch(() => {
           startSynthLoop(0);
         });
-        audioEl.onended = () => {
-          if (activeTrackIndex === 0) stopCassetteTracks();
-        };
       } else {
         startSynthLoop(1);
       }
@@ -1701,27 +1730,12 @@
     }
 
     function toggleAmbientMusic() {
-      ambientPlaying = !ambientPlaying;
-      const icon = document.getElementById("music-icon");
-      const label = document.getElementById("music-label");
-
-      if (ambientPlaying) {
-        icon.textContent = "🎶";
-        label.textContent = "Music On";
-        if (currentScreen !== 8) {
-          let step = 0;
-          const notes = TRACK_MELODIES[1];
-          window._ambientTimer = setInterval(() => {
-            if (!ambientPlaying || currentScreen === 8) return;
-            playNote(notes[step % notes.length], 0.65, 0.045, "sine");
-            step++;
-          }, 560);
-        }
+      if (!ambientPlaying) {
+        playLetterEntryMusic();
       } else {
-        icon.textContent = "🎵";
-        label.textContent = "Music Off";
         clearInterval(window._ambientTimer);
         stopCassetteTracks();
+        syncMusicHeaderBadge(false);
       }
     }
 
@@ -1743,6 +1757,7 @@
 
     function resetExperience() {
       openedPostcards = [false, false, false];
+      hasEnteredLetterOnce = false;
       for (let i = 0; i < 3; i++) {
         document.getElementById(`ps-dot-${i}`).classList.remove("bg-[#D94E67]");
         document.getElementById(`ps-dot-${i}`).classList.add("bg-[#E5C9CD]");
@@ -1754,6 +1769,7 @@
       selectGalleryStamp(0);
       initMemoryGame();
       stopCassetteTracks();
+      syncMusicHeaderBadge(false);
       goToScreen(1);
     }
 
