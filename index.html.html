@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Letter Day — Sealed With Love</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FBF5EE;
+      --card-cream: #FFFDF9;
+      --paper-warm: #F8EFE4;
+      --rose-primary: #D94E67;
+      --rose-deep: #B83850;
+      --rose-pastel: #F6C5CE;
+      --rose-soft: #FCE8EC;
+      --ink-brown: #4A3735;
+      --ink-muted: #8C7370;
+      --airmail-red: #D9535F;
+      --airmail-blue: #4E78A8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-brown);
+      overflow-x: hidden;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background-image:
+        radial-gradient(rgba(217, 78, 103, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(78, 120, 168, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Classic Airmail Top & Bottom Borders */
+    .airmail-strip {
+      height: 12px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--airmail-red) 0px,
+        var(--airmail-red) 14px,
+        #FFFDF9 14px,
+        #FFFDF9 22px,
+        var(--airmail-blue) 22px,
+        var(--airmail-blue) 36px,
+        #FFFDF9 36px,
+        #FFFDF9 44px
+      );
+      box-shadow: 0 1px 4px rgba(74, 55, 53, 0.08);
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    /* Stitched Crimson-Pink Pill Button */
+    .btn-stitched {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #E25A73 0%, #D1435D 100%);
+      color: #FFFDF9;
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 9999px;
+      box-shadow:
+        0 6px 16px rgba(217, 78, 103, 0.32),
+        0 2px 4px rgba(184, 56, 80, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .btn-stitched::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(255, 253, 249, 0.68);
+      pointer-events: none;
+    }
+
+    .btn-stitched:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 9px 20px rgba(217, 78, 103, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-stitched:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* Stationery Card with Dashed Stitch Frame */
+    .stationery-card {
+      background: var(--card-cream);
+      border-radius: 26px;
+      box-shadow:
+        0 14px 34px rgba(120, 82, 76, 0.10),
+        0 2px 8px rgba(120, 82, 76, 0.05);
+      border: 1.5px solid #F2E3D8;
+      position: relative;
+    }
+
+    .stationery-card-dashed::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border-radius: 19px;
+      border: 1.5px dashed #E9CFCB;
+      pointer-events: none;
+    }
+
+    /* Lined Paper Background */
+    .lined-paper {
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #F0E2DA 31px,
+        #F0E2DA 32px
+      );
+      background-position: 0 14px;
+    }
+
+    /* Scalloped Postage Stamp Border */
+    .postage-stamp {
+      background: #FFFDF9;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(96, 65, 60, 0.12);
+      border: 2px dashed #E4C5C2;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .postage-stamp::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 18px;
+      border: 3px dotted #FFFDF9;
+      pointer-events: none;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-2.5deg); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      20% { transform: scale(1.08); }
+      40% { transform: scale(0.98); }
+      60% { transform: scale(1.06); }
+    }
+
+    @keyframes swayString {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes screenEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popBurst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25); opacity: 0; }
+    }
+
+    .animate-float { animation: floatSlow 3.8s ease-in-out infinite; }
+    .animate-float-rev { animation: floatReverse 4.2s ease-in-out infinite; }
+    .animate-heartbeat { animation: heartbeat 1.8s ease-in-out infinite; }
+    .animate-sway { transform-origin: top center; animation: swayString 3.5s ease-in-out infinite; }
+    .animate-reel { animation: spinReel 3.2s linear infinite; }
+    .screen-active { animation: screenEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* 3D Memory Card Flip */
+    .flip-card {
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner,
+    .flip-card.matched .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-card-front {
+      background: #FFFDF9;
+      border: 3px solid transparent;
+      background-image:
+        linear-gradient(#FFFDF9, #FFFDF9),
+        repeating-linear-gradient(-45deg, #D9535F 0 8px, #FFF 8px 13px, #4E78A8 13px 21px, #FFF 21px 26px);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 6px 14px rgba(105, 72, 68, 0.1);
+    }
+
+    .flip-card-back {
+      background: #FFF9F5;
+      border: 2px solid #F2CED4;
+      transform: rotateY(180deg);
+      box-shadow: 0 6px 14px rgba(217, 78, 103, 0.14);
+    }
+
+    /* Airmail Progress Bar Fill */
+    .airmail-progress-fill {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D94E67 0px,
+        #D94E67 10px,
+        #F7A8B8 10px,
+        #F7A8B8 18px,
+        #4E78A8 18px,
+        #4E78A8 28px,
+        #F7A8B8 28px,
+        #F7A8B8 36px
+      );
+      transition: width 0.06s linear;
+    }
+
+    /* Floating Background Sparkles */
+    .bg-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar for modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E8C5CA;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Uploaded Mixtape Audio File (A.mp3) -->
+  <audio id="audio-track-a" src="A.mp3" preload="auto" loop></audio>
+
+  <!-- Top Airmail Border -->
+  <div class="airmail-strip" aria-hidden="true"></div>
+
+  <!-- Subtle Floating Background Hearts & Sparkles -->
+  <div id="bg-decorations" aria-hidden="true"></div>
+
+  <!-- Top Floating Header Badges (Flowers badge + Sound Toggle) -->
+  <header class="w-full max-w-lg mx-auto px-4 pt-3 pb-1 flex items-center justify-between z-30 relative">
+    <button
+      id="flowers-badge"
+      onclick="triggerFlowerShower()"
+      class="opacity-0 pointer-events-none transition-all duration-500 transform -translate-y-2 inline-flex items-center gap-2 bg-[#FFFDF9]/95 border border-[#F2D5DA] shadow-sm px-3.5 py-1.5 rounded-full text-xs font-bold text-[#7A5452] hover:scale-105 active:scale-95"
+      title="Tap for flower petals!"
+    >
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="none">
+        <path d="M10 18L16 29L22 18H10Z" fill="#F3D1B0" stroke="#B68763" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="12" cy="13" r="4.2" fill="#F26B83"/>
+        <circle cx="20" cy="13" r="4.2" fill="#F794A6"/>
+        <circle cx="16" cy="9.5" r="4.5" fill="#D94E67"/>
+        <circle cx="16" cy="9.5" r="1.5" fill="#FFE082"/>
+        <circle cx="12" cy="13" r="1.3" fill="#FFE082"/>
+        <circle cx="20" cy="13" r="1.3" fill="#FFE082"/>
+        <path d="M13 21.5C15 22.5 17 22.5 19 21.5" stroke="#D94E67" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>You got flowers</span>
+    </button>
+
+    <div class="flex items-center gap-2 ml-auto">
+      <button
+        id="music-toggle-btn"
+        onclick="toggleAmbientMusic()"
+        class="inline-flex items-center gap-1.5 bg-[#FFFDF9]/95 border border-[#F2D5DA] shadow-sm px-3 py-1.5 rounded-full text-xs font-bold text-[#8C6664] hover:text-[#D94E67] transition active:scale-95"
+        aria-label="Toggle music"
+      >
+        <span id="music-icon">🎵</span>
+        <span id="music-label" class="hidden sm:inline">Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Interactive Viewport Container -->
+  <main id="app-container" class="flex-1 w-full max-w-md mx-auto px-4 py-2 flex flex-col items-center justify-center relative z-20">
+
+    <!-- =========================================================
+         SCREEN 1: INTRO CARD
+         ========================================================= -->
+    <section id="screen-1" class="w-full flex flex-col items-center text-center screen-active">
+      <div class="relative w-full max-w-[355px] mt-12">
+
+        <!-- Peeking Cute White Cat Holding Love Letter (Top Edge) -->
+        <div class="absolute -top-[62px] left-1/2 -translate-x-1/2 z-20 w-36 h-24 pointer-events-none">
+          <svg viewBox="0 0 160 110" class="w-full h-full drop-shadow-sm">
+            <path d="M44 46 L38 14 L64 32 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M46 41 L43 22 L59 33 Z" fill="#F8BBD0"/>
+            <path d="M116 46 L122 14 L96 32 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M114 41 L117 22 L101 33 Z" fill="#F8BBD0"/>
+            <ellipse cx="80" cy="54" rx="40" ry="30" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.5"/>
+            <circle cx="65" cy="50" r="3.6" fill="#4A3735"/>
+            <circle cx="63.8" cy="48.8" r="1.2" fill="#FFF"/>
+            <circle cx="95" cy="50" r="3.6" fill="#4A3735"/>
+            <circle cx="93.8" cy="48.8" r="1.2" fill="#FFF"/>
+            <ellipse cx="56" cy="57" rx="5.5" ry="3.2" fill="#F7A8B8" opacity="0.75"/>
+            <ellipse cx="104" cy="57" rx="5.5" ry="3.2" fill="#F7A8B8" opacity="0.75"/>
+            <path d="M77.5 55.5 L82.5 55.5 L80 58.5 Z" fill="#F27990"/>
+            <path d="M74 60 Q77 63.5 80 60 Q83 63.5 86 60" fill="none" stroke="#5A4240" stroke-width="2" stroke-linecap="round"/>
+            <line x1="34" y1="52" x2="46" y2="54" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="33" y1="59" x2="45" y2="59" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="126" y1="52" x2="114" y2="54" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="127" y1="59" x2="115" y2="59" stroke="#7A605E" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="55" y="67" width="50" height="33" rx="6" fill="#FCE9EC" stroke="#5A4240" stroke-width="2.2"/>
+            <path d="M56 69 L80 86 L104 69" fill="none" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M80 79 C78 76.5 74 77.5 74 80.5 C74 83.5 80 87 80 87 C80 87 86 83.5 86 80.5 C86 77.5 82 76.5 80 79 Z" fill="#D94E67"/>
+            <ellipse cx="55" cy="79" rx="8.5" ry="6.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+            <ellipse cx="105" cy="79" rx="8.5" ry="6.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+          </svg>
+        </div>
+
+        <!-- Floating Pink Paper Airplane (Top Left) -->
+        <div class="absolute -left-5 top-4 z-20 w-16 h-16 animate-float pointer-events-none">
+          <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
+            <path d="M10 38 L68 16 L50 64 L36 47 L68 16 L28 43 Z" fill="#F9B8C6" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M28 43 L36 47 L33 59 Z" fill="#E38297" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8 54 Q15 58 22 53" fill="none" stroke="#D94E67" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Floating Gift Box with Pink Ribbon (Top Right) -->
+        <div class="absolute -right-4 top-6 z-20 w-16 h-16 animate-float-rev pointer-events-none">
+          <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
+            <rect x="18" y="34" width="44" height="32" rx="6" fill="#FFF5F7" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="15" y="26" width="50" height="10" rx="4" fill="#FCE2E7" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="36" y="26" width="8" height="40" fill="#E96B84" stroke="#5A4240" stroke-width="1.8"/>
+            <path d="M40 26 C31 15 21 21 29 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+            <path d="M40 26 C49 15 59 21 51 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Red Wax Seal (Bottom Left) -->
+        <div class="absolute -left-4 -bottom-4 z-20 w-14 h-14 animate-float-rev pointer-events-none">
+          <svg viewBox="0 0 70 70" class="w-full h-full drop-shadow-sm">
+            <circle cx="35" cy="35" r="25" fill="#D94E67" stroke="#9F2B41" stroke-width="2.2"/>
+            <circle cx="35" cy="35" r="18" fill="none" stroke="#F497A8" stroke-width="1.6"/>
+            <path d="M35 30 C32.5 26.5 27 28 27 32.5 C27 37 35 42.5 35 42.5 C35 42.5 43 37 43 32.5 C43 28 37.5 26.5 35 30 Z" fill="#F8B4C1"/>
+          </svg>
+        </div>
+
+        <!-- Pink Inkwell & Gold Fountain Pen (Bottom Right) -->
+        <div class="absolute -right-5 -bottom-4 z-20 w-16 h-16 animate-float pointer-events-none">
+          <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-sm">
+            <rect x="20" y="38" width="28" height="24" rx="7" fill="#F7B7C5" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="26" y="31" width="16" height="7" rx="2.5" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
+            <circle cx="34" cy="50" r="4" fill="#D94E67" opacity="0.65"/>
+            <path d="M44 42 L64 16 L69 20 L49 46 L42 48 Z" fill="#F3C969" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="45" y1="45" x2="54" y2="33" stroke="#5A4240" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <!-- Main Intro White Stationery Card -->
+        <div class="stationery-card stationery-card-dashed px-6 pt-12 pb-9">
+          <span class="inline-block bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-3.5 py-1 rounded-full tracking-wide mb-4">
+            India → Armenia • Love Mail
+          </span>
+
+          <h1 class="text-[28px] sm:text-[32px] font-bold leading-tight text-[#4A3735] mb-3">
+            Hii <span id="display-recipient" class="text-[#D94E67]">My Love</span>,<br />
+            you've got a letter
+          </h1>
+
+          <p class="text-sm sm:text-[15px] text-[#8C7370] font-medium mb-7">
+            From your heart in India to where you are in Armenia.
+          </p>
+
+          <button onclick="goToScreen(2)" class="btn-stitched text-base">
+            <span>Open it</span>
+            <span class="text-sm">💌</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: WAX SEAL ENVELOPE
+         ========================================================= -->
+    <section id="screen-2" class="w-full hidden flex-col items-center text-center">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#C48B93] mb-1">Step 1 of 7</span>
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-5">Sealed with love</h2>
+
+      <div
+        id="seal-envelope-box"
+        class="relative w-full max-w-[330px] aspect-[1.45/1] rounded-3xl bg-[#FBF1E4] border-2 border-[#E7D4C3] shadow-xl cursor-pointer overflow-hidden flex items-center justify-center transition-transform duration-200 select-none"
+      >
+        <svg viewBox="0 0 340 235" class="w-full h-full">
+          <defs>
+            <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF9F0"/>
+              <stop offset="100%" stop-color="#F5E6D3"/>
+            </linearGradient>
+            <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF9"/>
+              <stop offset="100%" stop-color="#EFE0CE"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="340" height="235" fill="url(#envBody)"/>
+          <path d="M0 0 L170 125 L0 235 Z" fill="#F6E8D7" stroke="#E4D0BC" stroke-width="1.5"/>
+          <path d="M340 0 L170 125 L340 235 Z" fill="#F6E8D7" stroke="#E4D0BC" stroke-width="1.5"/>
+          <path d="M0 235 L170 112 L340 235 Z" fill="#F9EDE0" stroke="#E2CCB7" stroke-width="1.5"/>
+          <path id="envelope-top-flap" d="M0 0 L170 135 L340 0 Z" fill="url(#envFlap)" stroke="#DFC7B0" stroke-width="2" style="transform-origin: 170px 0px; transition: transform 0.6s ease;"/>
+          <text x="24" y="212" fill="#B59B8C" font-size="11" font-family="Quicksand, sans-serif" font-weight="700" letter-spacing="1.5">PAR AVION • ARMENIA EXPRESS</text>
+        </svg>
+
+        <div id="wax-seal-target" class="absolute inset-0 flex items-center justify-center">
+          <div id="wax-seal-disc" class="relative w-24 h-24 rounded-full flex items-center justify-center animate-heartbeat transition-transform duration-150">
+            <div id="seal-glow" class="absolute inset-0 rounded-full bg-[#D94E67]/25 blur-md scale-110 transition-opacity"></div>
+            <svg viewBox="0 0 100 100" class="w-full h-full relative z-10 drop-shadow-md">
+              <path d="M50 6 C62 6 73 11 81 19 C89 27 94 38 94 50 C94 63 88 74 80 82 C72 90 61 94 50 94 C38 94 27 89 19 81 C11 73 6 62 6 50 C6 37 11 26 20 18 C28 10 38 6 50 6 Z" fill="#D4435C" stroke="#9D263B" stroke-width="2.5"/>
+              <circle cx="50" cy="50" r="34" fill="#C63851" stroke="#E97A8E" stroke-width="2"/>
+              <path d="M44 43 C41 38.5 34 40 34 45.5 C34 51 44 57.5 44 57.5 C44 57.5 54 51 54 45.5 C54 40 47 38.5 44 43 Z" fill="#FAD0D8"/>
+              <path d="M57 47 C54.5 43.5 49 44.5 49 49 C49 53.5 57 59 57 59 C57 59 65 53.5 65 49 C65 44.5 59.5 43.5 57 47 Z" fill="#FFFDF9" opacity="0.92"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full max-w-[270px] mt-6">
+        <div class="w-full h-4 rounded-full bg-[#FFFDF9] border-2 border-dashed border-[#DFB9BF] p-0.5 overflow-hidden shadow-inner">
+          <div id="seal-progress-bar" class="h-full w-0 rounded-full airmail-progress-fill"></div>
+        </div>
+        <p id="seal-instruction" class="text-sm font-bold text-[#8C7370] mt-2.5 flex items-center justify-center gap-1.5">
+          <span>👆</span>
+          <span>Hold the seal to open it</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: MAIN HANDWRITTEN LETTER (Music auto-starts here)
+         ========================================================= -->
+    <section id="screen-3" class="w-full hidden flex-col items-center">
+      <div class="stationery-card lined-paper w-full max-w-[360px] px-6 pt-7 pb-10 relative overflow-visible">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#C78F96]">Long-Distance Delivery</span>
+          <div class="w-9 h-10 bg-[#FCE8EC] border border-dashed border-[#D94E67] rounded-md flex items-center justify-center text-[#D94E67] text-sm shadow-xs">
+            ♥
+          </div>
+        </div>
+
+        <div id="letter-body" class="font-handwriting text-[23px] sm:text-[25px] leading-[32px] text-[#43302E] text-left space-y-4 min-h-[245px]">
+          <p id="letter-salutation" class="font-bold text-[#D94E67] text-[27px]"></p>
+          <p id="letter-p1"></p>
+          <p id="letter-p2"></p>
+        </div>
+
+        <div class="absolute -right-3 -bottom-5 w-20 h-20 pointer-events-none">
+          <svg viewBox="0 0 90 90" class="w-full h-full drop-shadow-sm">
+            <rect x="22" y="45" width="32" height="27" rx="8" fill="#F8BCC9" stroke="#5A4240" stroke-width="2.2"/>
+            <rect x="29" y="37" width="18" height="8" rx="3" fill="#FFFDF9" stroke="#5A4240" stroke-width="2"/>
+            <path d="M38 55 C36 52.5 32.5 53.5 32.5 56 C32.5 58.5 38 62 38 62 C38 62 43.5 58.5 43.5 56 C43.5 53.5 40 52.5 38 55 Z" fill="#D94E67"/>
+            <path d="M47 48 L72 17 L78 22 L53 53 L44 56 Z" fill="#F4CA64" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="48" y1="52" x2="60" y2="37" stroke="#5A4240" stroke-width="1.6"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="mt-7">
+        <button onclick="goToScreen(4)" class="btn-stitched text-base">
+          <span>P.S. there's more</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: CLOTHESLINE POSTCARDS
+         ========================================================= -->
+    <section id="screen-4" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735]">A few P.S. for you</h2>
+      <p class="text-sm text-[#8C7370] font-semibold mt-1 mb-3">Tap each postcard</p>
+
+      <div class="relative w-full max-w-[360px] pt-3 pb-2">
+        <svg viewBox="0 0 360 40" class="w-full h-9 overflow-visible">
+          <path d="M-10 8 Q180 34 370 8" fill="none" stroke="#9C7A6B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="grid grid-cols-3 gap-2.5 -mt-5 px-1">
+          <button
+            id="postcard-btn-0"
+            onclick="selectPostcard(0)"
+            class="group relative flex flex-col items-center animate-sway focus:outline-none"
+          >
+            <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
+            <div id="postcard-card-0" class="w-full aspect-[1/1.15] rounded-2xl bg-[#FFFDF8] border-2 border-[#EBD8C8] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div class="w-full flex justify-between items-center">
+                <span class="text-[10px] font-bold text-[#B39488]">#01</span>
+                <span class="w-5 h-5 rounded-sm bg-[#FCE6EA] border border-dashed border-[#D94E67] flex items-center justify-center text-[10px] text-[#D94E67]">♥</span>
+              </div>
+              <div class="text-2xl">💌</div>
+              <span class="text-[11px] font-bold text-[#7A5C58]">Tap me</span>
+            </div>
+          </button>
+
+          <button
+            id="postcard-btn-1"
+            onclick="selectPostcard(1)"
+            class="group relative flex flex-col items-center animate-sway focus:outline-none mt-2"
+            style="animation-delay: 0.6s;"
+          >
+            <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
+            <div id="postcard-card-1" class="w-full aspect-[1/1.15] rounded-2xl bg-[#EAF4FB] border-2 border-[#C7DFEF] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div class="w-full flex justify-between items-center">
+                <span class="text-[10px] font-bold text-[#6B8FA8]">#02</span>
+                <span class="w-5 h-5 rounded-sm bg-[#FFF7D6] border border-dashed border-[#E2A93B] flex items-center justify-center text-[10px]">🌼</span>
+              </div>
+              <div class="text-2xl">☁️</div>
+              <span class="text-[11px] font-bold text-[#52748C]">Tap me</span>
+            </div>
+          </button>
+
+          <button
+            id="postcard-btn-2"
+            onclick="selectPostcard(2)"
+            class="group relative flex flex-col items-center animate-sway focus:outline-none"
+            style="animation-delay: 1.2s;"
+          >
+            <div class="w-2.5 h-6 bg-[#D6A679] border border-[#8E6542] rounded-xs z-10 -mb-1.5 shadow-xs"></div>
+            <div id="postcard-card-2" class="w-full aspect-[1/1.15] rounded-2xl bg-[#ECF6EE] border-2 border-[#C6E0CB] shadow-md p-2 flex flex-col items-center justify-between transition-all duration-200 group-hover:-translate-y-1">
+              <div class="w-full flex justify-between items-center">
+                <span class="text-[10px] font-bold text-[#6A9173]">#03</span>
+                <span class="w-5 h-5 rounded-sm bg-[#FFF3D1] border border-dashed border-[#D99B26] flex items-center justify-center text-[10px]">⭐</span>
+              </div>
+              <div class="text-2xl">🌿</div>
+              <span class="text-[11px] font-bold text-[#4E7356]">Tap me</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full max-w-[350px] mt-4">
+        <div id="ps-reveal-box" class="stationery-card stationery-card-dashed px-5 py-5 min-h-[115px] flex flex-col items-center justify-center relative">
+          <div id="ps-wax-badge" class="hidden w-8 h-8 rounded-full bg-[#D94E67] text-white font-bold text-sm items-center justify-center shadow-sm border-2 border-[#F7B7C5] mb-2">
+            1
+          </div>
+          <p id="ps-note-text" class="font-handwriting text-2xl text-[#5A4240] leading-snug">
+            Tap any hanging postcard above to read its secret P.S. note...
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-col items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span id="ps-dot-0" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
+          <span id="ps-dot-1" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
+          <span id="ps-dot-2" class="w-2.5 h-2.5 rounded-full bg-[#E5C9CD] transition-colors"></span>
+        </div>
+
+        <button id="ps-next-btn" onclick="goToScreen(5)" class="btn-stitched text-base opacity-85">
+          <span>One more secret</span>
+          <span>🤫</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: INVISIBLE INK SCRATCH/RUB CARD
+         ========================================================= -->
+    <section id="screen-5" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-4">One more secret</h2>
+
+      <div
+        id="invisible-ink-card"
+        class="relative w-full max-w-[345px] h-[230px] rounded-3xl bg-[#F8EFE2] border-2 border-[#E7D4C0] shadow-lg overflow-hidden flex items-center justify-center p-6 cursor-crosshair touch-none"
+      >
+        <div class="relative z-10 text-center pointer-events-none">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#D94E67] mb-2">Invisible Ink Revealed</span>
+          <p id="secret-ink-text" class="font-handwriting text-[26px] sm:text-[28px] leading-snug text-[#4A3735] font-semibold"></p>
+        </div>
+
+        <canvas id="ink-scratch-canvas" class="absolute inset-0 w-full h-full z-20 transition-opacity duration-700"></canvas>
+      </div>
+
+      <div class="w-full max-w-[270px] mt-5">
+        <div class="w-full h-3.5 rounded-full bg-[#FFFDF9] border-2 border-dashed border-[#DFB9BF] p-0.5 overflow-hidden">
+          <div id="ink-progress-bar" class="h-full w-0 rounded-full airmail-progress-fill"></div>
+        </div>
+        <p id="ink-instruction" class="text-sm font-bold text-[#8C7370] mt-2">
+          ✨ Rub the paper to warm the ink
+        </p>
+      </div>
+
+      <div id="ink-next-wrap" class="mt-5 opacity-0 pointer-events-none transition-all duration-500 transform translate-y-2">
+        <button onclick="goToScreen(6)" class="btn-stitched text-base">
+          <span>Tucked in the envelope</span>
+          <span>📮</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 6: PHOTO / STAMP GALLERY (A.PNG, B.PNG, C.PNG, D.PNG)
+         ========================================================= -->
+    <section id="screen-6" class="w-full hidden flex-col items-center text-center">
+      <div class="flex items-center justify-center gap-2.5 mb-2">
+        <h2 class="text-2xl sm:text-[26px] font-bold text-[#4A3735]">Tucked in the envelope</h2>
+        <span id="stamp-counter-pill" class="bg-[#FCE6EA] text-[#D94E67] border border-[#F4C2CC] text-xs font-bold px-2.5 py-0.5 rounded-full">
+          1/4
+        </span>
+      </div>
+
+      <div class="relative w-full max-w-[330px] my-2 flex flex-col items-center">
+        <div id="featured-stamp-card" class="postage-stamp w-56 sm:w-60 aspect-[1/1.08] flex flex-col items-center justify-between bg-[#FFFDF9] cursor-pointer" onclick="cycleStamp(1)">
+          <div class="w-full flex items-center justify-between px-1 text-[10px] font-bold text-[#B38B8E]">
+            <span>AIRMAIL</span>
+            <span>05¢</span>
+          </div>
+          <div id="featured-stamp-art" class="w-36 h-36 flex items-center justify-center overflow-hidden"></div>
+          <p id="featured-stamp-caption" class="font-handwriting text-2xl font-bold text-[#4A3735] pb-0.5">
+            My whole heart
+          </p>
+        </div>
+
+        <!-- 4 Clickable Thumbnail Stamps Row -->
+        <div id="stamp-thumbnails" class="grid grid-cols-4 gap-2 w-full mt-4 px-1"></div>
+      </div>
+
+      <p class="text-xs font-bold text-[#8C7370] mt-2">
+        Tap a stamp to bring it close • <span class="text-[#D94E67]">Every mile leads back to you.</span>
+      </p>
+
+      <div class="mt-5">
+        <button onclick="goToScreen(7)" class="btn-stitched text-base">
+          <span>Play a little game</span>
+          <span>🎮</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 7: MEMORY MATCH MINI-GAME
+         ========================================================= -->
+    <section id="screen-7" class="w-full hidden flex-col items-center text-center relative">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735]">Match the stamps</h2>
+      <p class="text-sm text-[#8C7370] font-semibold mt-0.5 mb-4">Find the three pairs.</p>
+
+      <div id="memory-grid" class="grid grid-cols-3 gap-3 w-full max-w-[320px] relative"></div>
+
+      <div class="w-full max-w-[330px] flex items-center justify-between mt-3 px-2">
+        <button id="skip-game-btn" onclick="autoCompleteMemoryGame()" class="text-xs font-bold text-[#9E827F] underline hover:text-[#D94E67] transition">
+          Just show me
+        </button>
+
+        <div class="w-14 h-12 pointer-events-none">
+          <svg viewBox="0 0 90 75" class="w-full h-full">
+            <path d="M22 34 L18 10 L36 24 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M68 34 L72 10 L54 24 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+            <ellipse cx="45" cy="42" rx="26" ry="20" fill="#FFFDF9" stroke="#5A4240" stroke-width="2.2"/>
+            <circle cx="36" cy="39" r="2.6" fill="#4A3735"/>
+            <circle cx="54" cy="39" r="2.6" fill="#4A3735"/>
+            <ellipse cx="30" cy="44" rx="4" ry="2.2" fill="#F7A8B8"/>
+            <ellipse cx="60" cy="44" rx="4" ry="2.2" fill="#F7A8B8"/>
+            <path d="M45 48 C42.5 44.5 37.5 46 37.5 50 C37.5 54 45 59 45 59 C45 59 52.5 54 52.5 50 C52.5 46 47.5 44.5 45 48 Z" fill="#D94E67"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="game-win-box" class="hidden w-full max-w-[340px] mt-3 stationery-card stationery-card-dashed px-4 py-4 flex-col items-center screen-active">
+        <p class="font-handwriting text-2xl font-bold text-[#D94E67] mb-3">
+          No matter how far apart, we're still a perfect match.
+        </p>
+        <button onclick="goToScreen(8)" class="btn-stitched text-base">
+          <span>Our songs</span>
+          <span>🎧</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 8: RETRO CASSETTE MIXTAPE (A.mp3 + Synth)
+         ========================================================= -->
+    <section id="screen-8" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-2xl sm:text-[28px] font-bold text-[#4A3735] mb-3">I made you a mixtape</h2>
+
+      <div class="w-full max-w-[325px] bg-[#F8C4CF] border-2 border-[#5A4240] rounded-3xl p-3.5 shadow-lg relative mb-4">
+        <span class="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+        <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+        <span class="absolute bottom-2.5 left-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+        <span class="absolute bottom-2.5 right-2.5 w-2 h-2 rounded-full bg-[#B97B87]"></span>
+
+        <div class="bg-[#FFFDF8] border-2 border-[#5A4240] rounded-2xl px-4 py-3">
+          <div class="flex items-center justify-between border-b border-dashed border-[#E2C2C7] pb-1.5 mb-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#D94E67]">SIDE A</span>
+            <span class="font-handwriting text-xl font-bold text-[#4A3735]">For you on repeat</span>
+            <span class="text-[10px] font-bold text-[#8C7370]">60 MIN</span>
+          </div>
+
+          <div class="bg-[#4A3735] rounded-xl py-2.5 px-5 flex items-center justify-between">
+            <div id="reel-left" class="w-11 h-11 rounded-full bg-[#FFFDF9] border-2 border-[#D94E67] flex items-center justify-center">
+              <svg viewBox="0 0 40 40" class="w-8 h-8">
+                <circle cx="20" cy="20" r="6" fill="none" stroke="#5A4240" stroke-width="2"/>
+                <line x1="20" y1="4" x2="20" y2="12" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="20" y1="28" x2="20" y2="36" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="20" x2="12" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="20" x2="36" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="h-6 w-16 bg-[#2F2220] rounded-md border border-[#785C59] flex items-center justify-center overflow-hidden">
+              <div class="w-full h-3 bg-[#7D4E4B]"></div>
+            </div>
+
+            <div id="reel-right" class="w-11 h-11 rounded-full bg-[#FFFDF9] border-2 border-[#D94E67] flex items-center justify-center">
+              <svg viewBox="0 0 40 40" class="w-8 h-8">
+                <circle cx="20" cy="20" r="6" fill="none" stroke="#5A4240" stroke-width="2"/>
+                <line x1="20" y1="4" x2="20" y2="12" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="20" y1="28" x2="20" y2="36" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="4" y1="20" x2="12" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="28" y1="20" x2="36" y2="20" stroke="#5A4240" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-44 h-4 mx-auto mt-2 bg-[#E9A6B5] border border-[#5A4240] rounded-b-lg"></div>
+      </div>
+
+      <div class="w-full max-w-[335px] space-y-2.5 text-left">
+        <button
+          id="track-btn-0"
+          onclick="toggleTrack(0)"
+          class="w-full bg-[#FFFDF9] hover:bg-[#FFF5F7] border-2 border-[#F0D5DA] rounded-2xl px-4 py-3 flex items-center justify-between shadow-xs transition active:scale-98"
+        >
+          <div class="flex items-center gap-3">
+            <span id="track-icon-0" class="w-9 h-9 rounded-full bg-[#FCE6EA] text-[#D94E67] flex items-center justify-center font-bold text-sm shrink-0">
+              ▶
+            </span>
+            <div>
+              <p class="font-bold text-sm text-[#4A3735]">Found You (A.mp3)</p>
+              <p class="text-xs text-[#8C7370]">Playing while I count down the days to see you</p>
+            </div>
+          </div>
+          <span id="track-eq-0" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
+        </button>
+
+        <button
+          id="track-btn-1"
+          onclick="toggleTrack(1)"
+          class="w-full bg-[#FFFDF9] hover:bg-[#FFF5F7] border-2 border-[#F0D5DA] rounded-2xl px-4 py-3 flex items-center justify-between shadow-xs transition active:scale-98"
+        >
+          <div class="flex items-center gap-3">
+            <span id="track-icon-1" class="w-9 h-9 rounded-full bg-[#FCE6EA] text-[#D94E67] flex items-center justify-center font-bold text-sm shrink-0">
+              ▶
+            </span>
+            <div>
+              <p class="font-bold text-sm text-[#4A3735]">Warm Star</p>
+              <p class="text-xs text-[#8C7370]">For late nights between India & Armenia</p>
+            </div>
+          </div>
+          <span id="track-eq-1" class="text-xs font-bold text-[#D94E67] opacity-0">Playing ♪</span>
+        </button>
+      </div>
+
+      <p class="text-xs font-bold text-[#8C7370] mt-3 mb-4">Tap a track to play it</p>
+
+      <button onclick="goToScreen(9)" class="btn-stitched text-base">
+        <span>One last question</span>
+        <span>💌</span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 9: FINAL MAILBOX & ROMANTIC QUESTION
+         ========================================================= -->
+    <section id="screen-9" class="w-full hidden flex-col items-center text-center">
+      <h2 class="text-[28px] sm:text-[32px] font-bold text-[#4A3735] mb-1">Happy Letter Day!</h2>
+
+      <button
+        id="mailbox-btn"
+        onclick="sendLoveBack()"
+        class="relative w-44 h-44 my-1 focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+        aria-label="Tap the post box to send love back"
+      >
+        <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-md">
+          <rect x="81" y="122" width="18" height="48" rx="4" fill="#C9966B" stroke="#5A4240" stroke-width="2.5"/>
+          <path d="M134 66 L154 66 L154 46 L142 46 L142 66" fill="#F4CA64" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M44 74 C44 42 136 42 136 74 L136 124 C136 128 132 131 128 131 L52 131 C48 131 44 128 44 124 Z" fill="#D94E67" stroke="#5A4240" stroke-width="2.6"/>
+          <rect x="58" y="66" width="64" height="30" rx="12" fill="#4A252B" stroke="#5A4240" stroke-width="2"/>
+          <path d="M72 72 L69 57 L81 66 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M108 72 L111 57 L99 66 Z" fill="#FFFDF9" stroke="#5A4240" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="90" cy="78" rx="20" ry="14" fill="#FFFDF9"/>
+          <circle cx="83" cy="76" r="2.2" fill="#4A3735"/>
+          <circle cx="97" cy="76" r="2.2" fill="#4A3735"/>
+          <ellipse cx="78" cy="80" rx="3" ry="1.8" fill="#F7A8B8"/>
+          <ellipse cx="102" cy="80" rx="3" ry="1.8" fill="#F7A8B8"/>
+          <path d="M90 106 C87 101.5 80 103 80 108.5 C80 114 90 120.5 90 120.5 C90 120.5 100 114 100 108.5 C100 103 93 101.5 90 106 Z" fill="#F7CE68" stroke="#5A4240" stroke-width="2"/>
+        </svg>
+      </button>
+
+      <p class="text-xs font-bold text-[#D94E67] mb-3">
+        👆 Tap the post box to send your answer & love back
+      </p>
+
+      <div class="stationery-card stationery-card-dashed w-full max-w-[345px] px-5 py-5 mb-5">
+        <p id="display-romantic-question" class="font-handwriting text-[25px] sm:text-[27px] font-bold text-[#D94E67] leading-snug mb-2.5">
+          Will you let me keep choosing you every day—from India, to Armenia, and wherever life takes us next?
+        </p>
+        <p class="text-sm text-[#5A4240] font-semibold leading-relaxed mb-3">
+          Write back soon. I'll be checking my phone every five minutes waiting for your smile.
+        </p>
+        <p class="text-base font-bold text-[#4A3735]">
+          Yours always, <span id="display-signature" class="font-script text-2xl text-[#D94E67] ml-1">Yours always</span>
+        </p>
+      </div>
+
+      <button
+        onclick="resetExperience()"
+        class="inline-flex items-center gap-2 bg-[#FFFDF9] hover:bg-[#FCE8EC] text-[#D94E67] border-2 border-[#E6B5BE] font-bold text-sm px-6 py-2.5 rounded-full shadow-xs transition active:scale-95"
+      >
+        <span>↺</span>
+        <span>Read it again</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Pill -->
+  <div
+    id="toast-banner"
+    class="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-[#4A3735] text-[#FFFDF9] text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 transform -translate-y-2"
+  >
+    Love sent! 💌
+  </div>
+
+  <!-- Subtle Bottom-Right Customize Trigger (`...`) -->
+  <button
+    onclick="openCustomizeModal()"
+    class="fixed bottom-5 right-4 z-40 w-9 h-9 rounded-full bg-[#FFFDF9]/90 border border-[#E7CFD3] text-[#8C7370] hover:text-[#D94E67] shadow-sm flex items-center justify-center text-sm font-bold transition active:scale-90"
+    title="Personalize this letter"
+    aria-label="Personalize letter"
+  >
+    •••
+  </button>
+
+  <!-- Optional Customize Letter Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#4A3735]/40 backdrop-blur-xs p-4">
+    <div class="stationery-card w-full max-w-md max-h-[88dvh] overflow-y-auto p-6 text-left relative">
+      <div class="flex items-center justify-between border-b border-[#F0DFD8] pb-3 mb-4">
+        <h3 class="text-lg font-bold text-[#4A3735]">Personalize Your Letter 💌</h3>
+        <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-[#FCE8EC] text-[#D94E67] font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3.5 text-sm">
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Nickname on Intro Card</label>
+          <input id="input-recipient" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Letter Salutation</label>
+          <input id="input-salutation" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Main Letter Paragraph 1</label>
+          <textarea id="input-p1" rows="3" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Main Letter Paragraph 2</label>
+          <textarea id="input-p2" rows="2" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">P.S. Note #1</label>
+          <input id="input-ps1" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">P.S. Note #2</label>
+          <input id="input-ps2" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">P.S. Note #3</label>
+          <input id="input-ps3" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Invisible Ink Secret (P.P.S.)</label>
+          <textarea id="input-secret" rows="2" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Romantic Question on Final Screen</label>
+          <textarea id="input-question" rows="2" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-medium text-[#4A3735] focus:outline-none focus:border-[#D94E67]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#6E5452] mb-1">Your Signature</label>
+          <input id="input-signature" type="text" class="w-full rounded-xl border border-[#E6CFD3] bg-[#FFFDF9] px-3.5 py-2 font-semibold text-[#4A3735] focus:outline-none focus:border-[#D94E67]" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-5 pt-3 border-t border-[#F0DFD8]">
+        <button onclick="resetCustomizationDefaults()" class="px-4 py-2 rounded-full text-xs font-bold text-[#8C7370] hover:bg-[#F7ECEA]">
+          Reset Default
+        </button>
+        <button onclick="saveCustomization()" class="btn-stitched text-sm py-2.5 px-6">
+          Save & Apply
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Airmail Border -->
+  <div class="airmail-strip" aria-hidden="true"></div>
+
+  <script>
+    /* =========================================================================
+       1. STATE & PERSONALIZATION DATA
+       ========================================================================= */
+    const DEFAULT_LETTER_DATA = {
+      recipient: "My Love",
+      salutation: "My dearest,",
+      p1: "From India to Armenia, every single mile between us only reminds me how much you mean to me. Your voice, your smile, and your stories from Armenia bring warmth into my days.",
+      p2: "Keep this letter close whenever the distance feels heavy—my heart is right there with you.",
+      psNotes: [
+        "P.S. Thinking of you in Armenia makes every day feel a little brighter.",
+        "P.S. No matter how far apart we are, you're still my favourite thought.",
+        "P.S. Every moment with you feels worth every mile between us."
+      ],
+      secretNote: "P.P.S. I still replay our sweetest moments in my head when the distance gets quiet—you mean the world to me.",
+      romanticQuestion: "Will you let me keep choosing you every day—from India, to Armenia, and wherever life takes us next?",
+      signature: "Yours always"
+    };
+
+    let letterData = JSON.parse(JSON.stringify(DEFAULT_LETTER_DATA));
+    let currentScreen = 1;
+    let hasEnteredLetterOnce = false;
+
+    // Screen 4 state
+    let openedPostcards = [false, false, false];
+
+    // Screen 6 Stamps Gallery Data (A.PNG, B.PNG, C.PNG, D.PNG)
+    const GALLERY_STAMPS = [
+      { caption: "My whole heart", img: "A.PNG" },
+      { caption: "Miles to Armenia", img: "B.PNG" },
+      { caption: "That smile", img: "C.PNG" },
+      { caption: "Always us", img: "D.PNG" }
+    ];
+    let currentStampIndex = 0;
+
+    /* =========================================================================
+       2. INITIALIZATION & BACKGROUND PARTICLES
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      createFloatingDecorations();
+      applyLetterDataToUI();
+      setupWaxSealHold();
+      initGalleryStamps();
+      initMemoryGame();
+    });
+
+    function createFloatingDecorations() {
+      const container = document.getElementById("bg-decorations");
+      const items = ["♥", "✦", "♡", "·", "♥", "✧"];
+      const positions = [
+        { top: "12%", left: "8%", size: "13px", color: "#E89AA8", delay: "0s" },
+        { top: "22%", right: "10%", size: "15px", color: "#D94E67", delay: "1.2s" },
+        { top: "48%", left: "6%", size: "12px", color: "#7FA3C9", delay: "2.1s" },
+        { top: "68%", right: "8%", size: "14px", color: "#E89AA8", delay: "0.7s" },
+        { top: "82%", left: "12%", size: "12px", color: "#D94E67", delay: "1.8s" },
+        { top: "35%", right: "6%", size: "11px", color: "#D4A373", delay: "2.5s" }
+      ];
+
+      positions.forEach((pos, idx) => {
+        const el = document.createElement("span");
+        el.className = "bg-particle";
+        el.textContent = items[idx % items.length];
+        el.style.fontSize = pos.size;
+        el.style.color = pos.color;
+        el.style.animationDelay = pos.delay;
+        if (pos.top) el.style.top = pos.top;
+        if (pos.left) el.style.left = pos.left;
+        if (pos.right) el.style.right = pos.right;
+        container.appendChild(el);
+      });
+    }
+
+    function applyLetterDataToUI() {
+      document.getElementById("display-recipient").textContent = letterData.recipient;
+      document.getElementById("secret-ink-text").textContent = letterData.secretNote;
+      document.getElementById("display-romantic-question").textContent = letterData.romanticQuestion;
+      document.getElementById("display-signature").textContent = letterData.signature;
+      if (currentScreen === 3) {
+        renderLetterImmediately();
+      }
+    }
+
+    /* =========================================================================
+       3. MULTI-SCREEN NAVIGATION
+       ========================================================================= */
+    function goToScreen(num) {
+      for (let i = 1; i <= 9; i++) {
+        const sec = document.getElementById(`screen-${i}`);
+        if (sec) {
+          sec.classList.add("hidden");
+          sec.classList.remove("flex", "screen-active");
+        }
+      }
+
+      const target = document.getElementById(`screen-${num}`);
+      if (target) {
+        target.classList.remove("hidden");
+        target.classList.add("flex", "screen-active");
+      }
+
+      currentScreen = num;
+
+      const flowersBadge = document.getElementById("flowers-badge");
+      if (num >= 2) {
+        flowersBadge.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
+      } else {
+        flowersBadge.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
+      }
+
+      if (num === 2) resetWaxSeal();
+      if (num === 3) {
+        startLetterTypewriter();
+        if (!hasEnteredLetterOnce) {
+          hasEnteredLetterOnce = true;
+          playLetterEntryMusic();
+        }
+      }
+      if (num === 5) setupInvisibleInkCanvas();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "-translate-y-2");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+      }, 2400);
+    }
+
+    function triggerFlowerShower() {
+      playSoftChime();
+      showToast("Flowers sent across the miles 🌸💐");
+      spawnHeartBurst(window.innerWidth * 0.25, 65, ["🌸", "🌷", "🌼", "💗"]);
+    }
+
+    function spawnHeartBurst(originX, originY, symbols = ["♥", "💕", "✨", "💌"]) {
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("span");
+        p.textContent = symbols[i % symbols.length];
+        p.style.position = "fixed";
+        p.style.left = `${originX}px`;
+        p.style.top = `${originY}px`;
+        p.style.fontSize = `${14 + Math.random() * 10}px`;
+        p.style.pointerEvents = "none";
+        p.style.zIndex = "60";
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 65;
+        p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--ty", `${Math.sin(angle) * dist - 20}px`);
+        p.style.animation = "popBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    /* =========================================================================
+       4. SCREEN 2: INTERACTIVE HOLD-TO-OPEN WAX SEAL
+       ========================================================================= */
+    let sealHoldProgress = 0;
+    let sealHolding = false;
+    let sealOpened = false;
+    let sealAnimFrame = null;
+
+    function resetWaxSeal() {
+      sealHoldProgress = 0;
+      sealHolding = false;
+      sealOpened = false;
+      document.getElementById("seal-progress-bar").style.width = "0%";
+      document.getElementById("envelope-top-flap").style.transform = "rotateX(0deg)";
+      document.getElementById("wax-seal-disc").style.transform = "scale(1)";
+      document.getElementById("seal-instruction").innerHTML = "<span>👆</span><span>Hold the seal to open it</span>";
+    }
+
+    function setupWaxSealHold() {
+      const box = document.getElementById("seal-envelope-box");
+
+      const startHold = (e) => {
+        if (sealOpened) return;
+        e.preventDefault();
+        sealHolding = true;
+        document.getElementById("wax-seal-disc").classList.remove("animate-heartbeat");
+        document.getElementById("seal-instruction").innerHTML = "<span>✨</span><span>Breaking the wax seal...</span>";
+        if (!sealAnimFrame) {
+          sealAnimFrame = requestAnimationFrame(updateSealHoldLoop);
+        }
+      };
+
+      const endHold = () => {
+        if (sealOpened) return;
+        sealHolding = false;
+        document.getElementById("wax-seal-disc").classList.add("animate-heartbeat");
+        if (sealHoldProgress < 100) {
+          document.getElementById("seal-instruction").innerHTML = "<span>👆</span><span>Hold the seal to open it</span>";
+        }
+      };
+
+      box.addEventListener("mousedown", startHold);
+      box.addEventListener("touchstart", startHold, { passive: false });
+      window.addEventListener("mouseup", endHold);
+      window.addEventListener("touchend", endHold);
+    }
+
+    function updateSealHoldLoop() {
+      if (sealOpened) {
+        sealAnimFrame = null;
+        return;
+      }
+
+      if (sealHolding) {
+        sealHoldProgress = Math.min(100, sealHoldProgress + 1.85);
+      } else {
+        sealHoldProgress = Math.max(0, sealHoldProgress - 2.4);
+      }
+
+      const bar = document.getElementById("seal-progress-bar");
+      const disc = document.getElementById("wax-seal-disc");
+      bar.style.width = `${sealHoldProgress}%`;
+
+      if (sealHolding) {
+        const wobble = Math.sin(sealHoldProgress * 0.45) * 3;
+        const scale = 1 + (sealHoldProgress / 100) * 0.14;
+        disc.style.transform = `scale(${scale}) rotate(${wobble}deg)`;
+      } else {
+        disc.style.transform = "scale(1)";
+      }
+
+      if (sealHoldProgress >= 100 && !sealOpened) {
+        sealOpened = true;
+        sealHolding = false;
+        playSoftChime();
+        const rect = disc.getBoundingClientRect();
+        spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        document.getElementById("seal-instruction").innerHTML = "<span>💌</span><span>Opened with love!</span>";
+        document.getElementById("envelope-top-flap").style.transform = "rotateX(180deg)";
+        disc.style.transform = "scale(0.85) translateY(24px)";
+        setTimeout(() => goToScreen(3), 650);
+        sealAnimFrame = null;
+        return;
+      }
+
+      if (sealHolding || sealHoldProgress > 0) {
+        sealAnimFrame = requestAnimationFrame(updateSealHoldLoop);
+      } else {
+        sealAnimFrame = null;
+      }
+    }
+
+    /* =========================================================================
+       5. SCREEN 3: TYPEWRITER HANDWRITTEN LETTER REVEAL
+       ========================================================================= */
+    let typewriterTimer = null;
+
+    function renderLetterImmediately() {
+      clearInterval(typewriterTimer);
+      document.getElementById("letter-salutation").textContent = letterData.salutation;
+      document.getElementById("letter-p1").textContent = letterData.p1;
+      document.getElementById("letter-p2").textContent = letterData.p2;
+    }
+
+    function startLetterTypewriter() {
+      clearInterval(typewriterTimer);
+      const elSal = document.getElementById("letter-salutation");
+      const elP1 = document.getElementById("letter-p1");
+      const elP2 = document.getElementById("letter-p2");
+
+      elSal.textContent = "";
+      elP1.textContent = "";
+      elP2.textContent = "";
+
+      const sections = [
+        { el: elSal, text: letterData.salutation },
+        { el: elP1, text: letterData.p1 },
+        { el: elP2, text: letterData.p2 }
+      ];
+
+      let secIdx = 0;
+      let charIdx = 0;
+
+      typewriterTimer = setInterval(() => {
+        if (secIdx >= sections.length) {
+          clearInterval(typewriterTimer);
+          return;
+        }
+        const current = sections[secIdx];
+        current.el.textContent += current.text.charAt(charIdx);
+        charIdx++;
+        if (charIdx >= current.text.length) {
+          secIdx++;
+          charIdx = 0;
+        }
+      }, 22);
+    }
+
+    /* =========================================================================
+       6. SCREEN 4: CLOTHESLINE POSTCARDS
+       ========================================================================= */
+    function selectPostcard(index) {
+      playSoftChime();
+      openedPostcards[index] = true;
+
+      for (let i = 0; i < 3; i++) {
+        const card = document.getElementById(`postcard-card-${i}`);
+        const dot = document.getElementById(`ps-dot-${i}`);
+        if (i === index) {
+          card.classList.add("ring-2", "ring-[#D94E67]", "-translate-y-1.5");
+        } else {
+          card.classList.remove("ring-2", "ring-[#D94E67]", "-translate-y-1.5");
+        }
+        if (openedPostcards[i]) {
+          dot.classList.remove("bg-[#E5C9CD]");
+          dot.classList.add("bg-[#D94E67]");
+        }
+      }
+
+      const badge = document.getElementById("ps-wax-badge");
+      badge.classList.remove("hidden");
+      badge.classList.add("inline-flex");
+      badge.textContent = index + 1;
+
+      const noteEl = document.getElementById("ps-note-text");
+      noteEl.textContent = letterData.psNotes[index];
+
+      if (openedPostcards.every(Boolean)) {
+        const nextBtn = document.getElementById("ps-next-btn");
+        nextBtn.classList.remove("opacity-85");
+      }
+    }
+
+    /* =========================================================================
+       7. SCREEN 5: INVISIBLE INK SCRATCH / RUB WARMING CARD
+       ========================================================================= */
+    let inkRevealed = false;
+
+    function setupInvisibleInkCanvas() {
+      inkRevealed = false;
+      const card = document.getElementById("invisible-ink-card");
+      const canvas = document.getElementById("ink-scratch-canvas");
+      const bar = document.getElementById("ink-progress-bar");
+      const nextWrap = document.getElementById("ink-next-wrap");
+      const instruction = document.getElementById("ink-instruction");
+
+      canvas.style.opacity = "1";
+      canvas.style.pointerEvents = "auto";
+      bar.style.width = "0%";
+      nextWrap.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
+      instruction.textContent = "✨ Rub the paper to warm the ink";
+
+      const rect = card.getBoundingClientRect();
+      canvas.width = rect.width || 330;
+      canvas.height = rect.height || 230;
+
+      const ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#F4E7D7";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#DFCBB5";
+      for (let i = 0; i < 90; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = "#DEC6B0";
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#B09383";
+      ctx.font = "700 15px Quicksand, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Hidden in invisible ink...", canvas.width / 2, canvas.height / 2 - 6);
+      ctx.font = "600 13px Quicksand, sans-serif";
+      ctx.fillText("(Swipe back & forth to warm)", canvas.width / 2, canvas.height / 2 + 16);
+
+      let isDrawing = false;
+      let strokeCount = 0;
+
+      const scratchAt = (clientX, clientY) => {
+        if (inkRevealed) return;
+        const bounds = canvas.getBoundingClientRect();
+        const x = clientX - bounds.left;
+        const y = clientY - bounds.top;
+
+        ctx.globalCompositeOperation = "destination-out";
+        const grad = ctx.createRadialGradient(x, y, 4, x, y, 28);
+        grad.addColorStop(0, "rgba(0,0,0,1)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        strokeCount++;
+        const pct = Math.min(100, Math.round((strokeCount / 42) * 100));
+        bar.style.width = `${pct}%`;
+
+        if (pct >= 100 && !inkRevealed) {
+          inkRevealed = true;
+          playSoftChime();
+          canvas.style.opacity = "0";
+          canvas.style.pointerEvents = "none";
+          instruction.textContent = "💌 Warmed & revealed!";
+          nextWrap.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
+        }
+      };
+
+      canvas.onmousedown = (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); };
+      canvas.onmousemove = (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); };
+      window.addEventListener("mouseup", () => { isDrawing = false; });
+
+      canvas.ontouchstart = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const t = e.touches[0];
+        scratchAt(t.clientX, t.clientY);
+      };
+      canvas.ontouchmove = (e) => {
+        e.preventDefault();
+        if (!isDrawing) return;
+        const t = e.touches[0];
+        scratchAt(t.clientX, t.clientY);
+      };
+      canvas.ontouchend = () => { isDrawing = false; };
+    }
+
+    /* =========================================================================
+       8. SCREEN 6: PHOTO / STAMP GALLERY (A.PNG, B.PNG, C.PNG, D.PNG)
+       ========================================================================= */
+    function initGalleryStamps() {
+      const thumbs = document.getElementById("stamp-thumbnails");
+      thumbs.innerHTML = "";
+      GALLERY_STAMPS.forEach((stamp, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `thumb-stamp-${idx}`;
+        btn.onclick = () => selectGalleryStamp(idx);
+        btn.className = "bg-[#FFFDF9] border-2 border-dashed border-[#E2C2C7] rounded-xl p-1 shadow-xs transition-transform hover:scale-105 active:scale-95 flex items-center justify-center aspect-square overflow-hidden";
+        btn.innerHTML = `<img src="${stamp.img}" alt="${stamp.caption}" class="w-full h-full object-cover rounded-lg" />`;
+        thumbs.appendChild(btn);
+      });
+      selectGalleryStamp(0);
+    }
+
+    function selectGalleryStamp(idx) {
+      currentStampIndex = idx;
+      const item = GALLERY_STAMPS[idx];
+      document.getElementById("stamp-counter-pill").textContent = `${idx + 1}/${GALLERY_STAMPS.length}`;
+      document.getElementById("featured-stamp-art").innerHTML = `
+        <img
+          src="${item.img}"
+          alt="${item.caption}"
+          class="w-full h-full object-cover rounded-xl border border-[#F0D5DA] shadow-xs"
+        />`;
+      document.getElementById("featured-stamp-caption").textContent = item.caption;
+
+      GALLERY_STAMPS.forEach((_, i) => {
+        const el = document.getElementById(`thumb-stamp-${i}`);
+        if (i === idx) {
+          el.classList.add("ring-2", "ring-[#D94E67]", "-translate-y-1");
+        } else {
+          el.classList.remove("ring-2", "ring-[#D94E67]", "-translate-y-1");
+        }
+      });
+    }
+
+    function cycleStamp(step) {
+      playSoftChime();
+      const next = (currentStampIndex + step + GALLERY_STAMPS.length) % GALLERY_STAMPS.length;
+      selectGalleryStamp(next);
+    }
+
+    /* =========================================================================
+       9. SCREEN 7: MEMORY MATCH MINI-GAME
+       ========================================================================= */
+    const STAMP_PAIRS = [
+      {
+        id: "seal",
+        label: "Wax Seal",
+        svg: `<svg viewBox="0 0 70 70" class="w-14 h-14">
+          <circle cx="35" cy="35" r="25" fill="#D94E67" stroke="#9F2B41" stroke-width="2.2"/>
+          <circle cx="35" cy="35" r="18" fill="none" stroke="#F497A8" stroke-width="1.6"/>
+          <path d="M35 30 C32.5 26.5 27 28 27 32.5 C27 37 35 42.5 35 42.5 C35 42.5 43 37 43 32.5 C43 28 37.5 26.5 35 30 Z" fill="#FFFDF9"/>
+        </svg>`
+      },
+      {
+        id: "plane",
+        label: "Paper Plane",
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14">
+          <path d="M10 38 L68 16 L50 64 L36 47 L68 16 L28 43 Z" fill="#F9B8C6" stroke="#5A4240" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M28 43 L36 47 L33 59 Z" fill="#E38297" stroke="#5A4240" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: "gift",
+        label: "Gift Box",
+        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14">
+          <rect x="18" y="34" width="44" height="32" rx="6" fill="#FFF5F7" stroke="#5A4240" stroke-width="2.4"/>
+          <rect x="15" y="26" width="50" height="10" rx="4" fill="#FCE2E7" stroke="#5A4240" stroke-width="2.4"/>
+          <rect x="36" y="26" width="8" height="40" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+          <path d="M40 26 C31 15 21 21 29 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+          <path d="M40 26 C49 15 59 21 51 26 Z" fill="#E96B84" stroke="#5A4240" stroke-width="2"/>
+        </svg>`
+      }
+    ];
+
+    let memoryDeck = [];
+    let flippedCards = [];
+    let matchedPairsCount = 0;
+    let lockBoard = false;
+
+    function initMemoryGame() {
+      const grid = document.getElementById("memory-grid");
+      grid.innerHTML = "";
+      flippedCards = [];
+      matchedPairsCount = 0;
+      lockBoard = false;
+
+      document.getElementById("game-win-box").classList.add("hidden");
+      document.getElementById("game-win-box").classList.remove("flex");
+      document.getElementById("skip-game-btn").classList.remove("hidden");
+
+      memoryDeck = [...STAMP_PAIRS, ...STAMP_PAIRS]
+        .map((item, idx) => ({ ...item, uid: idx, sort: Math.random() }))
+        .sort((a, b) => a.sort - b.sort);
+
+      memoryDeck.forEach((card, index) => {
+        const cardEl = document.createElement("div");
+        cardEl.className = "flip-card aspect-square";
+        cardEl.dataset.index = index;
+        cardEl.dataset.pairId = card.id;
+        cardEl.onclick = () => handleMemoryCardClick(cardEl);
+
+        cardEl.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="text-2xl text-[#D94E67]">♥</span>
+            </div>
+            <div class="flip-card-back flex-col p-1.5">
+              ${card.svg}
+            </div>
+          </div>
+        `;
+        grid.appendChild(cardEl);
+      });
+    }
+
+    function handleMemoryCardClick(cardEl) {
+      if (lockBoard) return;
+      if (cardEl.classList.contains("flipped") || cardEl.classList.contains("matched")) return;
+
+      playSoftChime();
+      cardEl.classList.add("flipped");
+      flippedCards.push(cardEl);
+
+      if (flippedCards.length === 2) {
+        lockBoard = true;
+        const [c1, c2] = flippedCards;
+        if (c1.dataset.pairId === c2.dataset.pairId) {
+          c1.classList.add("matched");
+          c2.classList.add("matched");
+          flippedCards = [];
+          lockBoard = false;
+          matchedPairsCount++;
+
+          if (matchedPairsCount === 3) {
+            onMemoryGameCompleted();
+          }
+        } else {
+          setTimeout(() => {
+            c1.classList.remove("flipped");
+            c2.classList.remove("flipped");
+            flippedCards = [];
+            lockBoard = false;
+          }, 700);
+        }
+      }
+    }
+
+    function autoCompleteMemoryGame() {
+      const cards = document.querySelectorAll("#memory-grid .flip-card");
+      cards.forEach((c) => c.classList.add("flipped", "matched"));
+      matchedPairsCount = 3;
+      onMemoryGameCompleted();
+    }
+
+    function onMemoryGameCompleted() {
+      playSoftChime();
+      document.getElementById("skip-game-btn").classList.add("hidden");
+      const winBox = document.getElementById("game-win-box");
+      winBox.classList.remove("hidden");
+      winBox.classList.add("flex");
+      const rect = winBox.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + 20);
+    }
+
+    /* =========================================================================
+       10. SCREEN 8 & AMBIENT: A.mp3 AUTO-PLAY ON LETTER ENTRY + MIXTAPE
+       ========================================================================= */
+    let audioCtx = null;
+    let activeTrackIndex = -1;
+    let trackLoopTimer = null;
+    let ambientPlaying = false;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, duration = 0.5, volume = 0.08, type = "sine") {
+      try {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration + 0.02);
+      } catch (e) {
+        // Ignore if browser blocks audio before interaction
+      }
+    }
+
+    function playSoftChime() {
+      playNote(587.33, 0.28, 0.05, "sine");
+      setTimeout(() => playNote(880, 0.4, 0.05, "sine"), 75);
+    }
+
+    const TRACK_MELODIES = [
+      [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33],
+      [440.00, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.00, 523.25, 659.25, 523.25]
+    ];
+
+    function syncMusicHeaderBadge(isPlaying) {
+      ambientPlaying = isPlaying;
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+      if (isPlaying) {
+        icon.textContent = "🎶";
+        label.textContent = "Music On";
+      } else {
+        icon.textContent = "🎵";
+        label.textContent = "Music Off";
+      }
+    }
+
+    function setCassetteActiveUI(index) {
+      document.getElementById("reel-left").classList.add("animate-reel");
+      document.getElementById("reel-right").classList.add("animate-reel");
+      document.getElementById(`track-icon-${index}`).textContent = "❚❚";
+      document.getElementById(`track-eq-${index}`).classList.remove("opacity-0");
+      document.getElementById(`track-btn-${index}`).classList.add("border-[#D94E67]", "bg-[#FFF5F7]");
+    }
+
+    // Plays A.mp3 automatically right after entering the letter
+    function playLetterEntryMusic() {
+      clearInterval(window._ambientTimer);
+      clearInterval(trackLoopTimer);
+      activeTrackIndex = 0;
+      setCassetteActiveUI(0);
+      syncMusicHeaderBadge(true);
+
+      const audioEl = document.getElementById("audio-track-a");
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {
+        startSynthLoop(0);
+      });
+    }
+
+    function toggleTrack(index) {
+      if (activeTrackIndex === index) {
+        stopCassetteTracks();
+        syncMusicHeaderBadge(false);
+        return;
+      }
+
+      stopCassetteTracks();
+      activeTrackIndex = index;
+      setCassetteActiveUI(index);
+      syncMusicHeaderBadge(true);
+
+      if (index === 0) {
+        const audioEl = document.getElementById("audio-track-a");
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {
+          startSynthLoop(0);
+        });
+      } else {
+        startSynthLoop(1);
+      }
+    }
+
+    function startSynthLoop(melodyIdx) {
+      let step = 0;
+      const notes = TRACK_MELODIES[melodyIdx];
+      const playStep = () => {
+        if (activeTrackIndex !== melodyIdx) return;
+        playNote(notes[step % notes.length], 0.55, 0.08, "triangle");
+        if (step % 4 === 0) {
+          playNote(notes[step % notes.length] / 2, 0.9, 0.04, "sine");
+        }
+        step++;
+      };
+      playStep();
+      trackLoopTimer = setInterval(playStep, 430);
+    }
+
+    function stopCassetteTracks() {
+      activeTrackIndex = -1;
+      clearInterval(trackLoopTimer);
+
+      const audioEl = document.getElementById("audio-track-a");
+      if (audioEl) {
+        audioEl.pause();
+      }
+
+      document.getElementById("reel-left").classList.remove("animate-reel");
+      document.getElementById("reel-right").classList.remove("animate-reel");
+
+      for (let i = 0; i < 2; i++) {
+        document.getElementById(`track-icon-${i}`).textContent = "▶";
+        document.getElementById(`track-eq-${i}`).classList.add("opacity-0");
+        document.getElementById(`track-btn-${i}`).classList.remove("border-[#D94E67]", "bg-[#FFF5F7]");
+      }
+    }
+
+    function toggleAmbientMusic() {
+      if (!ambientPlaying) {
+        playLetterEntryMusic();
+      } else {
+        clearInterval(window._ambientTimer);
+        stopCassetteTracks();
+        syncMusicHeaderBadge(false);
+      }
+    }
+
+    /* =========================================================================
+       11. SCREEN 9: FINAL MAILBOX & RESET
+       ========================================================================= */
+    function sendLoveBack() {
+      playSoftChime();
+      const btn = document.getElementById("mailbox-btn");
+      btn.style.transform = "scale(1.12) rotate(-4deg)";
+      setTimeout(() => {
+        btn.style.transform = "";
+      }, 240);
+
+      const rect = btn.getBoundingClientRect();
+      spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, ["💌", "♥", "💕", "🌸"]);
+      showToast("Love sent to Armenia! 💌");
+    }
+
+    function resetExperience() {
+      openedPostcards = [false, false, false];
+      hasEnteredLetterOnce = false;
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`ps-dot-${i}`).classList.remove("bg-[#D94E67]");
+        document.getElementById(`ps-dot-${i}`).classList.add("bg-[#E5C9CD]");
+        document.getElementById(`postcard-card-${i}`).classList.remove("ring-2", "ring-[#D94E67]", "-translate-y-1.5");
+      }
+      document.getElementById("ps-wax-badge").classList.add("hidden");
+      document.getElementById("ps-note-text").textContent = "Tap any hanging postcard above to read its secret P.S. note...";
+
+      selectGalleryStamp(0);
+      initMemoryGame();
+      stopCassetteTracks();
+      syncMusicHeaderBadge(false);
+      goToScreen(1);
+    }
+
+    /* =========================================================================
+       12. CUSTOMIZE LETTER MODAL LOGIC
+       ========================================================================= */
+    function openCustomizeModal() {
+      document.getElementById("input-recipient").value = letterData.recipient;
+      document.getElementById("input-salutation").value = letterData.salutation;
+      document.getElementById("input-p1").value = letterData.p1;
+      document.getElementById("input-p2").value = letterData.p2;
+      document.getElementById("input-ps1").value = letterData.psNotes[0];
+      document.getElementById("input-ps2").value = letterData.psNotes[1];
+      document.getElementById("input-ps3").value = letterData.psNotes[2];
+      document.getElementById("input-secret").value = letterData.secretNote;
+      document.getElementById("input-question").value = letterData.romanticQuestion;
+      document.getElementById("input-signature").value = letterData.signature;
+
+      const modal = document.getElementById("customize-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById("customize-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveCustomization() {
+      letterData.recipient = document.getElementById("input-recipient").value.trim() || DEFAULT_LETTER_DATA.recipient;
+      letterData.salutation = document.getElementById("input-salutation").value.trim() || DEFAULT_LETTER_DATA.salutation;
+      letterData.p1 = document.getElementById("input-p1").value.trim() || DEFAULT_LETTER_DATA.p1;
+      letterData.p2 = document.getElementById("input-p2").value.trim() || DEFAULT_LETTER_DATA.p2;
+      letterData.psNotes = [
+        document.getElementById("input-ps1").value.trim() || DEFAULT_LETTER_DATA.psNotes[0],
+        document.getElementById("input-ps2").value.trim() || DEFAULT_LETTER_DATA.psNotes[1],
+        document.getElementById("input-ps3").value.trim() || DEFAULT_LETTER_DATA.psNotes[2]
+      ];
+      letterData.secretNote = document.getElementById("input-secret").value.trim() || DEFAULT_LETTER_DATA.secretNote;
+      letterData.romanticQuestion = document.getElementById("input-question").value.trim() || DEFAULT_LETTER_DATA.romanticQuestion;
+      letterData.signature = document.getElementById("input-signature").value.trim() || DEFAULT_LETTER_DATA.signature;
+
+      applyLetterDataToUI();
+      closeCustomizeModal();
+      showToast("Letter updated! ✨");
+    }
+
+    function resetCustomizationDefaults() {
+      letterData = JSON.parse(JSON.stringify(DEFAULT_LETTER_DATA));
+      openCustomizeModal();
+      applyLetterDataToUI();
+      showToast("Restored default text 💌");
+    }
+  </script>
+</body>
+</html>
